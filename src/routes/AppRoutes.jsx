@@ -42,6 +42,7 @@ import CorsManagementPage from "../pages/admin/CorsManagementPage";
 import FaithEduSystemDashboard from "../pages/admin/FaithEduSystemDashboard";
 import DioceseManagement from "../pages/admin/DioceseManagement";
 import CatechismProgramsPage from "../pages/CatechismProgramsPage";
+import LuckySpringAdminPage from "../pages/lucky-spring/LuckySpringAdminPage";
 // ==================== CERTIFICATE ====================
 import CertificatePage from "../components/CertificatePage";
 import VerifyCertificate from "../components/VerifyCertificate";
@@ -190,6 +191,7 @@ export default function AppRoutes() {
               path="/catechism-programs"
               element={<CatechismProgramsPage />}
             />
+            <Route path="/lucky-spring" element={<LuckySpringAdminPage />} />
             {/* --------------------------------------------------
                 Profile
                 -------------------------------------------------- */}

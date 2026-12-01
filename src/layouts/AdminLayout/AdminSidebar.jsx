@@ -277,6 +277,11 @@ export default function AdminSidebar({
                   label: "Đăng kí gói FaithEdu",
                 },
                 {
+                  key: "/lucky-spring",
+                  icon: <UserOutlined />,
+                  label: "Chiến dịch Lộc Xuân",
+                },
+                {
                   key: "/reports",
                   icon: <BarChartOutlined />,
                   label: "Báo cáo & Thống kê",
