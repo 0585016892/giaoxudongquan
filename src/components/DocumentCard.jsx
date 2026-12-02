@@ -10,12 +10,12 @@ const { Text } = Typography;
 
 const DocumentCard = ({ item, onDownload }) => {
   return (
-    <Card hoverable>
-      <Space direction="vertical" style={{ width: "100%" }}>
+    <Card hoverable className="document-summary-card">
+      <Space orientation="vertical" style={{ width: "100%" }}>
         <FilePdfOutlined
           style={{
-            fontSize: 50,
-            color: "#d4380d",
+            fontSize: 28,
+            color: "var(--color-primary)",
           }}
         />
 
@@ -23,7 +23,7 @@ const DocumentCard = ({ item, onDownload }) => {
 
         <Text type="secondary">{item.description}</Text>
 
-        <Tag color="blue">{item.category}</Tag>
+        <Tag color="processing">{item.category}</Tag>
 
         <Space>
           <Tag icon={<EyeOutlined />}>{item.view_count}</Tag>

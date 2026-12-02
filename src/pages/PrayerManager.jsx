@@ -23,7 +23,6 @@ import {
   Popconfirm,
   Empty,
   Tooltip,
-  ConfigProvider,
 } from "antd";
 import {
   SearchOutlined,
@@ -34,7 +33,6 @@ import {
   FileTextOutlined,
   UserOutlined,
   CalendarOutlined,
-  ReadOutlined,
   FlagOutlined,
 } from "@ant-design/icons";
 import PageHeroHeader from "../components/common/PageHeroHeader";
@@ -43,10 +41,10 @@ const { Text } = Typography;
 const { Option } = Select;
 
 // Bảng màu thiết kế Tôn Nghiêm (Editorial Sacred Palette)
-const primaryNavy = "#1B365D"; // Xanh Đêm Navy
-const accentGold = "#D4AF37"; // Vàng Đồng
-const textDark = "#1E293B";
-const softBg = "#FAFAFA";
+const primaryNavy = "#173B5E"; // Xanh Đêm Navy
+const accentGold = "#D9A441"; // Vàng Đồng
+const textDark = "#243447";
+const softBg = "#F7F9FC";
 
 export default function PrayerManager() {
   const [data, setData] = useState([]);
@@ -138,7 +136,7 @@ export default function PrayerManager() {
             style={{
               color: primaryNavy,
               fontSize: "15px",
-              fontFamily: "'Playfair Display', Georgia, serif",
+              fontFamily: "var(--font-sans)",
             }}
           >
             {text}
@@ -205,6 +203,7 @@ export default function PrayerManager() {
         <Space size="small" onClick={(e) => e.stopPropagation()}>
           <Tooltip title="Đọc chi tiết">
             <Button
+              aria-label="Đọc chi tiết"
               type="text"
               shape="circle"
               icon={
@@ -217,6 +216,7 @@ export default function PrayerManager() {
 
           <Tooltip title="Chỉnh sửa văn bản">
             <Button
+              aria-label="Chỉnh sửa văn bản"
               type="text"
               shape="circle"
               icon={
@@ -237,6 +237,7 @@ export default function PrayerManager() {
           >
             <Tooltip title="Xóa nội dung">
               <Button
+                aria-label="Xóa kinh nguyện"
                 type="text"
                 shape="circle"
                 danger
@@ -251,27 +252,17 @@ export default function PrayerManager() {
   ];
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 12,
-          colorBgLayout: softBg,
-          fontFamily: "'Be Vietnam Pro', -apple-system, sans-serif",
-        },
-      }}
-    >
+    <>
       <div className="prayer-editorial-layout">
         <div className="prayer-editorial-container">
           {/* HEADER SECTION */}
 
           <PageHeroHeader
-            badge="HỆ THỐNG PHỤNG VỤ LỜI CHÚA"
-            title=" KHO KINH"
-            description=" Quản lý nội dung các Kinh Thánh"
+            title="Kho kinh nguyện"
+            description="Tìm kiếm và biên tập các bài kinh."
             onRefresh={fetchData}
             refreshLoading={loading}
-            actionText="Thêm Nhân Sự Mới"
+            actionText="Thêm kinh nguyện"
             onAction={() => openModal()}
           />
 
@@ -280,6 +271,7 @@ export default function PrayerManager() {
             <Row gutter={[12, 12]} align="middle">
               <Col xs={24} sm={10} lg={10}>
                 <Input
+                  aria-label="Tìm tiêu đề / trích dẫn Lời Chúa"
                   placeholder="Tìm tiêu đề / trích dẫn Lời Chúa..."
                   prefix={<SearchOutlined style={{ color: "#94a3b8" }} />}
                   allowClear
@@ -291,6 +283,7 @@ export default function PrayerManager() {
 
               <Col xs={12} sm={7} lg={7}>
                 <Select
+                  aria-label="Lọc theo Đợt Khảo"
                   placeholder="Lọc theo Đợt Khảo"
                   style={{ width: "100%" }}
                   allowClear
@@ -307,6 +300,7 @@ export default function PrayerManager() {
 
               <Col xs={12} sm={7} lg={7}>
                 <Select
+                  aria-label="Chuyên mục"
                   placeholder="Chuyên mục"
                   style={{ width: "100%" }}
                   allowClear
@@ -481,22 +475,6 @@ export default function PrayerManager() {
                   />
                 </Form.Item>
 
-                <div className="serif-notice-box">
-                  <ReadOutlined
-                    style={{ color: accentGold, marginTop: 3, fontSize: 16 }}
-                  />
-                  <Text
-                    style={{
-                      color: primaryNavy,
-                      fontSize: 12,
-                      lineHeight: "1.5",
-                    }}
-                  >
-                    Văn bản hiển thị sử dụng phông chữ{" "}
-                    <strong>Serif (Georgia)</strong> tiêu chuẩn, tối ưu trải
-                    nghiệm đọc Kinh Thánh trang trọng như Sách Phụng Vụ.
-                  </Text>
-                </div>
               </Col>
 
               <Col span={16}>
@@ -520,7 +498,7 @@ export default function PrayerManager() {
                     style={{
                       fontSize: "15px",
                       lineHeight: "1.8",
-                      fontFamily: "'Playfair Display', Georgia, serif",
+                      fontFamily: "var(--font-sans)",
                       backgroundColor: viewMode ? softBg : "#ffffff",
                       color: primaryNavy,
                       padding: "20px",
@@ -538,13 +516,8 @@ export default function PrayerManager() {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-            @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
-
             .prayer-editorial-layout {
-              background: ${softBg};
-              min-height: 100vh;
-              padding: 40px 20px 80px 20px;
-              font-family: 'Be Vietnam Pro', sans-serif;
+              font-family: var(--font-sans);
               color: ${textDark};
             }
 
@@ -564,12 +537,12 @@ export default function PrayerManager() {
             }
 
             .sacred-badge {
-              background: rgba(212, 175, 55, 0.15);
+              background: rgb(217 164 65 / 0.15);
               border: 1px solid ${accentGold};
               color: ${primaryNavy};
               padding: 4px 14px;
               border-radius: 20px;
-              font-size: 11px;
+              font-size: 0.75rem;
               font-weight: 700;
               letter-spacing: 1px;
               display: inline-flex;
@@ -579,7 +552,7 @@ export default function PrayerManager() {
             }
 
             .prayer-main-title {
-              font-family: 'Playfair Display', Georgia, serif !important;
+              font-family: var(--font-sans) !important;
               color: ${primaryNavy} !important;
               margin: 0 !important;
               font-weight: 700 !important;
@@ -587,14 +560,14 @@ export default function PrayerManager() {
             }
 
             .prayer-sub-title {
-              color: #64748b;
+              color: var(--color-muted);
               margin: 4px 0 0 0 !important;
               font-size: 14px;
             }
 
             .refresh-btn {
               border-radius: 10px !important;
-              border-color: rgba(27, 54, 93, 0.2) !important;
+              border-color: rgb(23 59 94 / 0.2) !important;
               color: ${primaryNavy} !important;
               font-weight: 600;
               height: 42px;
@@ -606,14 +579,14 @@ export default function PrayerManager() {
               height: 42px !important;
               border-radius: 10px !important;
               font-weight: 700 !important;
-              box-shadow: 0 4px 14px rgba(27, 54, 93, 0.2);
+              box-shadow: var(--shadow-sm);
             }
 
             /* Filter Card */
             .filter-card {
               border-radius: 16px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(27, 54, 93, 0.08) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(23 59 94 / 0.08) !important;
               margin-bottom: 20px;
               padding: 4px;
             }
@@ -633,9 +606,9 @@ export default function PrayerManager() {
             /* Main Table Card */
             .main-table-card {
               border-radius: 20px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(212, 175, 55, 0.25) !important;
-              box-shadow: 0 10px 30px rgba(27, 54, 93, 0.05) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(217 164 65 / 0.25) !important;
+              box-shadow: var(--shadow-sm) !important;
               padding: 8px;
             }
 
@@ -643,20 +616,20 @@ export default function PrayerManager() {
               background: ${softBg} !important;
               color: ${primaryNavy} !important;
               font-weight: 700 !important;
-              border-bottom: 1px solid rgba(27, 54, 93, 0.1) !important;
+              border-bottom: 1px solid rgb(23 59 94 / 0.1) !important;
             }
 
             .gold-session-tag {
-              background: rgba(212, 175, 55, 0.12) !important;
+              background: rgb(217 164 65 / 0.12) !important;
               border: 1px solid ${accentGold} !important;
               color: ${primaryNavy} !important;
               border-radius: 8px;
               font-weight: 600;
-              font-size: 11px;
+              font-size: 0.75rem;
             }
 
             .action-btn-view:hover, .action-btn-edit:hover {
-              background: rgba(27, 54, 93, 0.1) !important;
+              background: rgb(23 59 94 / 0.1) !important;
             }
 
             .action-btn-delete:hover {
@@ -668,7 +641,7 @@ export default function PrayerManager() {
               display: flex;
               align-items: center;
               gap: 8px;
-              font-family: 'Playfair Display', serif;
+              font-family: var(--font-sans);
               color: ${primaryNavy};
               font-size: 18px;
               font-weight: 700;
@@ -687,7 +660,7 @@ export default function PrayerManager() {
               margin-top: 16px;
               padding: 12px 14px;
               background: ${softBg};
-              border: 1px solid rgba(212, 175, 55, 0.3);
+              border: 1px solid rgb(217 164 65 / 0.3);
               border-radius: 10px;
               display: flex;
               align-items: flex-start;
@@ -697,6 +670,6 @@ export default function PrayerManager() {
           }}
         />
       </div>
-    </ConfigProvider>
+    </>
   );
 }

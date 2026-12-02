@@ -17,7 +17,6 @@ import {
   Upload,
   message,
   Popconfirm,
-  ConfigProvider,
   Tooltip,
   Switch,
   Pagination,
@@ -57,10 +56,10 @@ const { Search } = Input;
 
 const DocumentPage = () => {
   // Bảng màu Truyền Thống & Tôn Nghiêm (Option 1)
-  const primaryNavy = "#1B365D"; // Xanh Đêm Navy
-  const accentGold = "#D4AF37"; // Vàng Đồng Ánh Kim
-  const textDark = "#1E293B";
-  const softBg = "#FAFAFA";
+  const primaryNavy = "#173B5E"; // Xanh Đêm Navy
+  const accentGold = "#D9A441"; // Vàng Đồng Ánh Kim
+  const textDark = "#243447";
+  const softBg = "#F7F9FC";
 
   const [documents, setDocuments] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -339,27 +338,16 @@ const DocumentPage = () => {
   };
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 14,
-          colorBgLayout: softBg,
-          fontFamily: "'Be Vietnam Pro', -apple-system, sans-serif",
-        },
-      }}
-    >
+    <>
       <div className="document-page-editorial-layout">
         <div className="document-container">
           {/* HEADER TRANG */}
           <PageHeroHeader
-            badge="HỆ THỐNG LƯU TRỮ MỤC VỤ"
-            title="KHO TÀI LIỆU & BIỂU MẪU GIÁO XỨ"
-            description=" Nơi lưu trữ các mẫu đơn hôn phối, giáo trình giáo lý, lịch phụng
-                vụ và văn bản chính thức của Giáo xứ Đồng Quan."
+            title="Tài liệu và biểu mẫu"
+            description="Tìm và quản lý giáo trình, biểu mẫu và tài liệu mục vụ."
             onRefresh={fetchDocuments}
             refreshLoading={loading}
-            actionText=" Tải Lên Tài Liệu"
+            actionText="Tải lên tài liệu"
             onAction={() => {
               setEditingDoc(null);
               form.resetFields();
@@ -449,6 +437,7 @@ const DocumentPage = () => {
             <Row gutter={[16, 16]} align="middle">
               <Col xs={24} lg={8}>
                 <Search
+                  aria-label="Tìm theo tên tài liệu, mô tả, file"
                   placeholder="Tìm theo tên tài liệu, mô tả, file..."
                   allowClear
                   enterButton={<SearchOutlined />}
@@ -462,6 +451,7 @@ const DocumentPage = () => {
 
               <Col xs={24} sm={8} lg={5}>
                 <Select
+                  aria-label="Lọc Danh Mục"
                   style={{ width: "100%" }}
                   placeholder="Lọc Danh Mục"
                   allowClear
@@ -475,6 +465,7 @@ const DocumentPage = () => {
 
               <Col xs={24} sm={8} lg={5}>
                 <Select
+                  aria-label="Lọc Định Dạng File"
                   style={{ width: "100%" }}
                   placeholder="Lọc Định Dạng File"
                   allowClear
@@ -938,13 +929,8 @@ const DocumentPage = () => {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-          @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
-
           .document-page-editorial-layout {
-            background: ${softBg};
-            min-height: 100vh;
-            padding: 60px 16px 80px 16px;
-            font-family: 'Be Vietnam Pro', sans-serif;
+            font-family: var(--font-sans);
             color: ${textDark};
           }
 
@@ -963,12 +949,12 @@ const DocumentPage = () => {
           }
 
           .document-tag-sacred {
-            background: rgba(212, 175, 55, 0.15);
+            background: rgb(217 164 65 / 0.15);
             border: 1px solid ${accentGold};
             color: ${primaryNavy};
             padding: 6px 18px;
             border-radius: 30px;
-            font-size: 11px;
+            font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 1.5px;
             display: inline-flex;
@@ -978,7 +964,7 @@ const DocumentPage = () => {
           }
 
           .document-main-title {
-            font-family: 'Playfair Display', Georgia, serif !important;
+            font-family: var(--font-sans) !important;
             font-size: clamp(28px, 4.5vw, 38px) !important;
             font-weight: 700 !important;
             color: ${primaryNavy} !important;
@@ -995,7 +981,7 @@ const DocumentPage = () => {
 
           .document-sub-title {
             font-size: 15px;
-            color: #64748b;
+            color: var(--color-muted);
             max-width: 620px;
             margin: 0 !important;
             line-height: 1.6;
@@ -1004,24 +990,24 @@ const DocumentPage = () => {
           /* Stat Cards */
           .stat-doc-card {
             border-radius: 16px !important;
-            background: #ffffff !important;
-            border: 1px solid rgba(212, 175, 55, 0.25) !important;
-            box-shadow: 0 4px 20px rgba(27, 54, 93, 0.04) !important;
+            background: var(--color-surface) !important;
+            border: 1px solid rgb(217 164 65 / 0.25) !important;
+            box-shadow: var(--shadow-sm) !important;
             transition: all 0.3s ease !important;
             height: 100%;
           }
 
           .stat-doc-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 28px rgba(27, 54, 93, 0.1) !important;
+            box-shadow: var(--shadow-sm) !important;
             border-color: ${accentGold} !important;
           }
 
           .stat-label {
-            font-size: 11px;
+            font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 1px;
-            color: #64748b;
+            color: var(--color-muted);
             display: block;
           }
 
@@ -1031,7 +1017,7 @@ const DocumentPage = () => {
             font-weight: 700 !important;
             border-radius: 10px !important;
             height: 42px !important;
-            box-shadow: 0 4px 12px rgba(27, 54, 93, 0.2);
+            box-shadow: var(--shadow-sm);
           }
 
           .reload-doc-btn {
@@ -1043,9 +1029,9 @@ const DocumentPage = () => {
           /* Filter Card */
           .filter-card {
             border-radius: 20px !important;
-            border: 1px solid rgba(212, 175, 55, 0.25) !important;
-            background: #ffffff !important;
-            box-shadow: 0 4px 20px rgba(27, 54, 93, 0.04) !important;
+            border: 1px solid rgb(217 164 65 / 0.25) !important;
+            background: var(--color-surface) !important;
+            box-shadow: var(--shadow-sm) !important;
             margin-bottom: 30px;
             padding: 6px;
           }
@@ -1062,15 +1048,15 @@ const DocumentPage = () => {
           .empty-doc-card {
             border-radius: 20px !important;
             padding: 60px 20px;
-            border: 1px solid rgba(212, 175, 55, 0.25) !important;
+            border: 1px solid rgb(217 164 65 / 0.25) !important;
           }
 
           /* Doc Item Card */
           .doc-item-card {
             border-radius: 16px !important;
-            border: 1px solid rgba(212, 175, 55, 0.25) !important;
-            background: #ffffff !important;
-            box-shadow: 0 6px 20px rgba(27, 54, 93, 0.05) !important;
+            border: 1px solid rgb(217 164 65 / 0.25) !important;
+            background: var(--color-surface) !important;
+            box-shadow: var(--shadow-sm) !important;
             transition: all 0.3s ease !important;
             height: 100%;
             display: flex;
@@ -1080,7 +1066,7 @@ const DocumentPage = () => {
 
           .doc-item-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 12px 28px rgba(27, 54, 93, 0.12) !important;
+            box-shadow: var(--shadow-sm) !important;
             border-color: ${accentGold} !important;
           }
 
@@ -1088,10 +1074,10 @@ const DocumentPage = () => {
             position: absolute;
             top: 10px;
             right: 10px;
-            background: rgba(212, 175, 55, 0.2);
+            background: rgb(217 164 65 / 0.2);
             border: 1px solid ${accentGold};
             color: ${primaryNavy};
-            font-size: 10px;
+            font-size: 0.75rem;
             font-weight: 700;
             padding: 2px 8px;
             border-radius: 10px;
@@ -1103,7 +1089,7 @@ const DocumentPage = () => {
           }
 
           .doc-item-title {
-            font-family: 'Playfair Display', Georgia, serif !important;
+            font-family: var(--font-sans) !important;
             color: ${primaryNavy} !important;
             font-weight: 700 !important;
             margin-bottom: 6px !important;
@@ -1112,7 +1098,7 @@ const DocumentPage = () => {
 
           .doc-item-desc {
             font-size: 13px;
-            color: #64748b;
+            color: var(--color-muted);
             margin-bottom: 0 !important;
             min-height: 38px;
           }
@@ -1124,7 +1110,7 @@ const DocumentPage = () => {
           }
 
           .category-tag {
-            background: rgba(212, 175, 55, 0.15) !important;
+            background: rgb(217 164 65 / 0.15) !important;
             border: 1px solid ${accentGold} !important;
             color: ${primaryNavy} !important;
             font-weight: 700;
@@ -1133,12 +1119,12 @@ const DocumentPage = () => {
 
           .stats-tag {
             font-size: 12px;
-            color: #64748b;
+            color: var(--color-muted);
           }
 
           /* Modal Detail & PDF Box */
           .modal-doc-title {
-            font-family: 'Playfair Display', Georgia, serif !important;
+            font-family: var(--font-sans) !important;
             color: ${primaryNavy} !important;
             font-weight: 700 !important;
           }
@@ -1166,7 +1152,7 @@ const DocumentPage = () => {
             padding: 30px 20px;
             background: ${softBg};
             border-radius: 12px;
-            border: 1px dashed rgba(212, 175, 55, 0.4);
+            border: 1px dashed rgb(217 164 65 / 0.4);
           }
 
           .modal-meta-grid {
@@ -1176,7 +1162,7 @@ const DocumentPage = () => {
             background: ${softBg};
             padding: 16px;
             border-radius: 12px;
-            border: 1px solid rgba(27, 54, 93, 0.08);
+            border: 1px solid rgb(23 59 94 / 0.08);
           }
 
           .meta-grid-item {
@@ -1191,11 +1177,11 @@ const DocumentPage = () => {
             border-radius: 12px !important;
             background: ${primaryNavy} !important;
             font-weight: 700 !important;
-            box-shadow: 0 6px 20px rgba(27, 54, 93, 0.2);
+            box-shadow: var(--shadow-sm);
           }
 
           .modal-header-title {
-            font-family: 'Playfair Display', Georgia, serif;
+            font-family: var(--font-sans);
             color: ${primaryNavy};
             font-weight: 700;
             font-size: 18px;
@@ -1208,14 +1194,13 @@ const DocumentPage = () => {
           }
 
           @media (max-width: 576px) {
-            .document-page-editorial-layout { padding: 40px 12px; }
             .modal-meta-grid { grid-template-columns: 1fr; }
           }
         `,
           }}
         />
       </div>
-    </ConfigProvider>
+    </>
   );
 };
 

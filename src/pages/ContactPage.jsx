@@ -51,10 +51,9 @@ const { TextArea } = Input;
 // =====================================================
 // PALETTE COLOR CONSTANTS
 // =====================================================
-const primaryNavy = "#1B365D"; // Xanh Đêm Navy
-const accentGold = "#D4AF37"; // Vàng Đồng
-const textDark = "#1E293B"; // Chữ tối modern
-const softBg = "#FAF9F5"; // Nền dịu ấm
+const primaryNavy = "#173B5E"; // Xanh Đêm Navy
+const accentGold = "#D9A441"; // Vàng Đồng
+const textDark = "#243447"; // Chữ tối modern
 
 // =====================================================
 // EMAIL QUICK REPLY TEMPLATES (MẪU PHẢN HỒI NHANH TRONG MODAL)
@@ -546,6 +545,7 @@ const ContactPage = () => {
         <Space size="small">
           <Tooltip title="Xem chi tiết">
             <Button
+              aria-label="Xem chi tiết"
               type="text"
               shape="circle"
               icon={<EyeIcon style={{ color: primaryNavy, fontSize: 16 }} />}
@@ -556,6 +556,7 @@ const ContactPage = () => {
 
           <Tooltip title="Trả lời Mail trực tiếp">
             <Button
+              aria-label="Trả lời Mail trực tiếp"
               type="text"
               shape="circle"
               icon={<SendIcon style={{ color: "#16A34A", fontSize: 15 }} />}
@@ -574,6 +575,7 @@ const ContactPage = () => {
           >
             <Tooltip title="Xóa">
               <Button
+                aria-label="Xóa liên hệ này?"
                 type="text"
                 shape="circle"
                 danger
@@ -588,23 +590,13 @@ const ContactPage = () => {
   ];
 
   return (
-    <div
-      style={{
-        padding: "32px 40px",
-        backgroundColor: softBg,
-        minHeight: "100vh",
-        fontFamily:
-          "'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif",
-      }}
-    >
+    <div className="contact-workspace">
       <PageHeroHeader
-        badge="HỆ THỐNG PHỤNG VỤ LỜI CHÚA"
-        title="QUẢN LÝ HÒM THƯ LIÊN HỆ"
-        description=" Tiếp nhận thư từ độc giả và cấu hình trả lời tự động cho Giáo Xứ
-            Đồng Quan"
+        title="Hòm thư liên hệ"
+        description="Tiếp nhận góp ý và cấu hình trả lời tự động."
         onRefresh={() => loadContacts(pagination.current, pagination.pageSize)}
         refreshLoading={loading}
-        actionText="Soạn Email Mới"
+        actionText="Soạn email"
         onAction={() => {
           replyForm.resetFields();
           setReplyOpen(true);
@@ -663,6 +655,7 @@ const ContactPage = () => {
             <Row gutter={[16, 12]} align="middle">
               <Col xs={24} md={10} lg={8}>
                 <Input
+                  aria-label="Tìm tiêu đề / người gửi / nội dung"
                   allowClear
                   placeholder="Tìm tiêu đề / người gửi / nội dung..."
                   prefix={
@@ -682,6 +675,7 @@ const ContactPage = () => {
 
               <Col xs={24} md={7} lg={6}>
                 <Select
+                  aria-label="Lọc theo Trạng Thái"
                   value={status}
                   allowClear
                   placeholder="Lọc theo Trạng Thái"

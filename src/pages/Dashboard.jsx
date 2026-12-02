@@ -1,3 +1,4 @@
+import PageHeroHeader from "../components/common/PageHeroHeader";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
@@ -15,7 +16,6 @@ import {
   Drawer,
   Descriptions,
   Button,
-  ConfigProvider,
   Timeline,
   Tooltip,
   Alert,
@@ -27,16 +27,13 @@ import {
   TeamOutlined,
   FileTextOutlined,
   HomeOutlined,
-  ProjectOutlined,
   EnvironmentOutlined,
   RightOutlined,
-  ClockCircleOutlined,
   InfoCircleOutlined,
   NotificationOutlined,
   PieChartOutlined,
   GlobalOutlined,
   CarryOutOutlined,
-  CompassOutlined,
   EyeOutlined,
   ReloadOutlined,
   CloseOutlined,
@@ -59,8 +56,7 @@ const { Title, Text, Paragraph } = Typography;
 // THEME
 // =====================================================
 
-const NAVY = "#1B365D";
-const SOFT_BG = "#F4F6FA";
+const NAVY = "#173B5E";
 
 const safeArray = (value) => {
   return Array.isArray(value) ? value : [];
@@ -457,19 +453,11 @@ const Dashboard = () => {
 
   if (loading && !data) {
     return (
-      <ConfigProvider
-        theme={{
-          token: {
-            colorPrimary: NAVY,
-            borderRadius: 14,
-            fontFamily: "'Be Vietnam Pro', sans-serif",
-          },
-        }}
-      >
+      <>
         <div className="dashboard-state-screen">
           <style>{dashboardStyles}</style>
 
-          <div className="dashboard-loading-card">
+          <div className="dashboard-loading-card" role="status">
             <div className="loading-logo">
               <HeartOutlined />
             </div>
@@ -481,7 +469,7 @@ const Dashboard = () => {
             <Text type="secondary">Vui lòng chờ trong giây lát...</Text>
           </div>
         </div>
-      </ConfigProvider>
+      </>
     );
   }
 
@@ -491,15 +479,7 @@ const Dashboard = () => {
 
   if (!data) {
     return (
-      <ConfigProvider
-        theme={{
-          token: {
-            colorPrimary: NAVY,
-            borderRadius: 14,
-            fontFamily: "'Be Vietnam Pro', sans-serif",
-          },
-        }}
-      >
+      <>
         <div className="dashboard-state-screen">
           <style>{dashboardStyles}</style>
 
@@ -526,7 +506,7 @@ const Dashboard = () => {
             </Button>
           </Card>
         </div>
-      </ConfigProvider>
+      </>
     );
   }
 
@@ -535,71 +515,31 @@ const Dashboard = () => {
   // =====================================================
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          borderRadius: 14,
-          colorPrimary: NAVY,
-          colorBgLayout: SOFT_BG,
-          fontFamily: "'Be Vietnam Pro', sans-serif",
-        },
-      }}
-    >
+    <>
       <style>{dashboardStyles}</style>
 
       <div className="dashboard-editorial">
         <div className="dashboard-container">
           {/* HEADER */}
 
-          <div className="dashboard-top-header">
-            <div className="dashboard-heading">
-              <div className="sacred-badge">
-                <CompassOutlined />
-                TRUNG TÂM ĐIỀU HÀNH MỤC VỤ
-              </div>
-
-              <Title level={2} className="dashboard-main-title">
-                Bảng điều hành giáo xứ
-              </Title>
-
-              <Text className="dashboard-sub-title">
-                Xin chào quản trị viên, chúc bạn một ngày tràn đầy hồng ân và
-                bình an!
-              </Text>
-            </div>
-
-            <div className="dashboard-header-actions">
-              <Card bordered={false} className="clock-card">
-                <div className="clock-card-inner">
-                  <Avatar
-                    className="clock-avatar"
-                    icon={<ClockCircleOutlined />}
-                  />
-
-                  <div className="clock-info">
-                    <Text strong className="clock-time">
-                      {currentTime.format("HH:mm:ss")}
-                    </Text>
-
-                    <Text className="clock-date">
-                      {currentTime.format("dddd, DD/MM/YYYY")}
-                    </Text>
-                  </div>
+          <PageHeroHeader
+            title="Bảng điều hành giáo xứ"
+            description="Theo dõi lịch phụng vụ, hoạt động mục vụ và số liệu toàn xứ."
+            onRefresh={handleRefresh}
+            refreshLoading={refreshing}
+            extra={
+              <div className="clock-card">
+                <div className="clock-info">
+                  <Text strong className="clock-time">
+                    {currentTime.format("HH:mm:ss")}
+                  </Text>
+                  <Text className="clock-date">
+                    {currentTime.format("dddd, DD/MM/YYYY")}
+                  </Text>
                 </div>
-              </Card>
-
-              <Tooltip title="Tải lại dữ liệu">
-                <Button
-                  className="dashboard-refresh-button"
-                  icon={<ReloadOutlined />}
-                  onClick={handleRefresh}
-                  loading={refreshing}
-                >
-                  Làm mới
-                </Button>
-              </Tooltip>
-            </div>
-          </div>
+              </div>
+            }
+          />
 
           {/* REFRESH ERROR */}
 
@@ -632,17 +572,13 @@ const Dashboard = () => {
 
           {currentWeekSchedule && (
             <Card bordered={false} className="liturgical-banner">
-              <div className="banner-decoration">
-                <CarryOutOutlined />
-              </div>
-
               <Row gutter={[24, 20]} align="middle">
                 <Col xs={24} lg={15}>
                   <Space direction="vertical" size={12}>
                     <Space wrap align="center">
                       <div className="banner-label">
                         <CarryOutOutlined />
-                        LỊCH PHỤNG VỤ TUẦN HIỆN TẠI
+                        Phụng vụ tuần này
                       </div>
 
                       <Tag
@@ -677,14 +613,14 @@ const Dashboard = () => {
                   <Row gutter={[16, 16]}>
                     <Col span={12}>
                       <div className="banner-stat">
-                        <Text> LỊCH ĐÃ ĐĂNG </Text>
+                        <Text>Lịch đã đăng</Text>
                         <div>{safeNumber(stats.publishedSchedules)}</div>
                       </div>
                     </Col>
 
                     <Col span={12}>
                       <div className="banner-stat">
-                        <Text> LƯỢT TRUY CẬP </Text>
+                        <Text>Lượt truy cập</Text>
                         <div>{safeNumber(stats.totalVisits)}</div>
                       </div>
                     </Col>
@@ -698,7 +634,7 @@ const Dashboard = () => {
 
           <div className="dashboard-overview-heading">
             <div>
-              <Text className="dashboard-eyebrow">TỔNG QUAN HỆ THỐNG</Text>
+              <Text className="dashboard-eyebrow">Tổng quan</Text>
 
               <Title level={4} className="dashboard-overview-title">
                 Các chỉ số hoạt động
@@ -716,14 +652,6 @@ const Dashboard = () => {
           <Row gutter={[16, 16]} className="dashboard-stat-section">
             <Col xs={24} xl={7}>
               <div className="dashboard-hero-card">
-                <div className="hero-top">
-                  <div className="hero-icon">
-                    <ProjectOutlined />
-                  </div>
-
-                  <Tag className="hero-tag">TRỌNG TÂM HỆ THỐNG</Tag>
-                </div>
-
                 <div className="hero-content">
                   <Title level={3} className="hero-title">
                     Dữ liệu lịch phụng vụ
@@ -743,9 +671,6 @@ const Dashboard = () => {
                   <div className="hero-number-label">Danh mục chương trình</div>
                 </div>
 
-                <div className="hero-background-icon">
-                  <ProjectOutlined />
-                </div>
               </div>
             </Col>
 
@@ -764,7 +689,7 @@ const Dashboard = () => {
 
           <div className="dashboard-content-heading">
             <div>
-              <Text className="dashboard-eyebrow">HOẠT ĐỘNG MỤC VỤ</Text>
+              <Text className="dashboard-eyebrow">Hoạt động mục vụ</Text>
 
               <Title level={4} className="dashboard-overview-title">
                 Thông tin điều hành
@@ -1033,6 +958,7 @@ const Dashboard = () => {
             extra={
               <Tooltip title="Đóng">
                 <Button
+                  aria-label="Đóng"
                   type="text"
                   icon={<CloseOutlined />}
                   onClick={closeDetail}
@@ -1146,7 +1072,7 @@ const Dashboard = () => {
           </Drawer>
         </div>
       </div>
-    </ConfigProvider>
+    </>
   );
 };
 
@@ -1155,17 +1081,9 @@ const Dashboard = () => {
 // =====================================================
 
 const dashboardStyles = `
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
-
 .dashboard-editorial {
-  min-height: 100vh;
-  padding: 26px 28px 18px;
-  background:
-    radial-gradient(circle at 90% 0%, rgba(212,175,55,.07), transparent 25%),
-    #F4F6FA;
-  color: #1E293B;
-  font-family: 'Be Vietnam Pro', sans-serif;
-  overflow-x: hidden;
+  color: var(--color-text);
+  font-family: var(--font-sans);
 }
 
 .dashboard-container {
@@ -1192,11 +1110,11 @@ const dashboardStyles = `
   gap: 8px;
   padding: 7px 12px;
   margin-bottom: 12px;
-  border: 1px solid rgba(212,175,55,.28);
+  border: 1px solid rgb(217 164 65 / .28);
   border-radius: 30px;
-  background: rgba(212,175,55,.09);
-  color: #9A771C;
-  font-size: 10px;
+  background: rgb(217 164 65 / .09);
+  color: var(--color-warning-ink);
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 1.1px;
 }
@@ -1207,7 +1125,7 @@ const dashboardStyles = `
 
 .dashboard-main-title {
   margin: 0 0 7px !important;
-  color: #1B365D !important;
+  color: var(--color-primary) !important;
   font-size: clamp(23px, 2.2vw, 32px) !important;
   font-weight: 800 !important;
   letter-spacing: -.8px;
@@ -1229,9 +1147,9 @@ const dashboardStyles = `
 
 .clock-card {
   min-width: 205px;
-  border: 1px solid #E9EDF3 !important;
+  border: 1px solid var(--color-border) !important;
   border-radius: 16px !important;
-  box-shadow: 0 5px 18px rgba(27,54,93,.045);
+  box-shadow: var(--shadow-sm);
 }
 
 .clock-card .ant-card-body {
@@ -1250,8 +1168,8 @@ const dashboardStyles = `
   display: flex !important;
   align-items: center;
   justify-content: center;
-  background: #EAF0F8 !important;
-  color: #1B365D !important;
+  background: var(--color-info-bg) !important;
+  color: var(--color-primary) !important;
   font-size: 17px !important;
 }
 
@@ -1262,7 +1180,7 @@ const dashboardStyles = `
 }
 
 .clock-time {
-  color: #1B365D;
+  color: var(--color-primary);
   font-size: 20px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -1271,21 +1189,21 @@ const dashboardStyles = `
 
 .clock-date {
   color: #8A94A5;
-  font-size: 10px;
+  font-size: 0.75rem;
   text-transform: capitalize;
 }
 
 .dashboard-refresh-button {
   height: 44px !important;
-  border: 1px solid #DDE4ED !important;
+  border: 1px solid var(--color-border) !important;
   border-radius: 12px !important;
-  color: #1B365D !important;
+  color: var(--color-primary) !important;
   font-weight: 600;
 }
 
 .dashboard-refresh-button:hover {
-  border-color: #D4AF37 !important;
-  color: #9A771C !important;
+  border-color: var(--color-accent) !important;
+  color: var(--color-warning-ink) !important;
 }
 
 .dashboard-refresh-warning,
@@ -1300,8 +1218,8 @@ const dashboardStyles = `
   margin-bottom: 26px;
   border: none !important;
   border-radius: 19px !important;
-  background: linear-gradient(115deg, #1B365D 0%, #244A76 65%, #315C88 100%) !important;
-  box-shadow: 0 12px 30px rgba(27,54,93,.13);
+  background: linear-gradient(115deg, var(--color-primary) 0%, #244A76 65%, #315C88 100%) !important;
+  box-shadow: var(--shadow-sm);
 }
 
 .liturgical-banner .ant-card-body {
@@ -1324,14 +1242,14 @@ const dashboardStyles = `
   align-items: center;
   gap: 8px;
   color: #F1D783;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 1px;
 }
 
 .banner-title {
   margin: 0 !important;
-  color: #FFFFFF !important;
+  color: var(--color-surface) !important;
   font-size: 22px !important;
   font-weight: 700 !important;
 }
@@ -1342,7 +1260,7 @@ const dashboardStyles = `
 }
 
 .banner-date strong {
-  color: #FFFFFF;
+  color: var(--color-surface);
 }
 
 .banner-stat {
@@ -1354,7 +1272,7 @@ const dashboardStyles = `
 
 .banner-stat .ant-typography {
   color: rgba(255,255,255,.65);
-  font-size: 9px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: .7px;
 }
@@ -1377,14 +1295,14 @@ const dashboardStyles = `
 
 .dashboard-eyebrow {
   color: #A18435;
-  font-size: 9px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 1.3px;
 }
 
 .dashboard-overview-title {
   margin: 4px 0 0 !important;
-  color: #1B365D !important;
+  color: var(--color-primary) !important;
   font-size: 19px !important;
   font-weight: 800 !important;
 }
@@ -1396,9 +1314,9 @@ const dashboardStyles = `
   padding: 7px 12px;
   border: 1px solid #E5EAF0 !important;
   border-radius: 30px !important;
-  background: #FFFFFF !important;
-  color: #64748B !important;
-  font-size: 11px;
+  background: var(--color-surface) !important;
+  color: var(--color-muted) !important;
+  font-size: 0.75rem;
 }
 
 .dashboard-stat-section {
@@ -1415,8 +1333,8 @@ const dashboardStyles = `
   padding: 23px;
   overflow: hidden;
   border-radius: 18px;
-  background: linear-gradient(145deg, #1B365D, #102944);
-  box-shadow: 0 10px 25px rgba(27,54,93,.14);
+  background: linear-gradient(145deg, var(--color-primary), #102944);
+  box-shadow: var(--shadow-sm);
 }
 
 .hero-top {
@@ -1433,9 +1351,9 @@ const dashboardStyles = `
   justify-content: center;
   width: 39px;
   height: 39px;
-  border: 1px solid rgba(212,175,55,.3);
+  border: 1px solid rgb(217 164 65 / .3);
   border-radius: 12px;
-  background: rgba(212,175,55,.12);
+  background: rgb(217 164 65 / .12);
   color: #E9CC75;
   font-size: 18px;
 }
@@ -1443,11 +1361,11 @@ const dashboardStyles = `
 .hero-tag {
   margin: 0 !important;
   padding: 5px 9px !important;
-  border: 1px solid rgba(212,175,55,.35) !important;
+  border: 1px solid rgb(217 164 65 / .35) !important;
   border-radius: 30px !important;
-  background: rgba(212,175,55,.1) !important;
+  background: rgb(217 164 65 / .1) !important;
   color: #F0D98C !important;
-  font-size: 9px !important;
+  font-size: 0.75rem !important;
   font-weight: 700;
 }
 
@@ -1459,7 +1377,7 @@ const dashboardStyles = `
 
 .hero-title {
   margin: 0 0 10px !important;
-  color: #FFFFFF !important;
+  color: var(--color-surface) !important;
   font-size: 20px !important;
   font-weight: 700 !important;
 }
@@ -1468,7 +1386,7 @@ const dashboardStyles = `
   display: block;
   max-width: 290px;
   color: rgba(255,255,255,.64) !important;
-  font-size: 11px;
+  font-size: 0.75rem;
   line-height: 1.8;
 }
 
@@ -1487,7 +1405,7 @@ const dashboardStyles = `
 .hero-number-label {
   margin-top: 5px;
   color: rgba(255,255,255,.55);
-  font-size: 10px;
+  font-size: 0.75rem;
 }
 
 .hero-background-icon {
@@ -1504,15 +1422,15 @@ const dashboardStyles = `
   min-height: 130px;
   border: 1px solid #EAEFF4 !important;
   border-radius: 15px !important;
-  background: #FFFFFF;
-  box-shadow: 0 4px 15px rgba(27,54,93,.035);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
   transition: all .25s ease;
 }
 
 .dashboard-stat-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(212,175,55,.45) !important;
-  box-shadow: 0 10px 24px rgba(27,54,93,.09);
+  border-color: rgb(217 164 65 / .45) !important;
+  box-shadow: var(--shadow-sm);
 }
 
 .dashboard-stat-card .ant-card-body {
@@ -1550,13 +1468,13 @@ const dashboardStyles = `
 
 .dashboard-stat-label {
   color: #8490A0 !important;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.5;
 }
 
 .dashboard-stat-value {
-  color: #1B365D;
+  color: var(--color-primary);
   font-size: clamp(20px, 2vw, 26px);
   font-weight: 800;
   line-height: 1.15;
@@ -1565,7 +1483,7 @@ const dashboardStyles = `
 }
 
 .dashboard-stat-extra {
-  font-size: 9px;
+  font-size: 0.75rem;
 }
 
 .online-indicator {
@@ -1573,7 +1491,7 @@ const dashboardStyles = `
   align-items: center;
   gap: 5px;
   color: #16A34A;
-  font-size: 9px;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -1596,10 +1514,10 @@ const dashboardStyles = `
 
 .dashboard-panel {
   height: 100%;
-  border: 1px solid #E9EDF3 !important;
+  border: 1px solid var(--color-border) !important;
   border-radius: 17px !important;
-  background: #FFFFFF;
-  box-shadow: 0 4px 18px rgba(27,54,93,.035);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .dashboard-panel > .ant-card-head {
@@ -1646,13 +1564,13 @@ const dashboardStyles = `
   height: 32px;
   flex-shrink: 0;
   border-radius: 10px;
-  background: #EAF0F8;
-  color: #1B365D;
+  background: var(--color-info-bg);
+  color: var(--color-primary);
   font-size: 15px;
 }
 
 .dashboard-section-text {
-  color: #1B365D;
+  color: var(--color-primary);
   font-size: 12px;
   font-weight: 800;
   line-height: 1.5;
@@ -1665,7 +1583,7 @@ const dashboardStyles = `
   border-radius: 30px !important;
   background: #F5F1E4 !important;
   color: #927325 !important;
-  font-size: 9px !important;
+  font-size: 0.75rem !important;
   font-weight: 700;
 }
 
@@ -1682,20 +1600,20 @@ const dashboardStyles = `
   padding: 14px;
   border: 1px solid #EEF1F5;
   border-radius: 13px;
-  background: #FFFFFF;
+  background: var(--color-surface);
   cursor: pointer;
   transition: all .2s ease;
 }
 
 .event-item:hover {
-  border-color: rgba(212,175,55,.55);
+  border-color: rgb(217 164 65 / .55);
   background: #FFFEFA;
   transform: translateX(3px);
-  box-shadow: 0 5px 15px rgba(27,54,93,.045);
+  box-shadow: var(--shadow-sm);
 }
 
 .event-item:focus-visible {
-  outline: 2px solid #D4AF37;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
@@ -1713,7 +1631,7 @@ const dashboardStyles = `
 }
 
 .event-time {
-  color: #1B365D;
+  color: var(--color-primary);
   font-size: 17px;
   font-weight: 800;
   line-height: 1.4;
@@ -1722,7 +1640,7 @@ const dashboardStyles = `
 
 .event-date {
   color: #8793A3;
-  font-size: 9px;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -1753,7 +1671,7 @@ const dashboardStyles = `
   border-radius: 5px !important;
   background: #EEF3F8 !important;
   color: #55708F !important;
-  font-size: 9px !important;
+  font-size: 0.75rem !important;
 }
 
 .event-meta {
@@ -1761,7 +1679,7 @@ const dashboardStyles = `
   flex-wrap: wrap;
   gap: 5px 13px;
   color: #929CAB;
-  font-size: 10px;
+  font-size: 0.75rem;
 }
 
 .event-meta span {
@@ -1785,13 +1703,13 @@ const dashboardStyles = `
   border-radius: 50%;
   background: #F5F7FA;
   color: #8995A5;
-  font-size: 11px;
+  font-size: 0.75rem;
   transition: all .2s ease;
 }
 
 .event-item:hover .event-arrow {
-  background: #1B365D;
-  color: #FFFFFF;
+  background: var(--color-primary);
+  color: var(--color-surface);
 }
 
 .dashboard-right-column {
@@ -1814,7 +1732,7 @@ const dashboardStyles = `
 }
 
 .monthly-stat:hover {
-  border-color: rgba(212,175,55,.5);
+  border-color: rgb(217 164 65 / .5);
   background: #FFFEFA;
 }
 
@@ -1828,18 +1746,18 @@ const dashboardStyles = `
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #D4AF37;
+  background: var(--color-accent);
 }
 
 .month-label {
   color: #7E8A9A !important;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
 .month-value {
   margin-top: 7px;
-  color: #1B365D;
+  color: var(--color-primary);
   font-size: 24px;
   font-weight: 800;
   line-height: 1.2;
@@ -1848,7 +1766,7 @@ const dashboardStyles = `
 .month-unit {
   margin-top: 4px;
   color: #A0A9B5 !important;
-  font-size: 9px;
+  font-size: 0.75rem;
 }
 
 .group-item {
@@ -1870,7 +1788,7 @@ const dashboardStyles = `
 
 .group-name {
   color: #34465E !important;
-  font-size: 11px;
+  font-size: 0.75rem;
   overflow-wrap: anywhere;
 }
 
@@ -1879,7 +1797,7 @@ const dashboardStyles = `
   align-items: center;
   gap: 5px;
   color: #929CAB;
-  font-size: 10px;
+  font-size: 0.75rem;
 }
 
 .group-date .anticon {
@@ -1921,14 +1839,14 @@ const dashboardStyles = `
 
 .timeline-title {
   color: #34465E !important;
-  font-size: 11px;
+  font-size: 0.75rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .timeline-date {
   color: #929CAB !important;
-  font-size: 9px;
+  font-size: 0.75rem;
 }
 
 .timeline-tag {
@@ -1938,7 +1856,7 @@ const dashboardStyles = `
   border-radius: 5px !important;
   background: #F3F5F8 !important;
   color: #8793A3 !important;
-  font-size: 9px !important;
+  font-size: 0.75rem !important;
 }
 
 .dashboard-empty-wrapper {
@@ -1962,7 +1880,7 @@ const dashboardStyles = `
   margin-top: 18px;
   border-top: 1px solid #E7EBF1;
   color: #929CAB;
-  font-size: 10px;
+  font-size: 0.75rem;
 }
 
 .dashboard-footer-left,
@@ -1973,7 +1891,7 @@ const dashboardStyles = `
 }
 
 .dashboard-footer-left .anticon {
-  color: #1B365D;
+  color: var(--color-primary);
 }
 
 .dashboard-footer-right .anticon {
@@ -1984,7 +1902,7 @@ const dashboardStyles = `
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #1B365D;
+  color: var(--color-primary);
   font-weight: 800;
   font-size: 14px;
 }
@@ -2000,7 +1918,7 @@ const dashboardStyles = `
 .drawer-hero {
   padding: 22px;
   border-radius: 15px;
-  background: linear-gradient(140deg, #1B365D, #284D76);
+  background: linear-gradient(140deg, var(--color-primary), #284D76);
 }
 
 .drawer-hero-icon {
@@ -2010,9 +1928,9 @@ const dashboardStyles = `
   width: 39px;
   height: 39px;
   margin-bottom: 15px;
-  border: 1px solid rgba(212,175,55,.3);
+  border: 1px solid rgb(217 164 65 / .3);
   border-radius: 11px;
-  background: rgba(212,175,55,.13);
+  background: rgb(217 164 65 / .13);
   color: #E8CB76;
   font-size: 17px;
 }
@@ -2021,14 +1939,14 @@ const dashboardStyles = `
   display: block;
   margin-bottom: 7px;
   color: #E8CB76;
-  font-size: 9px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: .8px;
 }
 
 .drawer-event-title {
   margin: 0 !important;
-  color: #FFFFFF !important;
+  color: var(--color-surface) !important;
   font-size: 19px !important;
   line-height: 1.6 !important;
 }
@@ -2036,24 +1954,24 @@ const dashboardStyles = `
 .drawer-descriptions .ant-descriptions-item-label {
   width: 110px;
   color: #7F8B9B;
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 .drawer-descriptions .ant-descriptions-item-content {
   color: #34465E;
-  font-size: 11px;
+  font-size: 0.75rem;
   overflow-wrap: anywhere;
 }
 
 .drawer-time {
-  color: #1B365D;
+  color: var(--color-primary);
   font-size: 17px;
 }
 
 .drawer-date {
   margin-top: 3px;
   color: #8B95A3;
-  font-size: 10px;
+  font-size: 0.75rem;
 }
 
 .drawer-notice {
@@ -2073,7 +1991,7 @@ const dashboardStyles = `
 .drawer-notice-text {
   margin: 0 !important;
   color: #738196;
-  font-size: 10px;
+  font-size: 0.75rem;
   line-height: 1.8;
 }
 
@@ -2089,8 +2007,8 @@ const dashboardStyles = `
   justify-content: center;
   min-height: 65vh;
   padding: 24px;
-  background: #F4F6FA;
-  font-family: 'Be Vietnam Pro', sans-serif;
+  background: var(--color-background);
+  font-family: var(--font-sans);
 }
 
 .dashboard-loading-card {
@@ -2104,7 +2022,7 @@ const dashboardStyles = `
 
 .dashboard-loading-card h5 {
   margin: 7px 0 0 !important;
-  color: #1B365D;
+  color: var(--color-primary);
 }
 
 .loading-logo {
@@ -2115,10 +2033,10 @@ const dashboardStyles = `
   height: 58px;
   margin-bottom: 8px;
   border-radius: 17px;
-  background: #1B365D;
+  background: var(--color-primary);
   color: #E8CB76;
   font-size: 25px;
-  box-shadow: 0 8px 20px rgba(27,54,93,.17);
+  box-shadow: var(--shadow-sm);
 }
 
 .dashboard-error-card {
@@ -2127,7 +2045,7 @@ const dashboardStyles = `
   padding: 25px;
   border-radius: 18px !important;
   text-align: center;
-  box-shadow: 0 8px 30px rgba(27,54,93,.07);
+  box-shadow: var(--shadow-sm);
 }
 
 .dashboard-error-card .ant-card-body {
@@ -2139,7 +2057,7 @@ const dashboardStyles = `
 
 .dashboard-error-card h4 {
   margin: 5px 0 !important;
-  color: #1B365D;
+  color: var(--color-primary);
 }
 
 .error-icon {
@@ -2164,9 +2082,6 @@ const dashboardStyles = `
 /* TABLET */
 
 @media (max-width: 1199px) {
-  .dashboard-editorial {
-    padding: 22px 20px;
-  }
 
   .dashboard-hero-card {
     min-height: 230px;
@@ -2191,9 +2106,6 @@ const dashboardStyles = `
 /* MOBILE */
 
 @media (max-width: 767px) {
-  .dashboard-editorial {
-    padding: 16px 12px;
-  }
 
   .dashboard-top-header {
     align-items: flex-start;
@@ -2212,7 +2124,7 @@ const dashboardStyles = `
   }
 
   .dashboard-sub-title {
-    font-size: 11px;
+    font-size: 0.75rem;
   }
 
   .dashboard-header-actions {
@@ -2239,13 +2151,13 @@ const dashboardStyles = `
   }
 
   .clock-date {
-    font-size: 9px;
+    font-size: 0.75rem;
   }
 
   .dashboard-refresh-button {
     height: 42px !important;
     padding: 0 12px !important;
-    font-size: 11px;
+    font-size: 0.75rem;
   }
 
   .liturgical-banner {
@@ -2310,7 +2222,7 @@ const dashboardStyles = `
   }
 
   .dashboard-stat-label {
-    font-size: 9px;
+    font-size: 0.75rem;
   }
 
   .dashboard-stat-value {
@@ -2338,7 +2250,7 @@ const dashboardStyles = `
   }
 
   .dashboard-section-text {
-    font-size: 11px;
+    font-size: 0.75rem;
   }
 
   .sacred-status-tag {
@@ -2365,18 +2277,18 @@ const dashboardStyles = `
   }
 
   .event-title {
-    font-size: 10px;
+    font-size: 0.75rem;
   }
 
   .event-meta {
-    font-size: 9px;
+    font-size: 0.75rem;
     gap: 5px 8px;
   }
 
   .event-arrow {
     width: 23px;
     height: 23px;
-    font-size: 9px;
+    font-size: 0.75rem;
   }
 
   .dashboard-right-column {
@@ -2407,9 +2319,6 @@ const dashboardStyles = `
 /* SMALL MOBILE */
 
 @media (max-width: 420px) {
-  .dashboard-editorial {
-    padding: 12px 9px;
-  }
 
   .sacred-badge {
     padding: 6px 9px;
@@ -2421,7 +2330,7 @@ const dashboardStyles = `
   }
 
   .dashboard-sub-title {
-    font-size: 10px;
+    font-size: 0.75rem;
   }
 
   .dashboard-stat-card {
@@ -2463,7 +2372,7 @@ const dashboardStyles = `
   }
 
   .event-title {
-    font-size: 9px;
+    font-size: 0.75rem;
   }
 
   .event-meta {
@@ -2490,7 +2399,7 @@ const dashboardStyles = `
   }
 
   .dashboard-section-text {
-    font-size: 10px;
+    font-size: 0.75rem;
   }
 
   .sacred-status-tag {
@@ -2499,7 +2408,7 @@ const dashboardStyles = `
   }
 
   .dashboard-date-tag {
-    font-size: 9px;
+    font-size: 0.75rem;
     padding: 5px 8px;
   }
 

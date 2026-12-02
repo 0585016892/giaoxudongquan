@@ -1,0 +1,213 @@
+.page-hero-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  padding: var(--space-2) 0 var(--space-5);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-hero-header-content { flex: 1 1 21rem; min-width: 0; }
+
+.page-hero-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  color: var(--color-warning-ink);
+  font-weight: 650;
+  font-size: 0.8125rem;
+}
+
+.page-hero-title {
+  margin: 0;
+  color: var(--color-primary-dark);
+  font-family: var(--font-sans);
+  font-size: var(--text-page);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.23;
+  overflow-wrap: anywhere;
+}
+
+.page-hero-description {
+  max-width: 64ch;
+  margin: var(--space-2) 0 0;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.page-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.page-hero-actions:empty { display: none; }
+.page-hero-actions > * { min-width: 0; max-width: 100%; }
+.faith-app-button.ant-btn { height: auto; min-height: var(--control-md); white-space: normal; padding-block: var(--space-2); }
+.faith-app-button.ant-btn-sm { min-height: var(--control-sm); }
+.faith-app-button.ant-btn-lg { min-height: var(--control-lg); }
+
+.faith-stat-card.ant-card {
+  min-width: 0;
+  height: 100%;
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.faith-stat-card .ant-card-body { padding: clamp(12px, 2vw, 20px); }
+.faith-stat-card .ant-statistic-title { color: var(--color-muted); font-size: 0.875rem; font-weight: 600; }
+.faith-stat-card .ant-statistic-content {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  overflow-wrap: anywhere;
+  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.faith-stat-card .ant-statistic-content-prefix { font-size: 0.75em; }
+
+:is(.admin-layout-content-inner, .ant-modal, .ant-drawer) :where(.ant-card, .ant-card-body, .ant-space-item, .ant-col, .ant-table-wrapper, .ant-tabs) {
+  min-width: 0;
+}
+
+:is(.admin-layout-content-inner, .ant-modal, .ant-drawer) :where(.ant-input, .ant-input-affix-wrapper, .ant-picker, .ant-select, .ant-input-number, .ant-cascader) {
+  max-width: 100%;
+}
+
+:where(.ant-form-item-label) > label { font-weight: 600; }
+:where(.ant-form-item-explain-error) { overflow-wrap: anywhere; }
+:where(.ant-typography, .ant-alert-description, .ant-empty-description) { overflow-wrap: anywhere; }
+
+:where(.ant-table-wrapper) {
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.ant-table-wrapper) .ant-table-content {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+:where(.ant-table-wrapper) .ant-table-body { overscroll-behavior-inline: contain; }
+:where(.ant-table-wrapper) :where(.ant-table-thead > tr > th, .ant-table-tbody > tr > td) { overflow-wrap: anywhere; }
+:where(.ant-table-wrapper) .ant-table-placeholder .ant-empty { margin-block: var(--space-6); }
+:where(.ant-pagination) { row-gap: var(--space-2); }
+:where(.ant-tag) { max-width: 100%; height: auto; white-space: normal; overflow-wrap: anywhere; font-weight: 500; }
+
+:where(.ant-modal) > .ant-modal-container {
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-popover);
+}
+
+:where(.ant-modal, .ant-drawer) :where(.ant-modal-title, .ant-drawer-title) {
+  color: var(--color-primary-dark);
+  overflow-wrap: anywhere;
+}
+
+:where(.ant-modal) .ant-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+:where(.ant-modal) .ant-modal-footer .ant-btn + .ant-btn { margin-inline-start: 0; }
+:where(.ant-drawer) .ant-drawer-content-wrapper { max-width: 100vw; }
+:where(.ant-drawer) .ant-drawer-body { overscroll-behavior: contain; }
+
+:where(.ant-dropdown, .ant-select-dropdown, .ant-picker-dropdown, .ant-popover) {
+  max-width: calc(100vw - 16px);
+}
+
+.help-chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: clamp(200px, 49dvh, 450px);
+}
+
+.help-chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+}
+
+.help-chat-message {
+  display: flex;
+  align-items: start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.help-chat-message.is-user { justify-content: flex-end; }
+.help-chat-message .ant-avatar { flex: none; }
+.help-chat-bubble {
+  max-width: min(80%, 64ch);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.help-chat-message.is-user .help-chat-bubble { background: var(--color-primary); color: var(--color-surface); }
+
+@media (max-width: 767px) {
+  .page-hero-header { margin-bottom: var(--space-4); padding-bottom: var(--space-4); }
+  .page-hero-header-content { flex-basis: 100%; }
+
+  :where(.admin-layout-content-inner, .ant-modal, .ant-drawer) :where(.ant-btn-icon-only, .ant-pagination-item, .ant-pagination-prev, .ant-pagination-next) {
+    min-width: var(--control-md);
+    min-height: var(--control-md);
+  }
+
+  :where(.ant-modal-wrap:not(.ant-modal-centered)) > .ant-modal { top: var(--space-2); }
+
+  .ant-modal:not(.ant-modal-confirm):not(.ant-modal-fullscreen) > .ant-modal-container {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 24px);
+    padding: var(--space-4);
+  }
+
+  .ant-modal > .ant-modal-container > .ant-modal-body {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .ant-modal .ant-modal-header { padding-inline-end: 40px; }
+  .ant-modal .ant-modal-close { width: var(--touch-target); height: var(--touch-target); }
+  .ant-drawer .ant-drawer-body { padding: var(--space-4); }
+}
+
+@media (max-width: 575px) {
+  .page-hero-actions { width: 100%; }
+  .page-hero-actions > .ant-btn { flex: 1 1 8rem; min-height: var(--touch-target); }
+
+  :where(.ant-form-vertical) > .ant-row > .ant-col {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  :where(.ant-table-wrapper) .ant-table-content > table:has(.ant-table-thead th:nth-child(5)) {
+    min-width: 580px;
+  }
+}

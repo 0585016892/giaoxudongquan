@@ -1,3 +1,4 @@
+import PageHeroHeader from "../components/common/PageHeroHeader";
 import React, { useEffect, useState, useCallback } from "react";
 import {
   Table,
@@ -16,7 +17,6 @@ import {
   Divider,
   Tooltip,
   DatePicker,
-  ConfigProvider,
   Descriptions,
   Tabs,
   Alert,
@@ -56,9 +56,8 @@ const { Title, Text } = Typography;
 const { Option } = Select;
 const { TextArea } = Input;
 
-const primaryNavy = "#1B365D";
-const accentGold = "#D4AF37";
-const softBg = "#FAFAFA";
+const primaryNavy = "#173B5E";
+const accentGold = "#D9A441";
 
 const SACRAMENT_TYPES = {
   BAPTISM: { label: "Rửa Tội", color: "blue", dateKey: "baptism_date" },
@@ -484,6 +483,7 @@ const SacramentPage = () => {
         <Space size="small">
           <Tooltip title="In Giấy Trích Lục">
             <Button
+              aria-label="In Giấy Trích Lục"
               type="text"
               icon={
                 <PrinterOutlined style={{ color: primaryNavy, fontSize: 16 }} />
@@ -493,6 +493,7 @@ const SacramentPage = () => {
           </Tooltip>
           <Tooltip title="Chỉnh sửa">
             <Button
+              aria-label="Chỉnh sửa"
               type="text"
               icon={
                 <EditOutlined style={{ color: primaryNavy, fontSize: 16 }} />
@@ -511,6 +512,7 @@ const SacramentPage = () => {
           >
             <Tooltip title="Xóa">
               <Button
+                aria-label="Xóa hồ sơ bí tích này?"
                 type="text"
                 danger
                 icon={<DeleteOutlined style={{ fontSize: 16 }} />}
@@ -548,89 +550,61 @@ const SacramentPage = () => {
   ];
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 12,
-          colorBgLayout: softBg,
-          fontFamily: "'Be Vietnam Pro', -apple-system, sans-serif",
-        },
-      }}
-    >
-      <div
-        style={{ padding: "30px 20px", background: softBg, minHeight: "100vh" }}
-      >
-        <div style={{ maxWidth: 1250, margin: "0 auto" }}>
-          {/* HEADER BAR & NHÓM NÚT EXCEL / THÊM MỚI */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              marginBottom: 20,
-              flexWrap: "wrap",
-              gap: 12,
-            }}
-          >
-            <div>
-              <Tag color="gold" style={{ borderRadius: 20, fontWeight: 700 }}>
-                <SafetyCertificateOutlined /> SỔ MỤC VỤ GIÁO PHẬN
-              </Tag>
-              <Title
-                level={2}
-                style={{ color: primaryNavy, margin: "6px 0 0 0" }}
-              >
-                QUẢN LÝ SỔ BÍ TÍCH
-              </Title>
-            </div>
-            <Space wrap>
-              <Button
-                icon={<ReloadOutlined />}
-                onClick={() => loadData(1, activeTab)}
-              >
-                Làm mới
-              </Button>
+    <>
+      <div className="sacrament-workspace">
+        <div>
+          <PageHeroHeader
+            title="Sổ bí tích"
+            description="Tra cứu, cập nhật và in trích lục bí tích."
+            extra={
+              <Space wrap>
+                <Button
+                  icon={<ReloadOutlined />}
+                  onClick={() => loadData(1, activeTab)}
+                >
+                  Làm mới
+                </Button>
 
-              <Button
-                icon={<DownloadOutlined />}
-                onClick={handleExportExcel}
-                style={{ fontWeight: 600 }}
-              >
-                Xuất Excel
-              </Button>
+                <Button
+                  icon={<DownloadOutlined />}
+                  onClick={handleExportExcel}
+                  style={{ fontWeight: 600 }}
+                >
+                  Xuất Excel
+                </Button>
 
-              <Upload
-                beforeUpload={handleImportExcel}
-                showUploadList={false}
-                accept=".xlsx, .xls"
-              >
-                <Button icon={<UploadOutlined />}>Nhập Excel</Button>
-              </Upload>
+                <Upload
+                  beforeUpload={handleImportExcel}
+                  showUploadList={false}
+                  accept=".xlsx, .xls"
+                >
+                  <Button icon={<UploadOutlined />}>Nhập Excel</Button>
+                </Upload>
 
-              <Button
-                type="link"
-                size="small"
-                onClick={handleDownloadTemplate}
-                style={{ color: "#64748b", padding: 0 }}
-              >
-                Tải file mẫu
-              </Button>
+                <Button
+                  type="link"
+                  size="small"
+                  onClick={handleDownloadTemplate}
+                  style={{ color: "#64748b", padding: 0 }}
+                >
+                  Tải file mẫu
+                </Button>
 
-              <Button
-                type="primary"
-                icon={<PlusOutlined />}
-                onClick={() => openModal()}
-                style={{ background: primaryNavy, fontWeight: 700, height: 40 }}
-              >
-                Khai Báo Bí Tích Mới
-              </Button>
-            </Space>
-          </div>
+                <Button
+                  type="primary"
+                  icon={<PlusOutlined />}
+                  onClick={() => openModal()}
+                  style={{ background: primaryNavy, fontWeight: 700, height: 40 }}
+                >
+                  Khai báo bí tích
+                </Button>
+              </Space>
+            }
+          />
 
           {/* TABS CHIA CÁC BÍ TÍCH */}
           <Card
-            bordered={false}
-            style={{ marginBottom: 16, borderRadius: 16, paddingBottom: 0 }}
+            className="sacrament-tabs-card"
           >
             <Tabs
               activeKey={activeTab}
@@ -642,10 +616,11 @@ const SacramentPage = () => {
           </Card>
 
           {/* FILTER SEARCH BAR */}
-          <Card bordered={false} style={{ marginBottom: 20, borderRadius: 16 }}>
+          <Card className="sacrament-search-card">
             <Row gutter={[16, 16]}>
               <Col xs={24} md={18}>
                 <Input
+                  aria-label="Tìm theo tên giáo dân, linh mục, người đỡ đầu"
                   placeholder="Tìm theo tên giáo dân, linh mục, người đỡ đầu..."
                   prefix={<SearchOutlined style={{ color: "#94a3b8" }} />}
                   value={keyword}
@@ -1183,7 +1158,7 @@ const SacramentPage = () => {
                     style={{
                       color: primaryNavy,
                       margin: "8px 0 4px 0",
-                      fontFamily: "'Playfair Display', Georgia, serif",
+                      fontFamily: "var(--font-sans)",
                     }}
                   >
                     GIẤY TRÍCH LỤC BÍ TÍCH{" "}
@@ -1376,7 +1351,7 @@ const SacramentPage = () => {
       `,
         }}
       />
-    </ConfigProvider>
+    </>
   );
 };
 

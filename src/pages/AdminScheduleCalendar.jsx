@@ -1,3 +1,4 @@
+import PageHeroHeader from "../components/common/PageHeroHeader";
 import React, { useEffect, useState, useCallback } from "react";
 import {
   Calendar,
@@ -29,7 +30,6 @@ import {
   UserOutlined,
   EditOutlined,
   HomeOutlined,
-  CompassOutlined,
   BookOutlined,
 } from "@ant-design/icons";
 import viVN from "antd/lib/locale/vi_VN";
@@ -39,13 +39,12 @@ import { useSchedule } from "../hooks/useSchedule";
 import { useChurch } from "../hooks/useChurch";
 
 dayjs.locale("vi");
-const { Title, Text, Paragraph } = Typography;
+const { Text } = Typography;
 
 // Bảng màu thiết kế Tôn Nghiêm (Editorial Sacred Palette)
-const primaryNavy = "#1B365D"; // Xanh Đêm Navy
-const accentGold = "#D4AF37"; // Vàng Đồng
-const textDark = "#1E293B";
-const softBg = "#FAFAFA";
+const primaryNavy = "#173B5E"; // Xanh Đêm Navy
+const accentGold = "#D9A441"; // Vàng Đồng
+const textDark = "#243447";
 
 // Cấu hình loại lễ với màu sắc đồng bộ
 const TYPE_CONFIG = {
@@ -212,9 +211,10 @@ const AdminScheduleCalendar = () => {
           return (
             <Tooltip
               key={item.id}
-              title={`${item.title} — 主 tế: ${item.priest || "Chưa phân công"}`}
+              title={`${item.title} · Chủ tế: ${item.priest || "Chưa phân công"}`}
             >
-              <div
+              <button
+                type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   setSelected(item);
@@ -233,16 +233,16 @@ const AdminScheduleCalendar = () => {
                   }`,
                 }}
               >
-                <div className="event-info">
+                <span className="event-info">
                   {item.is_priority && (
                     <StarFilled style={{ color: accentGold, marginRight: 4 }} />
                   )}
                   <span className="event-title-text">{item.title}</span>
-                </div>
+                </span>
                 <span className="event-time-badge">
                   {item.event_time ? item.event_time.slice(0, 5) : "--:--"}
                 </span>
-              </div>
+              </button>
             </Tooltip>
           );
         })}
@@ -251,36 +251,15 @@ const AdminScheduleCalendar = () => {
   };
 
   return (
-    <ConfigProvider
-      locale={viVN}
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 12,
-          colorBgLayout: softBg,
-          fontFamily: "'Be Vietnam Pro', -apple-system, sans-serif",
-        },
-      }}
-    >
+    <ConfigProvider locale={viVN}>
       <div className="schedule-editorial-layout">
         <div className="schedule-editorial-container">
           {/* HEADER BAR */}
-          <div className="schedule-header-section">
-            <div className="header-text-group">
-              <span className="sacred-badge">
-                <CompassOutlined /> HỆ THỐNG QUẢN LÝ PHỤNG VỤ
-              </span>
-              <Title level={2} className="schedule-main-title">
-                LỊCH PHỤNG VỤ GIÁO XỨ
-              </Title>
-              <Paragraph className="schedule-sub-title">
-                Thiết lập danh mục giờ lễ, phân công chủ tế và quản lý sự kiện
-                tôn giáo theo tuần.
-              </Paragraph>
-            </div>
-
-            <div className="header-action-group">
-              <Space wrap size="middle">
+          <PageHeroHeader
+            title="Lịch phụng vụ"
+            description="Theo dõi giờ lễ, chủ tế và sự kiện theo từng giáo xứ hoặc giáo họ."
+            extra={
+              <Space wrap size="small" className="schedule-controls">
                 {/* SELECT CHỌN GIÁO XỨ */}
                 <Select
                   value={currentChurchId ?? undefined}
@@ -289,6 +268,7 @@ const AdminScheduleCalendar = () => {
                     setCurrentChurchId(Number(value));
                   }}
                   style={{ width: 260 }}
+                  aria-label="Chọn giáo xứ hoặc giáo họ"
                   placeholder="Chọn giáo xứ / giáo họ"
                   allowClear={false}
                   suffixIcon={<HomeOutlined style={{ color: accentGold }} />}
@@ -315,11 +295,11 @@ const AdminScheduleCalendar = () => {
                   }}
                   className="add-schedule-btn"
                 >
-                  Thêm Lễ Mới
+                  Thêm lễ
                 </Button>
               </Space>
-            </div>
-          </div>
+            }
+          />
 
           {/* CHÚ THÍCH PHÂN LOẠI LỄ */}
           <Card bordered={false} className="legend-card">
@@ -371,22 +351,25 @@ const AdminScheduleCalendar = () => {
 
           {/* MAIN CALENDAR CARD */}
           <Card bordered={false} className="main-calendar-card">
-            <Calendar
-              dateCellRender={dateCellRender}
-              onSelect={(val, info) => {
-                if (info.source === "date" && currentChurchId) {
-                  setSelected(null);
-                  form.resetFields();
-                  form.setFieldsValue({
-                    event_date: val,
-                    type: "THUONG",
-                    church_name: getSelectedChurchName(),
-                  });
-                  setOpen(true);
-                }
-              }}
-              className="custom-editorial-calendar"
-            />
+            <p className="schedule-scroll-hint">Lướt ngang trên lịch để xem đủ bảy ngày.</p>
+            <div className="schedule-calendar-scroll" tabIndex={0} role="region" aria-label="Lịch phụng vụ theo ngày">
+              <Calendar
+                dateCellRender={dateCellRender}
+                onSelect={(val, info) => {
+                  if (info.source === "date" && currentChurchId) {
+                    setSelected(null);
+                    form.resetFields();
+                    form.setFieldsValue({
+                      event_date: val,
+                      type: "THUONG",
+                      church_name: getSelectedChurchName(),
+                    });
+                    setOpen(true);
+                  }
+                }}
+                className="custom-editorial-calendar"
+              />
+            </div>
           </Card>
         </div>
 
@@ -608,13 +591,8 @@ const AdminScheduleCalendar = () => {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-            @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
-
             .schedule-editorial-layout {
-              background: ${softBg};
-              min-height: 100vh;
-              padding: 40px 20px 80px 20px;
-              font-family: 'Be Vietnam Pro', sans-serif;
+              font-family: var(--font-sans);
               color: ${textDark};
             }
 
@@ -634,12 +612,12 @@ const AdminScheduleCalendar = () => {
             }
 
             .sacred-badge {
-              background: rgba(212, 175, 55, 0.15);
+              background: rgb(217 164 65 / 0.15);
               border: 1px solid ${accentGold};
               color: ${primaryNavy};
               padding: 4px 14px;
               border-radius: 20px;
-              font-size: 11px;
+              font-size: 0.75rem;
               font-weight: 700;
               letter-spacing: 1px;
               display: inline-flex;
@@ -649,7 +627,7 @@ const AdminScheduleCalendar = () => {
             }
 
             .schedule-main-title {
-              font-family: 'Playfair Display', Georgia, serif !important;
+              font-family: var(--font-sans) !important;
               color: ${primaryNavy} !important;
               margin: 0 !important;
               font-weight: 700 !important;
@@ -657,7 +635,7 @@ const AdminScheduleCalendar = () => {
             }
 
             .schedule-sub-title {
-              color: #64748b;
+              color: var(--color-muted);
               margin: 4px 0 0 0 !important;
               font-size: 14px;
             }
@@ -667,7 +645,7 @@ const AdminScheduleCalendar = () => {
               height: 42px !important;
               display: flex;
               align-items: center;
-              border-color: rgba(212, 175, 55, 0.4) !important;
+              border-color: rgb(217 164 65 / 0.4) !important;
             }
 
             .add-schedule-btn {
@@ -676,14 +654,14 @@ const AdminScheduleCalendar = () => {
               height: 42px !important;
               border-radius: 10px !important;
               font-weight: 700 !important;
-              box-shadow: 0 4px 14px rgba(27, 54, 93, 0.2);
+              box-shadow: var(--shadow-sm);
             }
 
             /* Legend Card */
             .legend-card {
               border-radius: 16px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(27, 54, 93, 0.08) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(23 59 94 / 0.08) !important;
               margin-bottom: 20px;
               padding: 4px;
             }
@@ -691,9 +669,9 @@ const AdminScheduleCalendar = () => {
             /* Main Calendar Card */
             .main-calendar-card {
               border-radius: 20px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(212, 175, 55, 0.25) !important;
-              box-shadow: 0 10px 30px rgba(27, 54, 93, 0.05) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(217 164 65 / 0.25) !important;
+              box-shadow: var(--shadow-sm) !important;
               padding: 12px;
             }
 
@@ -702,7 +680,7 @@ const AdminScheduleCalendar = () => {
             }
 
             .custom-editorial-calendar .ant-picker-cell-selected .ant-picker-calendar-date {
-              background: rgba(212, 175, 55, 0.12) !important;
+              background: rgb(217 164 65 / 0.12) !important;
             }
 
             .custom-editorial-calendar .ant-picker-calendar-date-value {
@@ -726,14 +704,14 @@ const AdminScheduleCalendar = () => {
               display: flex;
               justify-content: space-between;
               align-items: center;
-              font-size: 11px;
+              font-size: 0.75rem;
               transition: all 0.2s ease;
               box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
             }
 
             .event-tag-card:hover {
               transform: translateY(-1px);
-              box-shadow: 0 4px 10px rgba(27, 54, 93, 0.12);
+              box-shadow: var(--shadow-sm);
             }
 
             .event-tag-card.priority-event {
@@ -756,10 +734,10 @@ const AdminScheduleCalendar = () => {
             }
 
             .event-time-badge {
-              font-size: 10px;
+              font-size: 0.75rem;
               font-weight: 700;
               color: ${accentGold};
-              background: rgba(27, 54, 93, 0.06);
+              background: rgb(23 59 94 / 0.06);
               padding: 1px 6px;
               border-radius: 4px;
               flex-shrink: 0;
@@ -774,7 +752,7 @@ const AdminScheduleCalendar = () => {
               display: flex;
               align-items: center;
               gap: 8px;
-              font-family: 'Playfair Display', serif;
+              font-family: var(--font-sans);
               color: ${primaryNavy};
               font-size: 18px;
               font-weight: 700;
@@ -799,7 +777,7 @@ const AdminScheduleCalendar = () => {
 
             .custom-scroll::-webkit-scrollbar { width: 3px; }
             .custom-scroll::-webkit-scrollbar-thumb {
-              background: rgba(212, 175, 55, 0.3);
+              background: rgb(217 164 65 / 0.3);
               border-radius: 4px;
             }
           `,

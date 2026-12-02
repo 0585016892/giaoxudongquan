@@ -7,7 +7,6 @@ import {
   Col,
   Button,
   Tag,
-  ConfigProvider,
   Alert,
   Progress,
 } from "antd";
@@ -25,10 +24,10 @@ import { useRag } from "../context/RagContext";
 
 const { Title, Text, Paragraph } = Typography;
 
-const primaryNavy = "#1B365D";
-const accentGold = "#D4AF37";
-const textDark = "#1E293B";
-const softBg = "#FAFAFA";
+const primaryNavy = "#173B5E";
+const accentGold = "#D9A441";
+const textDark = "#243447";
+const softBg = "#F7F9FC";
 
 const RagTrainingPage = () => {
   const {
@@ -41,25 +40,14 @@ const RagTrainingPage = () => {
   } = useRag();
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 14,
-          colorBgLayout: softBg,
-          fontFamily: "'Be Vietnam Pro', -apple-system, sans-serif",
-        },
-      }}
-    >
+    <>
       <div className="rag-editorial-layout">
         <div className="rag-editorial-container">
           {/* HEADER BAR */}
 
           <PageHeroHeader
-            badge="HỆ THỐNG TRÍ TUỆ NHÂN TẠO MỤC VỤ"
-            title=" HUẤN LUYỆN AI GIÁO XỨ (RAG)"
-            description="Đồng bộ kho văn bản Lời Chúa, Lịch phụng vụ & Thông tin Giáo xứ
-                để Chatbot thông minh tự động trả lời Giáo dân."
+            title="Huấn luyện trợ lý AI"
+            description="Đồng bộ tài liệu mục vụ và tạo dữ liệu tìm kiếm cho trợ lý."
             refreshLoading={loading}
           />
           {/* CẢNH BÁO TIẾN TRÌNH */}
@@ -219,13 +207,8 @@ const RagTrainingPage = () => {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-            @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
-
             .rag-editorial-layout {
-              background: ${softBg};
-              min-height: 100vh;
-              padding: 40px 20px 80px 20px;
-              font-family: 'Be Vietnam Pro', sans-serif;
+              font-family: var(--font-sans);
               color: ${textDark};
             }
 
@@ -235,12 +218,12 @@ const RagTrainingPage = () => {
             }
 
             .sacred-badge {
-              background: rgba(212, 175, 55, 0.15);
+              background: rgb(217 164 65 / 0.15);
               border: 1px solid ${accentGold};
               color: ${primaryNavy};
               padding: 4px 14px;
               border-radius: 20px;
-              font-size: 11px;
+              font-size: 0.75rem;
               font-weight: 700;
               letter-spacing: 1px;
               display: inline-flex;
@@ -250,7 +233,7 @@ const RagTrainingPage = () => {
             }
 
             .rag-main-title {
-              font-family: 'Playfair Display', Georgia, serif !important;
+              font-family: var(--font-sans) !important;
               color: ${primaryNavy} !important;
               margin: 0 !important;
               font-weight: 700 !important;
@@ -258,16 +241,16 @@ const RagTrainingPage = () => {
             }
 
             .rag-sub-title {
-              color: #64748b;
+              color: var(--color-muted);
               margin: 6px 0 0 0 !important;
               font-size: 14px;
             }
 
             .rag-step-card {
               border-radius: 20px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(212, 175, 55, 0.25) !important;
-              box-shadow: 0 10px 30px rgba(27, 54, 93, 0.05) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(217 164 65 / 0.25) !important;
+              box-shadow: var(--shadow-sm) !important;
               padding: 12px;
               height: 100%;
               display: flex;
@@ -287,13 +270,13 @@ const RagTrainingPage = () => {
               height: 38px;
               border-radius: 12px;
               background: ${primaryNavy};
-              color: #ffffff;
+              color: var(--color-surface);
               display: flex;
               align-items: center;
               justify-content: center;
               font-weight: 800;
               font-size: 16px;
-              font-family: 'Playfair Display', serif;
+              font-family: var(--font-sans);
             }
 
             .step-number-badge.gold {
@@ -301,23 +284,23 @@ const RagTrainingPage = () => {
             }
 
             .gold-step-tag {
-              background: rgba(212, 175, 55, 0.15) !important;
+              background: rgb(217 164 65 / 0.15) !important;
               border: 1px solid ${accentGold} !important;
               color: ${primaryNavy} !important;
               border-radius: 8px;
               font-weight: 700;
-              font-size: 11px;
+              font-size: 0.75rem;
             }
 
             .step-card-title {
-              font-family: 'Playfair Display', serif !important;
+              font-family: var(--font-sans) !important;
               color: ${primaryNavy} !important;
               margin: 0 0 8px 0 !important;
               font-weight: 700 !important;
             }
 
             .step-card-desc {
-              color: #64748b;
+              color: var(--color-muted);
               font-size: 13px;
               line-height: 1.6;
               min-height: 60px;
@@ -333,7 +316,7 @@ const RagTrainingPage = () => {
             .step-action-btn.navy {
               background: ${primaryNavy} !important;
               border-color: ${primaryNavy} !important;
-              box-shadow: 0 4px 14px rgba(27, 54, 93, 0.2);
+              box-shadow: var(--shadow-sm);
             }
 
             .step-action-btn.gold {
@@ -345,9 +328,9 @@ const RagTrainingPage = () => {
 
             .progress-details-card {
               border-radius: 20px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(212, 175, 55, 0.3) !important;
-              box-shadow: 0 10px 30px rgba(27, 54, 93, 0.06) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(217 164 65 / 0.3) !important;
+              box-shadow: var(--shadow-sm) !important;
               padding: 12px;
             }
 
@@ -355,7 +338,7 @@ const RagTrainingPage = () => {
               background: ${softBg};
               padding: 12px 16px;
               border-radius: 10px;
-              border: 1px solid rgba(212, 175, 55, 0.3);
+              border: 1px solid rgb(217 164 65 / 0.3);
               display: flex;
               align-items: flex-start;
               gap: 8px;
@@ -364,7 +347,7 @@ const RagTrainingPage = () => {
           }}
         />
       </div>
-    </ConfigProvider>
+    </>
   );
 };
 

@@ -8,7 +8,6 @@ import {
   Button,
   Tag,
   Space,
-  ConfigProvider,
   Spin,
   Empty,
   Badge,
@@ -102,10 +101,9 @@ const getTranslatedType = (type) => {
 
 const NotificationPage = () => {
   // Bảng màu Truyền Thống & Tôn Nghiêm (Sacred Editorial)
-  const primaryNavy = "#1B365D"; // Xanh Đêm Navy
-  const accentGold = "#D4AF37"; // Vàng Đồng Ánh Kim
-  const textDark = "#1E293B";
-  const softBg = "#FAFAFA";
+  const primaryNavy = "#173B5E"; // Xanh Đêm Navy
+  const accentGold = "#D9A441"; // Vàng Đồng Ánh Kim
+  const textDark = "#243447";
 
   // Data States
   const [notifications, setNotifications] = useState([]);
@@ -442,29 +440,18 @@ const NotificationPage = () => {
   };
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 14,
-          colorBgLayout: softBg,
-          fontFamily: "'Be Vietnam Pro', -apple-system, sans-serif",
-        },
-      }}
-    >
+    <>
       <Layout className="noti-page-root">
         <Content className="noti-page-wrapper">
           <div className="noti-page-container">
             {/* HEADER TRANG */}
 
             <PageHeroHeader
-              badge="TRUNG TÂM THÔNG BÁO MỤC VỤ"
-              title="Quản Lý & Tin Tức Giáo Xứ"
-              description="Theo dõi tin tức sự kiện, lịch phụng vụ và các thông báo chính
-                  thức từ Giáo xứ Đồng Quan."
+              title="Thông báo mục vụ"
+              description="Theo dõi thông báo, lịch phụng vụ và tin tức từ giáo xứ."
               onRefresh={fetchAllData}
               refreshLoading={loading}
-              actionText="Thêm Thông Báo Mới"
+              actionText="Thêm thông báo"
               onAction={() => setIsCreateModalOpen(true)}
             />
 
@@ -522,6 +509,7 @@ const NotificationPage = () => {
                 {/* 1. Tìm kiếm theo từ khóa */}
                 <Col xs={24} md={7}>
                   <Search
+                    aria-label="Tìm thông báo"
                     placeholder="Tìm theo tiêu đề, nội dung..."
                     allowClear
                     enterButton={<SearchOutlined />}
@@ -533,6 +521,7 @@ const NotificationPage = () => {
                 <Col xs={24} sm={12} md={5}>
                   <Select
                     style={{ width: "100%" }}
+                    aria-label="Loại thông báo"
                     value={typeFilter}
                     onChange={setTypeFilter}
                     options={typeOptions}
@@ -543,6 +532,7 @@ const NotificationPage = () => {
                 <Col xs={24} sm={12} md={12} style={{ textAlign: "right" }}>
                   <Space wrap justify="end">
                     <Segmented
+                      aria-label="Trạng thái thông báo"
                       value={statusFilter}
                       onChange={handleStatusFilterChange}
                       options={[
@@ -608,6 +598,7 @@ const NotificationPage = () => {
                         actions={[
                           <Tooltip title="Xem chi tiết" key="view">
                             <Button
+                              aria-label="Xem chi tiết"
                               type="text"
                               icon={
                                 <EyeOutlined style={{ color: primaryNavy }} />
@@ -621,6 +612,7 @@ const NotificationPage = () => {
                           !isRead && (
                             <Tooltip title="Đánh dấu đã đọc" key="mark-read">
                               <Button
+                                aria-label="Đánh dấu đã đọc"
                                 type="text"
                                 icon={
                                   <CheckCircleOutlined
@@ -644,6 +636,7 @@ const NotificationPage = () => {
                           >
                             <Tooltip title="Xóa thông báo">
                               <Button
+                                aria-label="Xóa thông báo này?"
                                 type="text"
                                 danger
                                 icon={<DeleteOutlined />}
@@ -896,17 +889,9 @@ const NotificationPage = () => {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-          @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
-
           .noti-page-root { 
-            background: ${softBg}; 
-            min-height: 100vh; 
-            font-family: 'Be Vietnam Pro', sans-serif;
+            font-family: var(--font-sans);
             color: ${textDark};
-          }
-
-          .noti-page-wrapper { 
-            padding: 60px 20px 80px 20px; 
           }
 
           .noti-page-container { 
@@ -924,12 +909,12 @@ const NotificationPage = () => {
           }
 
           .noti-tag-sacred {
-            background: rgba(212, 175, 55, 0.15);
+            background: rgb(217 164 65 / 0.15);
             border: 1px solid ${accentGold};
             color: ${primaryNavy};
             padding: 6px 18px;
             border-radius: 30px;
-            font-size: 11px;
+            font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 1.5px;
             display: inline-flex;
@@ -939,7 +924,7 @@ const NotificationPage = () => {
           }
 
           .noti-title { 
-            font-family: 'Playfair Display', Georgia, serif !important;
+            font-family: var(--font-sans) !important;
             font-size: clamp(28px, 4.5vw, 38px) !important; 
             font-weight: 700 !important; 
             color: ${primaryNavy} !important; 
@@ -956,7 +941,7 @@ const NotificationPage = () => {
 
           .noti-subtitle { 
             font-size: 15px; 
-            color: #64748b; 
+            color: var(--color-muted);
             max-width: 620px;
             margin: 0 !important;
             line-height: 1.6;
@@ -968,7 +953,7 @@ const NotificationPage = () => {
             font-weight: 700 !important;
             border-radius: 10px !important;
             height: 40px !important;
-            box-shadow: 0 4px 12px rgba(27, 54, 93, 0.2);
+            box-shadow: var(--shadow-sm);
           }
 
           .reload-btn {
@@ -980,22 +965,22 @@ const NotificationPage = () => {
           /* Stat Cards */
           .stat-card {
             border-radius: 16px !important;
-            border: 1px solid rgba(212, 175, 55, 0.25) !important;
-            background: #ffffff !important;
-            box-shadow: 0 4px 16px rgba(27, 54, 93, 0.04) !important;
+            border: 1px solid rgb(217 164 65 / 0.25) !important;
+            background: var(--color-surface) !important;
+            box-shadow: var(--shadow-sm) !important;
           }
 
           .stat-label {
-            font-size: 11px;
+            font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 1px;
-            color: #64748b;
+            color: var(--color-muted);
           }
         `,
           }}
         />
       </Layout>
-    </ConfigProvider>
+    </>
   );
 };
 

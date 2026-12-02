@@ -1,0 +1,302 @@
+.admin-layout {
+  --shell-header-height: 64px;
+  min-height: 100dvh;
+}
+
+.admin-layout-main {
+  min-width: 0;
+  min-height: 100dvh;
+}
+
+.admin-layout-content {
+  min-width: 0;
+  padding: clamp(18px, 2.25vw, 36px);
+  padding-bottom: max(var(--space-8), env(safe-area-inset-bottom));
+}
+
+.admin-layout-content-inner {
+  width: 100%;
+  min-width: 0;
+  max-width: 1540px;
+  margin-inline: auto;
+}
+
+.admin-skip-link {
+  position: fixed;
+  z-index: 1200;
+  inset: 8px auto auto 8px;
+  padding: var(--space-2) var(--space-4);
+  transform: translateY(-150%);
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+}
+
+.admin-skip-link:focus { transform: none; }
+
+.admin-sidebar.ant-layout-sider {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  height: 100dvh;
+  background: var(--color-primary-dark);
+}
+
+.sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  color: var(--color-surface);
+}
+
+.sidebar-brand-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 88px;
+  padding-inline: var(--space-5);
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+}
+
+.sidebar-brand-logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  object-fit: contain;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.sidebar-brand-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.sidebar-brand-copy strong { font-size: 15px; }
+.sidebar-brand-copy span { font-size: 13px; color: var(--color-warm); }
+
+.sidebar-menu-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #506b85 transparent;
+  padding: var(--space-2) var(--space-2) var(--space-4);
+}
+
+.sidebar-menu-scroll .ant-menu { border-inline-end: 0; }
+
+.sidebar-menu-scroll :where(.ant-menu-item, .ant-menu-submenu-title) {
+  white-space: normal;
+  height: auto;
+  min-height: var(--touch-target);
+  line-height: 1.35;
+  padding-block: var(--space-2);
+}
+
+.sidebar-menu-scroll .ant-menu-submenu-title { padding-inline-end: 32px; }
+.sidebar-menu-scroll .ant-menu-title-content { overflow-wrap: anywhere; }
+.sidebar-menu-scroll .ant-menu-item .anticon { font-size: 16px; }
+
+.sidebar-menu-scroll .ant-menu-item-selected {
+  box-shadow: inset 3px 0 var(--color-accent);
+  font-weight: 600;
+}
+
+.sidebar-group-label {
+  padding-block: var(--space-2) var(--space-1);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.sidebar-group-label.collapsed { display: none; }
+
+.admin-sidebar.ant-layout-sider-collapsed .sidebar-brand-header {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.admin-sidebar.ant-layout-sider-collapsed .sidebar-menu-scroll { padding-inline: 0; }
+.admin-sidebar .ant-menu-inline-collapsed { width: 72px; }
+
+.sidebar-footer-copyright {
+  padding: var(--space-3) var(--space-5);
+  padding-bottom: max(var(--space-3), env(safe-area-inset-bottom));
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  color: #b7c9da;
+  font-size: 0.75rem;
+}
+
+.responsive-sidebar-drawer.ant-drawer-section {
+  background: var(--color-primary-dark);
+  color: var(--color-surface);
+}
+
+.responsive-sidebar-drawer .ant-drawer-header {
+  padding: var(--space-2) var(--space-3);
+  padding-top: max(var(--space-2), env(safe-area-inset-top));
+  border-color: rgb(255 255 255 / 12%);
+}
+
+.responsive-sidebar-drawer :is(.ant-drawer-title, .ant-drawer-close) {
+  color: var(--color-surface);
+}
+
+.responsive-sidebar-drawer .ant-drawer-close {
+  width: var(--touch-target);
+  height: var(--touch-target);
+}
+
+.admin-header.ant-layout-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: calc(var(--shell-header-height) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) clamp(16px, 2.25vw, 36px) 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  line-height: normal;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ah-left, .ah-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ah-left { min-width: 0; }
+.ah-right { flex: none; }
+
+.ah-brand {
+  font-weight: 600;
+  color: var(--color-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-header :is(.ah-collapse-button, .ah-action-button).ant-btn {
+  width: var(--touch-target);
+  height: var(--touch-target);
+  flex: none;
+  border-radius: var(--radius-control);
+  color: var(--color-primary);
+  font-size: 18px;
+}
+
+.admin-header :is(.ah-collapse-button, .ah-action-button):hover {
+  background: var(--color-info-bg);
+}
+
+.ah-divider { height: 26px; border-inline-start: 1px solid var(--color-border); }
+
+.ah-user-profile {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ah-user-profile:hover { background: var(--color-info-bg); }
+.ah-user-info { min-width: 0; max-width: 200px; text-align: end; }
+
+.ah-user-name {
+  overflow: hidden;
+  color: var(--color-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.ah-user-role { color: var(--color-muted); font-size: 0.75rem; }
+.ah-user-avatar.ant-avatar { flex: none; background: var(--color-info-bg); color: var(--color-primary); }
+.ah-user-avatar.priest.ant-avatar { background: var(--color-warm); }
+
+.ah-notification-panel {
+  width: min(420px, calc(100vw - 24px));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-popover);
+}
+
+.ah-notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ah-notification-title { font-size: 1rem; font-weight: 700; color: var(--color-primary); }
+.ah-notification-subtitle { font-size: 0.8125rem; color: var(--color-muted); }
+.ah-clear-button.ant-btn { color: var(--color-primary); height: auto; white-space: normal; }
+.ah-notification-body { max-height: min(54dvh, 460px); overflow-y: auto; overscroll-behavior: contain; }
+.ah-notification-list { padding: var(--space-2); }
+
+.ah-notification-item {
+  position: relative;
+  padding: var(--space-3);
+  overflow-wrap: anywhere;
+  border-radius: var(--radius-control);
+}
+
+.ah-notification-item + .ah-notification-item { margin-top: var(--space-1); }
+.ah-notification-item.unread { background: var(--color-info-bg); }
+.ah-notification-item.unread.mass { background: var(--color-surface-warm); }
+.ah-notification-item-title { margin-inline-end: var(--space-3); font-weight: 650; color: var(--color-primary); }
+.ah-notification-item-description { color: var(--color-text); }
+.ah-notification-time { margin-top: var(--space-1); color: var(--color-muted); font-size: 0.75rem; }
+.ah-notification-avatar.ant-avatar { background: var(--color-info-bg); color: var(--color-primary); }
+.ah-notification-avatar.mass.ant-avatar { background: var(--color-warm); color: var(--color-warning-ink); }
+.ah-empty { padding: var(--space-2); }
+
+.ah-unread-dot {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: var(--space-3);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+}
+
+@media (max-width: 767px) {
+  .admin-layout { --shell-header-height: 56px; }
+
+  .admin-header.ant-layout-header {
+    padding-inline: max(var(--space-2), env(safe-area-inset-left)) max(var(--space-2), env(safe-area-inset-right));
+  }
+
+  .admin-layout-content {
+    padding-inline: max(var(--space-3), env(safe-area-inset-left)) max(var(--space-3), env(safe-area-inset-right));
+  }
+
+  .ah-left, .ah-right { gap: 0; }
+  .ah-divider, .ah-user-info { display: none; }
+  .ah-user-profile { padding-inline: var(--space-1); }
+  .ah-brand { font-size: 0.8125rem; }
+}
+
+@media (max-width: 360px) {
+  .ah-brand { white-space: normal; line-height: 1.25; }
+}

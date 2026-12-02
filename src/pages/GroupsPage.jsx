@@ -19,7 +19,6 @@ import {
   Divider,
   Badge,
   Avatar,
-  ConfigProvider,
   Tooltip,
 } from "antd";
 import {
@@ -48,10 +47,10 @@ const { Text } = Typography;
 const { TextArea } = Input;
 
 // Bảng màu thiết kế Tôn Nghiêm (Editorial Sacred Palette)
-const primaryNavy = "#1B365D"; // Xanh Đêm Navy
-const accentGold = "#D4AF37"; // Vàng Đồng
-const textDark = "#1E293B";
-const softBg = "#FAFAFA";
+const primaryNavy = "#173B5E"; // Xanh Đêm Navy
+const accentGold = "#D9A441"; // Vàng Đồng
+const textDark = "#243447";
+const softBg = "#F7F9FC";
 
 const GroupPage = () => {
   const [form] = Form.useForm();
@@ -268,6 +267,7 @@ const GroupPage = () => {
         <Space size="small" onClick={(e) => e.stopPropagation()}>
           <Tooltip title="Chỉnh sửa hồ sơ">
             <Button
+              aria-label="Chỉnh sửa hồ sơ"
               type="text"
               shape="circle"
               icon={
@@ -288,6 +288,7 @@ const GroupPage = () => {
           >
             <Tooltip title="Xóa hội đoàn">
               <Button
+                aria-label="Xác nhận xóa hội đoàn?"
                 type="text"
                 shape="circle"
                 danger
@@ -302,27 +303,16 @@ const GroupPage = () => {
   ];
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 12,
-          colorBgLayout: softBg,
-          fontFamily: "'Be Vietnam Pro', -apple-system, sans-serif",
-        },
-      }}
-    >
+    <>
       <div className="group-editorial-layout">
         <div className="group-editorial-container">
           {/* CONTROL DASHBOARD HEADER */}
           <PageHeroHeader
-            badge="HỆ THỐNG PHONG TRÀO MỤC VỤ"
-            title="QUẢN LÝ HỘI ĐOÀN GIÁO XỨ"
-            description="  Lưu trữ hồ sơ các phong trào, hội đoàn, danh sách nhân số đoàn
-                viên và ban trị sự."
+            title="Hội đoàn"
+            description="Quản lý hồ sơ hội đoàn, thành viên và sinh hoạt."
             onRefresh={() => fetchData(pagination.current)}
             refreshLoading={loading}
-            actionText="Thêm Hội Đoàn Mới"
+            actionText="Thêm hội đoàn"
             onAction={() => {
               form.resetFields();
               setEditingId(null);
@@ -340,6 +330,7 @@ const GroupPage = () => {
               }}
             >
               <Input
+                aria-label="Tìm nhanh theo tên hội đoàn hoặc thánh bảo trợ"
                 placeholder="Tìm nhanh theo tên hội đoàn hoặc thánh bảo trợ..."
                 prefix={<SearchOutlined style={{ color: "#94a3b8" }} />}
                 style={{ width: 380 }}
@@ -584,6 +575,7 @@ const GroupPage = () => {
                         style={{ margin: 0 }}
                       >
                         <Input
+                          aria-label="Ví dụ: Đào sâu đời sống thiêng liêng qua cầu nguyện và Lời Chúa"
                           placeholder="Ví dụ: Đào sâu đời sống thiêng liêng qua cầu nguyện và Lời Chúa..."
                           style={{ width: 780 }}
                           className="custom-form-input"
@@ -646,6 +638,7 @@ const GroupPage = () => {
                           style={{ margin: 0 }}
                         >
                           <Input
+                            aria-label="Năm"
                             prefix={
                               <CalendarOutlined style={{ color: accentGold }} />
                             }
@@ -668,6 +661,7 @@ const GroupPage = () => {
                           style={{ margin: 0 }}
                         >
                           <Input
+                            aria-label="Sự kiện: Tổ chức lễ ra mắt hội đoàn"
                             placeholder="Sự kiện: Tổ chức lễ ra mắt hội đoàn..."
                             className="custom-form-input"
                           />
@@ -708,13 +702,8 @@ const GroupPage = () => {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-            @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
-
             .group-editorial-layout {
-              background: ${softBg};
-              min-height: 100vh;
-              padding: 40px 20px 80px 20px;
-              font-family: 'Be Vietnam Pro', sans-serif;
+              font-family: var(--font-sans);
               color: ${textDark};
             }
 
@@ -734,12 +723,12 @@ const GroupPage = () => {
             }
 
             .sacred-badge {
-              background: rgba(212, 175, 55, 0.15);
+              background: rgb(217 164 65 / 0.15);
               border: 1px solid ${accentGold};
               color: ${primaryNavy};
               padding: 4px 14px;
               border-radius: 20px;
-              font-size: 11px;
+              font-size: 0.75rem;
               font-weight: 700;
               letter-spacing: 1px;
               display: inline-flex;
@@ -749,7 +738,7 @@ const GroupPage = () => {
             }
 
             .group-main-title {
-              font-family: 'Playfair Display', Georgia, serif !important;
+              font-family: var(--font-sans) !important;
               color: ${primaryNavy} !important;
               margin: 0 !important;
               font-weight: 700 !important;
@@ -757,14 +746,14 @@ const GroupPage = () => {
             }
 
             .group-sub-title {
-              color: #64748b;
+              color: var(--color-muted);
               margin: 4px 0 0 0 !important;
               font-size: 14px;
             }
 
             .refresh-btn {
               border-radius: 10px !important;
-              border-color: rgba(27, 54, 93, 0.2) !important;
+              border-color: rgb(23 59 94 / 0.2) !important;
               color: ${primaryNavy} !important;
               font-weight: 600;
               height: 42px;
@@ -776,15 +765,15 @@ const GroupPage = () => {
               height: 42px !important;
               border-radius: 10px !important;
               font-weight: 700 !important;
-              box-shadow: 0 4px 14px rgba(27, 54, 93, 0.2);
+              box-shadow: var(--shadow-sm);
             }
 
             /* Main Table Card */
             .main-table-card {
               border-radius: 20px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(212, 175, 55, 0.25) !important;
-              box-shadow: 0 10px 30px rgba(27, 54, 93, 0.05) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(217 164 65 / 0.25) !important;
+              box-shadow: var(--shadow-sm) !important;
               padding: 8px;
             }
 
@@ -797,20 +786,20 @@ const GroupPage = () => {
               background: ${softBg} !important;
               color: ${primaryNavy} !important;
               font-weight: 700 !important;
-              border-bottom: 1px solid rgba(27, 54, 93, 0.1) !important;
+              border-bottom: 1px solid rgb(23 59 94 / 0.1) !important;
             }
 
             .gold-slug-tag {
-              background: rgba(212, 175, 55, 0.12) !important;
+              background: rgb(217 164 65 / 0.12) !important;
               border: 1px solid ${accentGold} !important;
               color: ${primaryNavy} !important;
               border-radius: 6px;
               font-weight: 600;
-              font-size: 11px;
+              font-size: 0.75rem;
             }
 
             .members-count-pill {
-              background: rgba(27, 54, 93, 0.06) !important;
+              background: rgb(23 59 94 / 0.06) !important;
               color: ${primaryNavy} !important;
               border: none !important;
               font-weight: 700;
@@ -819,7 +808,7 @@ const GroupPage = () => {
             }
 
             .action-btn-edit:hover {
-              background: rgba(27, 54, 93, 0.1) !important;
+              background: rgb(23 59 94 / 0.1) !important;
             }
 
             .action-btn-delete:hover {
@@ -831,7 +820,7 @@ const GroupPage = () => {
               display: flex;
               align-items: center;
               gap: 8px;
-              font-family: 'Playfair Display', serif;
+              font-family: var(--font-sans);
               color: ${primaryNavy};
               font-size: 18px;
               font-weight: 700;
@@ -849,7 +838,7 @@ const GroupPage = () => {
           }}
         />
       </div>
-    </ConfigProvider>
+    </>
   );
 };
 

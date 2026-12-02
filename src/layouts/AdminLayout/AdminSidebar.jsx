@@ -2,10 +2,8 @@ import React, { useMemo, useState, useEffect, useCallback } from "react";
 import {
   Layout,
   Menu,
-  Typography,
   ConfigProvider,
   Drawer,
-  Button,
   Grid,
 } from "antd";
 
@@ -15,7 +13,6 @@ import {
   ReadOutlined,
   BarChartOutlined,
   UserOutlined,
-  RightOutlined,
   FileImageOutlined,
   HistoryOutlined,
   SettingOutlined,
@@ -32,15 +29,27 @@ import {
 
 import { useNavigate, useLocation } from "react-router-dom";
 import { useUser } from "../../context/UserContext";
+import parishLogo from "../../assets/images/logoweb.png";
 
 const { Sider } = Layout;
-const { Text, Title } = Typography;
 const { useBreakpoint } = Grid;
 
-const primaryNavy = "#1B365D";
-const accentGold = "#D4AF37";
-const softBg = "#FAFAFA";
-const activeBg = "#FAF6ED";
+const sidebarTheme = {
+  components: {
+    Menu: {
+      darkItemBg: "#102A43",
+      darkSubMenuItemBg: "#102A43",
+      darkPopupBg: "#173B5E",
+      darkItemColor: "#E2E8F0",
+      darkGroupTitleColor: "#A9BDD0",
+      darkItemHoverBg: "#204362",
+      darkItemSelectedBg: "#285579",
+      darkItemSelectedColor: "#FFFFFF",
+      itemHeight: 44,
+      subMenuItemBorderRadius: 8,
+    },
+  },
+};
 
 export default function AdminSidebar({
   collapsed = false,
@@ -54,7 +63,7 @@ export default function AdminSidebar({
   const { user } = useUser();
 
   const userRole = user?.role || "editor";
-  const isMobile = !screens.md;
+  const isMobile = !screens.xl;
 
   const closeMobileMenu = useCallback(() => {
     onCloseMobileMenu?.();
@@ -384,523 +393,63 @@ export default function AdminSidebar({
     }
   };
 
-  // SIDEBAR CONTENT
-  const SidebarContent = ({ mobile = false }) => (
-    <div className={`sidebar-inner ${mobile ? "mobile-sidebar-inner" : ""}`}>
-      {/* BRAND */}
+  const renderSidebarContent = (mobile = false) => (
+    <div className="sidebar-inner">
       <div className="sidebar-brand-header">
-        <div className="brand-cube-logo">
-          <Text className="brand-cube-text">ĐQ</Text>
-        </div>
-
-        <div
-          className={`brand-info-box ${
-            !mobile && collapsed ? "collapsed" : ""
-          }`}
-        >
-          <Title level={5} className="brand-title">
-            Đồng Quan
-          </Title>
-
-          <Text className="brand-role-subtitle">
-            {userRole === "admin" ? "QUẢN TRỊ TỐI CAO" : "CỘNG TÁC VIÊN"}
-          </Text>
-        </div>
+        <img className="sidebar-brand-logo" src={parishLogo} alt="" />
+        {(mobile || !collapsed) && (
+          <div className="sidebar-brand-copy">
+            <strong>Giáo xứ Đồng Quan</strong>
+            <span>{userRole === "admin" ? "Ban quản trị" : "Cộng tác viên"}</span>
+          </div>
+        )}
       </div>
 
-      {/* MENU */}
-      <div className="sidebar-menu-scroll custom-editorial-scrollbar">
+      <nav className="sidebar-menu-scroll" aria-label="Điều hướng quản trị">
         <Menu
+          theme="dark"
           selectedKeys={[location.pathname]}
           openKeys={!collapsed || mobile ? openKeys : undefined}
           onOpenChange={setOpenKeys}
           mode="inline"
-          inlineIndent={14}
-          expandIcon={
-            <RightOutlined
-              style={{
-                fontSize: 9,
-                color: "#94a3b8",
-              }}
-            />
-          }
+          inlineIndent={16}
           onClick={handleMenuClick}
           items={menuItems}
-          style={{
-            border: "none",
-            background: "transparent",
-          }}
         />
-      </div>
+      </nav>
 
-      {/* FOOTER */}
-      <div className="sidebar-footer-copyright">
-        <Text className="footer-copyright-text">© 2026 Giáo xứ Đồng Quan</Text>
-      </div>
+      {(mobile || !collapsed) && (
+        <div className="sidebar-footer-copyright">© 2026 Giáo xứ Đồng Quan</div>
+      )}
     </div>
   );
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 10,
-          fontFamily: "'Be Vietnam Pro', sans-serif",
-        },
-      }}
-    >
+    <ConfigProvider theme={sidebarTheme}>
       {isMobile ? (
-        // MOBILE DRAWER - KHÔNG CÓ NÚT HAMBURGER RIÊNG
         <Drawer
           placement="left"
-          width="min(300px, 85vw)"
+          size="min(336px, 92vw)"
+          title="Điều hướng"
           open={mobileOpen}
           onClose={closeMobileMenu}
-          closable={false}
-          destroyOnClose={false}
           className="responsive-sidebar-drawer"
-          styles={{
-            body: {
-              padding: 0,
-              overflow: "hidden",
-              display: "flex",
-              flexDirection: "column",
-            },
-          }}
+          styles={{ body: { padding: 0 } }}
         >
-          <div className="mobile-sidebar-close">
-            <div className="mobile-sidebar-heading">
-              <span>MENU QUẢN TRỊ</span>
-              <small>GIÁO XỨ ĐỒNG QUAN</small>
-            </div>
-
-            <Button
-              type="text"
-              onClick={closeMobileMenu}
-              className="mobile-close-button"
-              aria-label="Đóng menu"
-            >
-              ×
-            </Button>
-          </div>
-
-          <SidebarContent mobile />
+          {renderSidebarContent(true)}
         </Drawer>
       ) : (
-        // DESKTOP SIDEBAR
         <Sider
-          theme="light"
-          width={260}
-          collapsedWidth={76}
+          theme="dark"
+          width={264}
+          collapsedWidth={72}
           collapsed={collapsed}
           trigger={null}
-          className="editorial-sidebar"
+          className="admin-sidebar"
         >
-          <SidebarContent />
+          {renderSidebarContent()}
         </Sider>
       )}
-
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
-
-        /* SIDEBAR BASE */
-
-        .editorial-sidebar {
-          height: 100vh;
-          height: 100dvh;
-          position: sticky;
-          top: 0;
-          left: 0;
-          z-index: 90;
-          background: #fff !important;
-          border-right: 1px solid rgba(212,175,55,.25) !important;
-          font-family: 'Be Vietnam Pro', sans-serif;
-          flex: 0 0 auto;
-          transition: all .25s ease !important;
-        }
-
-        .sidebar-inner {
-          height: 100%;
-          display: flex;
-          flex-direction: column;
-          overflow: hidden;
-          background: #fff;
-          position: relative;
-        }
-
-        /* BRAND */
-
-        .sidebar-brand-header {
-          padding: 0 18px;
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          height: 64px;
-          min-height: 64px;
-          border-bottom: 1px solid rgba(27,54,93,.08);
-          flex-shrink: 0;
-        }
-
-        .brand-cube-logo {
-          width: 36px;
-          height: 36px;
-          background: linear-gradient(135deg,${primaryNavy},#0f2342);
-          border: 1px solid ${accentGold};
-          border-radius: 10px;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          box-shadow: 0 4px 12px rgba(27,54,93,.2);
-          flex-shrink: 0;
-        }
-
-        .brand-cube-text {
-          color: #fff !important;
-          font-weight: 800;
-          font-size: 13px;
-          font-family: 'Playfair Display',serif;
-        }
-
-        .brand-info-box {
-          min-width: 0;
-          opacity: 1;
-          max-width: 180px;
-          transition: all .2s ease;
-          white-space: nowrap;
-          overflow: hidden;
-        }
-
-        .brand-info-box.collapsed {
-          opacity: 0;
-          max-width: 0;
-          visibility: hidden;
-        }
-
-        .brand-title {
-          margin: 0 !important;
-          font-size: 15px !important;
-          color: ${primaryNavy} !important;
-          font-weight: 700 !important;
-          font-family: 'Playfair Display',serif !important;
-        }
-
-        .brand-role-subtitle {
-          font-size: 9px;
-          font-weight: 700;
-          color: ${accentGold};
-          letter-spacing: .8px;
-          display: block;
-        }
-
-        /* GROUP LABEL */
-
-        .sidebar-group-label {
-          font-size: 10px;
-          color: ${accentGold};
-          font-weight: 700;
-          letter-spacing: 1px;
-          padding: 0 10px;
-          margin-bottom: 4px;
-          text-transform: uppercase;
-          white-space: nowrap;
-          overflow: hidden;
-        }
-
-        .sidebar-group-label.collapsed {
-          opacity: 0;
-          max-height: 0;
-        }
-
-        /* MENU SCROLL */
-
-        .sidebar-menu-scroll {
-          flex: 1;
-          min-height: 0;
-          overflow-y: auto;
-          overflow-x: hidden;
-          padding: 12px 8px 20px;
-          overscroll-behavior: contain;
-        }
-
-        .custom-editorial-scrollbar::-webkit-scrollbar {
-          width: 4px;
-        }
-
-        .custom-editorial-scrollbar::-webkit-scrollbar-thumb {
-          background: rgba(212,175,55,.3);
-          border-radius: 10px;
-        }
-
-        .custom-editorial-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: ${accentGold};
-        }
-
-        /* MENU ITEMS */
-
-        .editorial-sidebar .ant-menu,
-        .mobile-sidebar-inner .ant-menu {
-          font-family: 'Be Vietnam Pro',sans-serif;
-          font-size: 12px;
-          border: none !important;
-          background: transparent !important;
-        }
-
-        .editorial-sidebar .ant-menu-item,
-        .editorial-sidebar .ant-menu-submenu-title,
-        .mobile-sidebar-inner .ant-menu-item,
-        .mobile-sidebar-inner .ant-menu-submenu-title {
-          border-radius: 10px !important;
-          margin: 3px 0 !important;
-          color: #475569 !important;
-          font-weight: 500 !important;
-          min-height: 40px !important;
-          height: auto !important;
-          line-height: 1.5 !important;
-          padding-top: 10px !important;
-          padding-bottom: 10px !important;
-          transition: all .18s ease !important;
-        }
-
-        .editorial-sidebar .ant-menu-title-content,
-        .mobile-sidebar-inner .ant-menu-title-content {
-          white-space: normal;
-          overflow-wrap: anywhere;
-        }
-
-        .editorial-sidebar .ant-menu-item:hover,
-        .editorial-sidebar .ant-menu-submenu-title:hover,
-        .mobile-sidebar-inner .ant-menu-item:hover,
-        .mobile-sidebar-inner .ant-menu-submenu-title:hover {
-          background: ${activeBg} !important;
-          color: ${primaryNavy} !important;
-        }
-
-        .editorial-sidebar .ant-menu-submenu-open > .ant-menu-submenu-title,
-        .mobile-sidebar-inner .ant-menu-submenu-open > .ant-menu-submenu-title {
-          color: ${primaryNavy} !important;
-          font-weight: 700 !important;
-        }
-
-        .editorial-sidebar .ant-menu-item-selected,
-        .mobile-sidebar-inner .ant-menu-item-selected {
-          background: ${activeBg} !important;
-          color: ${primaryNavy} !important;
-          font-weight: 700 !important;
-          position: relative;
-        }
-
-        .editorial-sidebar .ant-menu-item-selected::before,
-        .mobile-sidebar-inner .ant-menu-item-selected::before {
-          content: "";
-          position: absolute;
-          left: 0;
-          top: 10px;
-          bottom: 10px;
-          width: 3px;
-          background: ${accentGold};
-          border-radius: 0 4px 4px 0;
-        }
-
-        .editorial-sidebar .ant-menu-item-selected .anticon,
-        .mobile-sidebar-inner .ant-menu-item-selected .anticon {
-          color: ${primaryNavy} !important;
-        }
-
-        .editorial-sidebar .ant-menu-item-selected::after,
-        .mobile-sidebar-inner .ant-menu-item-selected::after {
-          display: none !important;
-        }
-
-        /* GO HOME */
-
-        .go-home-menu-item {
-          border: 1px dashed rgba(212,175,55,.4) !important;
-          margin-top: 14px !important;
-          background: ${softBg} !important;
-        }
-
-        .go-home-menu-item:hover {
-          border-color: ${accentGold} !important;
-          background: ${activeBg} !important;
-        }
-
-        /* FOOTER */
-
-        .sidebar-footer-copyright {
-          padding: 12px 8px;
-          text-align: center;
-          flex-shrink: 0;
-          background: #fff;
-          border-top: 1px solid rgba(27,54,93,.06);
-        }
-
-        .footer-copyright-text {
-          font-size: 10px;
-          color: #94a3b8;
-          font-weight: 500;
-        }
-
-        /* MOBILE DRAWER */
-
-        .responsive-sidebar-drawer {
-          z-index: 1200;
-        }
-
-        .responsive-sidebar-drawer .ant-drawer-content {
-          background: #fff;
-        }
-
-        .responsive-sidebar-drawer .ant-drawer-body {
-          display: flex;
-          flex-direction: column;
-          height: 100%;
-        }
-
-        .responsive-sidebar-drawer .ant-drawer-mask {
-          background: rgba(15,23,42,.55);
-          backdrop-filter: blur(3px);
-        }
-
-        .mobile-sidebar-close {
-          height: 58px;
-          min-height: 58px;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding: 0 16px;
-          background: linear-gradient(135deg,#1B365D,#102744);
-          color: #fff;
-        }
-
-        .mobile-sidebar-heading {
-          display: flex;
-          flex-direction: column;
-          gap: 3px;
-          font-size: 12px;
-          font-weight: 700;
-          letter-spacing: 1px;
-          color: ${accentGold};
-        }
-
-        .mobile-sidebar-heading small {
-          font-size: 9px;
-          color: rgba(255,255,255,.7);
-          letter-spacing: 1.2px;
-        }
-
-        .mobile-close-button {
-          color: #fff !important;
-          font-size: 25px;
-          width: 36px;
-          height: 36px;
-          border-radius: 9px;
-        }
-
-        .mobile-close-button:hover {
-          color: ${accentGold} !important;
-          background: rgba(255,255,255,.1) !important;
-        }
-
-        .mobile-sidebar-inner {
-          flex: 1;
-          min-height: 0;
-        }
-
-        .mobile-sidebar-inner .sidebar-brand-header {
-          height: 68px;
-          padding: 0 18px;
-        }
-
-        .mobile-sidebar-inner .brand-info-box {
-          opacity: 1;
-          max-width: 180px;
-          visibility: visible;
-        }
-
-        .mobile-sidebar-inner .sidebar-menu-scroll {
-          padding: 10px 12px 20px;
-        }
-
-        .mobile-sidebar-inner .ant-menu {
-          font-size: 13px;
-        }
-
-        .mobile-sidebar-inner .ant-menu-item,
-        .mobile-sidebar-inner .ant-menu-submenu-title {
-          min-height: 44px !important;
-        }
-
-        .mobile-sidebar-inner .sidebar-footer-copyright {
-          padding: 14px;
-        }
-
-        /* TABLET */
-
-        @media (min-width: 768px) and (max-width: 991px) {
-          .editorial-sidebar {
-            width: 76px !important;
-            max-width: 76px !important;
-            min-width: 76px !important;
-          }
-
-          .editorial-sidebar .sidebar-brand-header {
-            padding: 0;
-            justify-content: center;
-          }
-
-          .editorial-sidebar .sidebar-group-label {
-            display: none;
-          }
-
-          .editorial-sidebar .sidebar-menu-scroll {
-            padding-left: 5px;
-            padding-right: 5px;
-          }
-        }
-
-        /* MOBILE */
-
-        @media (max-width: 767px) {
-          .mobile-sidebar-inner .sidebar-brand-header {
-            height: 68px;
-            padding: 0 18px;
-          }
-
-          .mobile-sidebar-inner .sidebar-menu-scroll {
-            padding: 10px 12px 20px;
-          }
-
-          .mobile-sidebar-inner .ant-menu-item,
-          .mobile-sidebar-inner .ant-menu-submenu-title {
-            min-height: 44px !important;
-          }
-        }
-
-        /* SHORT SCREEN */
-
-        @media (max-height: 600px) {
-          .sidebar-brand-header {
-            height: 54px;
-            min-height: 54px;
-          }
-
-          .sidebar-menu-scroll {
-            padding-top: 6px;
-          }
-
-          .sidebar-footer-copyright {
-            padding: 7px;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .editorial-sidebar *,
-          .responsive-sidebar-drawer * {
-            transition-duration: .01ms !important;
-          }
-        }
-      `}</style>
     </ConfigProvider>
   );
 }

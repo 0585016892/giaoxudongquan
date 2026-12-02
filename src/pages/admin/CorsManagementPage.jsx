@@ -533,6 +533,7 @@ const CorsManagementPage = () => {
         render: (_, record) => (
           <Tooltip title="Xóa domain">
             <Button
+              aria-label="Xóa domain"
               type="text"
               danger
               icon={<DeleteOutlined />}
@@ -559,9 +560,8 @@ const CorsManagementPage = () => {
 
         <div className="cors-header">
           <PageHeroHeader
-            badge="HỆ THỐNG ĐIỀU HÀNH DOMAIN"
-            title="QUẢN LÝ CORS"
-            description="Quản lý các domain được phép truy cập API hệ thống."
+            title="Cấu hình CORS"
+            description="Quản lý các origin được phép truy cập API hệ thống."
             onRefresh={loadCors}
             refreshLoading={loading}
             actionText="Thêm domain"
@@ -873,9 +873,6 @@ const CorsManagementPage = () => {
           ================================================ */
 
           .cors-page {
-            min-height: 100%;
-            padding: 24px;
-            background: ${COLORS.background};
             color: ${COLORS.text};
           }
 
@@ -894,11 +891,11 @@ const CorsManagementPage = () => {
             background:
               linear-gradient(
                 135deg,
-                #ffffff 0%,
+                var(--color-surface) 0%,
                 #f8fffa 100%
               ) !important;
             box-shadow:
-              0 4px 18px rgba(27, 54, 93, 0.035) !important;
+              var(--shadow-sm) !important;
           }
 
           .cors-system-card .ant-card-body {
@@ -954,7 +951,7 @@ const CorsManagementPage = () => {
             border-radius: 6px !important;
             background: ${COLORS.greenLight} !important;
             color: ${COLORS.green} !important;
-            font-size: 9px !important;
+            font-size: 0.75rem !important;
             font-weight: 800 !important;
             letter-spacing: .4px;
           }
@@ -966,9 +963,9 @@ const CorsManagementPage = () => {
             flex-shrink: 0;
             padding: 7px 11px;
             border-radius: 8px;
-            background: #F8FAFC;
+            background: var(--color-background);
             color: ${COLORS.textSecondary};
-            font-size: 11px;
+            font-size: 0.75rem;
             font-weight: 600;
           }
 
@@ -996,7 +993,7 @@ const CorsManagementPage = () => {
             display: block;
             margin-bottom: 3px;
             color: ${COLORS.gold} !important;
-            font-size: 9px !important;
+            font-size: 0.75rem !important;
             font-weight: 800 !important;
             letter-spacing: 1.4px;
           }
@@ -1004,7 +1001,7 @@ const CorsManagementPage = () => {
           .section-title {
             display: block;
             color: ${COLORS.navy} !important;
-            font-family: "Playfair Display", serif;
+            font-family: var(--font-sans);
             font-size: 20px;
             font-weight: 700;
           }
@@ -1060,13 +1057,13 @@ const CorsManagementPage = () => {
             align-items: center;
             gap: 5px;
             color: ${COLORS.textSecondary};
-            font-size: 10px;
+            font-size: 0.75rem;
             font-weight: 500;
             pointer-events: none;
           }
 
           .cors-stat-footer svg {
-            font-size: 11px;
+            font-size: 0.75rem;
           }
 
           .cors-stat-wrapper.active .cors-stat-footer svg {
@@ -1087,7 +1084,7 @@ const CorsManagementPage = () => {
             border-radius: 18px !important;
             background: ${COLORS.white} !important;
             box-shadow:
-              0 5px 20px rgba(27, 54, 93, 0.035) !important;
+              var(--shadow-sm) !important;
           }
 
           .cors-table-card .ant-card-body {
@@ -1131,7 +1128,7 @@ const CorsManagementPage = () => {
             display: block;
             margin-top: 2px;
             color: ${COLORS.textSecondary} !important;
-            font-size: 11px !important;
+            font-size: 0.75rem !important;
           }
 
           .cors-add-btn {
@@ -1140,7 +1137,7 @@ const CorsManagementPage = () => {
             background: ${COLORS.navy} !important;
             border-color: ${COLORS.navy} !important;
             box-shadow:
-              0 4px 10px rgba(27, 54, 93, 0.14) !important;
+              var(--shadow-sm) !important;
             font-weight: 600;
           }
 
@@ -1151,7 +1148,7 @@ const CorsManagementPage = () => {
 
           .cors-table-divider {
             margin: 0 !important;
-            border-color: rgba(27, 54, 93, 0.07) !important;
+            border-color: rgb(23 59 94 / 0.07) !important;
           }
 
           .cors-table-wrapper {
@@ -1164,17 +1161,17 @@ const CorsManagementPage = () => {
 
           .cors-table-wrapper .ant-table-thead > tr > th {
             padding: 14px 14px !important;
-            border-bottom: 1px solid rgba(27, 54, 93, 0.07) !important;
+            border-bottom: 1px solid rgb(23 59 94 / 0.07) !important;
             background: #FAFBFC !important;
-            color: #64748B !important;
-            font-size: 10px !important;
+            color: var(--color-muted) !important;
+            font-size: 0.75rem !important;
             font-weight: 800 !important;
             letter-spacing: .55px;
           }
 
           .cors-table-wrapper .ant-table-tbody > tr > td {
             padding: 14px !important;
-            border-bottom: 1px solid rgba(27, 54, 93, 0.055) !important;
+            border-bottom: 1px solid rgb(23 59 94 / 0.055) !important;
           }
 
           .cors-table-wrapper .ant-table-tbody > tr:last-child > td {
@@ -1233,7 +1230,7 @@ const CorsManagementPage = () => {
             padding: 0 !important;
             height: 20px !important;
             color: ${COLORS.navy} !important;
-            font-size: 10px !important;
+            font-size: 0.75rem !important;
           }
 
           .cors-copy-btn:hover {
@@ -1249,7 +1246,7 @@ const CorsManagementPage = () => {
             padding: 4px 8px !important;
             border: 0 !important;
             border-radius: 7px !important;
-            font-size: 9px !important;
+            font-size: 0.75rem !important;
             font-weight: 800 !important;
             letter-spacing: .3px;
           }
@@ -1261,7 +1258,7 @@ const CorsManagementPage = () => {
 
           .cors-status-tag.inactive {
             background: #F1F5F9 !important;
-            color: #64748B !important;
+            color: var(--color-muted) !important;
           }
 
           .cors-delete-btn {
@@ -1303,7 +1300,7 @@ const CorsManagementPage = () => {
           }
 
           .cors-empty-content .ant-typography:last-child {
-            font-size: 11px;
+            font-size: 0.75rem;
           }
 
           .cors-empty-btn {
@@ -1326,7 +1323,7 @@ const CorsManagementPage = () => {
           .cors-create-modal .ant-modal-header {
             margin: 0 !important;
             padding: 20px 22px !important;
-            border-bottom: 1px solid rgba(27, 54, 93, 0.07);
+            border-bottom: 1px solid rgb(23 59 94 / 0.07);
           }
 
           .cors-create-modal .ant-modal-body {
@@ -1336,7 +1333,7 @@ const CorsManagementPage = () => {
           .cors-create-modal .ant-modal-footer {
             margin: 0 !important;
             padding: 14px 22px 18px !important;
-            border-top: 1px solid rgba(27, 54, 93, 0.07);
+            border-top: 1px solid rgb(23 59 94 / 0.07);
           }
 
           .cors-modal-title {
@@ -1368,7 +1365,7 @@ const CorsManagementPage = () => {
             display: block;
             margin-top: 2px;
             color: ${COLORS.textSecondary} !important;
-            font-size: 11px !important;
+            font-size: 0.75rem !important;
             font-weight: 400 !important;
           }
 
@@ -1386,9 +1383,9 @@ const CorsManagementPage = () => {
             margin-top: 3px;
             padding: 2px 6px;
             border-radius: 5px;
-            background: rgba(27, 54, 93, .06);
+            background: rgb(23 59 94 / .06);
             color: ${COLORS.navy};
-            font-size: 11px;
+            font-size: 0.75rem;
           }
 
           .cors-form-label {
@@ -1405,7 +1402,7 @@ const CorsManagementPage = () => {
           .cors-create-modal .ant-form-item-extra {
             margin-top: 4px;
             color: ${COLORS.textSecondary};
-            font-size: 10px;
+            font-size: 0.75rem;
           }
 
           .cors-create-modal .ant-input,
@@ -1423,7 +1420,7 @@ const CorsManagementPage = () => {
             gap: 10px;
             margin: 5px 0 13px;
             padding: 12px;
-            border: 1px solid rgba(212, 175, 55, .18);
+            border: 1px solid rgb(217 164 65 / .18);
             border-radius: 10px;
             background: ${COLORS.goldLight};
           }
@@ -1441,12 +1438,12 @@ const CorsManagementPage = () => {
           }
 
           .cors-modal-note .ant-typography {
-            font-size: 10px;
+            font-size: 0.75rem;
           }
 
           .cors-modal-note .ant-typography:first-child {
             color: ${COLORS.text};
-            font-size: 11px;
+            font-size: 0.75rem;
           }
 
           .cors-create-modal .ant-btn-primary {
@@ -1480,12 +1477,12 @@ const CorsManagementPage = () => {
             align-items: center;
             gap: 9px;
             padding: 11px 12px;
-            border: 1px solid rgba(27, 54, 93, .08);
+            border: 1px solid rgb(23 59 94 / .08);
             border-radius: 9px;
-            background: #F8FAFC;
+            background: var(--color-background);
             color: ${COLORS.navy};
             font-family: monospace;
-            font-size: 11px;
+            font-size: 0.75rem;
             word-break: break-all;
           }
 
@@ -1494,9 +1491,6 @@ const CorsManagementPage = () => {
           ================================================ */
 
           @media (max-width: 768px) {
-            .cors-page {
-              padding: 16px;
-            }
 
             .cors-system-content {
               align-items: flex-start;
@@ -1528,16 +1522,13 @@ const CorsManagementPage = () => {
           }
 
           @media (max-width: 480px) {
-            .cors-page {
-              padding: 12px;
-            }
 
             .cors-system-card .ant-card-body {
               padding: 14px !important;
             }
 
             .cors-system-description {
-              font-size: 11px;
+              font-size: 0.75rem;
             }
 
             .section-title {

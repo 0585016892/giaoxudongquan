@@ -21,10 +21,8 @@ import {
   Col,
   Tooltip,
   DatePicker,
-  ConfigProvider,
   Descriptions,
   Divider,
-  Tabs,
   Badge,
   Empty,
 } from "antd";
@@ -45,7 +43,6 @@ import {
   ClearOutlined,
   CrownOutlined,
   BankOutlined,
-  AppstoreOutlined,
 } from "@ant-design/icons";
 
 import dayjs from "dayjs";
@@ -73,9 +70,18 @@ const { TextArea } = Input;
 // EDITORIAL SACRED PALETTE
 // ======================================================
 
-const primaryNavy = "#1B365D";
-const accentGold = "#D4AF37";
-const softBg = "#FAFAFA";
+const primaryNavy = "#173B5E";
+const accentGold = "#D9A441";
+const softBg = "#F7F9FC";
+
+function normalizeChurchName(value) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/đ/g, "d")
+    .trim();
+}
 
 export default function AdminManager() {
   const { user } = useUser();
@@ -98,10 +104,10 @@ export default function AdminManager() {
   const [churchLoading, setChurchLoading] = useState(false);
 
   // ======================================================
-  // ACTIVE CHURCH TAB
+  // CHURCH FILTER
   // ======================================================
 
-  const [activeChurchTab, setActiveChurchTab] = useState("all");
+  const [selectedChurchId, setSelectedChurchId] = useState("all");
 
   // ======================================================
   // DRAWER CREATE / EDIT
@@ -222,14 +228,14 @@ export default function AdminManager() {
   // ======================================================
 
   const adminsByChurch = useMemo(() => {
-    if (activeChurchTab === "all") {
+    if (selectedChurchId === "all") {
       return admins;
     }
 
     return admins.filter(
-      (item) => Number(item.church_id) === Number(activeChurchTab),
+      (item) => Number(item.church_id) === Number(selectedChurchId),
     );
-  }, [admins, activeChurchTab]);
+  }, [admins, selectedChurchId]);
 
   // ======================================================
   // STATISTICS
@@ -246,7 +252,7 @@ export default function AdminManager() {
   ).length;
 
   // ======================================================
-  // CHURCH TAB COUNT
+  // CHURCH STAFF COUNT
   // ======================================================
   const getChurchStaffCount = useCallback(
     (churchId) => {
@@ -324,9 +330,9 @@ export default function AdminManager() {
         role: "admin",
         account_type: "member",
 
-        // Nếu đang ở tab giáo xứ thì tự chọn giáo xứ đó
+        // Dùng giáo xứ đang được lọc cho nhân sự mới
         church_id:
-          activeChurchTab !== "all" ? Number(activeChurchTab) : undefined,
+          selectedChurchId !== "all" ? Number(selectedChurchId) : undefined,
       });
 
       setFileList([]);
@@ -738,7 +744,7 @@ export default function AdminManager() {
 
     // Chỉ hiện giáo xứ khi đang xem tất cả
 
-    ...(activeChurchTab === "all"
+    ...(selectedChurchId === "all"
       ? [
           {
             title: "Giáo xứ",
@@ -831,6 +837,7 @@ export default function AdminManager() {
         <Space size={2}>
           <Tooltip title="Xem hồ sơ">
             <Button
+              aria-label="Xem hồ sơ"
               type="text"
               shape="circle"
               icon={
@@ -847,6 +854,7 @@ export default function AdminManager() {
           {allowRoles.includes(user?.role) && (
             <Tooltip title="Đổi mật khẩu">
               <Button
+                aria-label="Đổi mật khẩu"
                 type="text"
                 shape="circle"
                 icon={
@@ -864,6 +872,7 @@ export default function AdminManager() {
           {allowRoles.includes(user?.role) && (
             <Tooltip title="Chỉnh sửa">
               <Button
+                aria-label="Chỉnh sửa"
                 type="text"
                 shape="circle"
                 icon={
@@ -891,6 +900,7 @@ export default function AdminManager() {
             >
               <Tooltip title="Xóa">
                 <Button
+                  aria-label="Xóa nhân sự này?"
                   type="text"
                   shape="circle"
                   danger
@@ -904,81 +914,33 @@ export default function AdminManager() {
     },
   ];
 
-  // ======================================================
-  // TAB ITEMS
-  // ======================================================
+  const churchOptions = useMemo(
+    () => [
+      { value: "all", label: "Tất cả giáo xứ", count: admins.length },
+      ...dataChurch.map((church) => ({
+        value: String(church.id),
+        label: church.name ?? "Giáo xứ",
+        count: getChurchStaffCount(church.id),
+      })),
+    ],
+    [dataChurch, admins.length, getChurchStaffCount],
+  );
 
-  const tabItems = useMemo(() => {
-    const items = [
-      {
-        key: "all",
-
-        label: (
-          <div className="church-tab-label">
-            <AppstoreOutlined />
-
-            <span>Tất cả</span>
-
-            <Badge
-              count={admins.length}
-              showZero
-              overflowCount={999}
-              className="church-tab-badge"
-            />
-          </div>
-        ),
-      },
-    ];
-
-    dataChurch.forEach((church) => {
-      const count = getChurchStaffCount(church.id);
-
-      items.push({
-        key: String(church.id),
-
-        label: (
-          <div className="church-tab-label">
-            <BankOutlined />
-
-            <span>{church.name}</span>
-
-            <Badge
-              count={count}
-              showZero
-              overflowCount={999}
-              className="church-tab-badge"
-            />
-          </div>
-        ),
-      });
-    });
-
-    return items;
-  }, [dataChurch, admins, getChurchStaffCount]);
   // ======================================================
   // ACTIVE CHURCH NAME
   // ======================================================
 
   const activeChurchName =
-    activeChurchTab === "all"
+    selectedChurchId === "all"
       ? "Toàn bộ hệ thống"
-      : churchMap[activeChurchTab]?.name || "Giáo xứ";
+      : churchMap[selectedChurchId]?.name || "Giáo xứ";
 
   // ======================================================
   // RENDER
   // ======================================================
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 12,
-          colorBgLayout: softBg,
-          fontFamily: "'Be Vietnam Pro', -apple-system, sans-serif",
-        },
-      }}
-    >
+    <>
       <div className="admin-editorial-layout">
         <div className="admin-editorial-container">
           {/* ==================================================
@@ -986,53 +948,50 @@ export default function AdminManager() {
           ================================================== */}
 
           <PageHeroHeader
-            badge="HỆ THỐNG ĐIỀU HÀNH MỤC VỤ"
-            title="BAN ĐIỀU HÀNH & HỘI ĐỒNG MỤC VỤ"
-            description="Quản lý nhân sự và tài khoản theo từng giáo xứ trong hệ thống."
+            title="Tài khoản quản trị"
+            description="Quản lý nhân sự và tài khoản theo từng giáo xứ."
             onRefresh={fetchAdmins}
             refreshLoading={loading}
-            actionText="Thêm Nhân Sự Mới"
+            actionText="Thêm tài khoản"
             onAction={() => openDrawer()}
             showAction={allowRoles.includes(user?.role)}
           />
 
-          {/* ==================================================
-              CHURCH TABS
-          ================================================== */}
-
-          <Card bordered={false} className="church-tabs-card">
-            <div className="church-tabs-header">
-              <div>
-                <Text className="church-tabs-title">
-                  <BankOutlined />
-                  PHÂN LOẠI THEO GIÁO XỨ
-                </Text>
-
-                <Text className="church-tabs-desc">
-                  Chọn giáo xứ để quản lý nhân sự riêng biệt.
-                </Text>
-              </div>
-
-              <Tag
-                color="gold"
-                style={{
-                  borderRadius: 20,
-                  fontWeight: 700,
-                  padding: "4px 10px",
-                }}
-              >
-                {dataChurch.length} GIÁO XỨ
-              </Tag>
-            </div>
-
-            <Tabs
-              activeKey={activeChurchTab}
-              onChange={setActiveChurchTab}
-              items={tabItems}
-              className="church-tabs"
-              tabBarGutter={8}
+          <Card className="admin-church-filter">
+            <label
+              className="admin-church-filter-label"
+              htmlFor="admin-church-filter"
+            >
+              Giáo xứ
+            </label>
+            <Select
+              id="admin-church-filter"
+              className="admin-church-select"
+              value={selectedChurchId}
+              onChange={setSelectedChurchId}
+              options={churchOptions}
+              loading={churchLoading}
+              showSearch={{
+                filterOption: (search, option) =>
+                  normalizeChurchName(option?.label ?? "").includes(
+                    normalizeChurchName(search),
+                  ),
+              }}
+              notFoundContent="Không tìm thấy giáo xứ"
+              optionRender={({ data }) => (
+                <div className="admin-church-option">
+                  <span>{data.label}</span>
+                  <Badge
+                    count={data.count}
+                    showZero
+                    overflowCount={999}
+                    color={primaryNavy}
+                  />
+                </div>
+              )}
             />
           </Card>
+
           {/* ==================================================
               STATISTICS
           ================================================== */}
@@ -1097,6 +1056,7 @@ export default function AdminManager() {
             <Row gutter={[16, 16]} align="middle">
               <Col xs={24} lg={10}>
                 <Input
+                  aria-label="Tìm theo tên, email hoặc username"
                   allowClear
                   placeholder="Tìm theo tên, email hoặc username..."
                   prefix={
@@ -1114,6 +1074,7 @@ export default function AdminManager() {
 
               <Col xs={24} md={12} lg={5}>
                 <Select
+                  aria-label="Vai trò"
                   allowClear
                   placeholder="Vai trò"
                   style={{
@@ -1157,6 +1118,7 @@ export default function AdminManager() {
 
               <Col xs={24} md={12} lg={5}>
                 <Select
+                  aria-label="Trạng thái"
                   allowClear
                   placeholder="Trạng thái"
                   style={{
@@ -1219,7 +1181,7 @@ export default function AdminManager() {
                 </Text>
               </div>
 
-              {activeChurchTab !== "all" && (
+              {selectedChurchId !== "all" && (
                 <Tag
                   color="blue"
                   icon={<BankOutlined />}
@@ -1322,7 +1284,7 @@ export default function AdminManager() {
                     margin: 0,
                     fontWeight: 700,
                     color: primaryNavy,
-                    fontFamily: "'Playfair Display', serif",
+                    fontFamily: "var(--font-sans)",
                   }}
                 >
                   {viewRecord.saint_name
@@ -1760,13 +1722,8 @@ export default function AdminManager() {
           dangerouslySetInnerHTML={{
             __html: `
 
-              @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
-
               .admin-editorial-layout {
-                background: ${softBg};
-                min-height: 100vh;
-                padding: 40px 20px 80px;
-                font-family: 'Be Vietnam Pro', sans-serif;
+                font-family: var(--font-sans);
               }
 
               .admin-editorial-container {
@@ -1774,81 +1731,32 @@ export default function AdminManager() {
                 margin: 0 auto;
               }
 
-              /* ============================
-                 CHURCH TABS
-              ============================ */
-
-              .church-tabs-card {
-                border-radius: 18px !important;
-                margin-bottom: 16px;
-                border: 1px solid rgba(27,54,93,.08) !important;
-                box-shadow: 0 6px 24px rgba(27,54,93,.04);
+              .admin-church-filter {
+                margin-bottom: var(--space-4);
               }
 
-              .church-tabs-header {
-                display: flex;
-                align-items: flex-start;
-                justify-content: space-between;
-                gap: 16px;
-                margin-bottom: 16px;
-              }
-
-              .church-tabs-title {
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                color: ${primaryNavy};
-                font-size: 13px;
-                font-weight: 800;
-                letter-spacing: .4px;
-              }
-
-              .church-tabs-title svg {
-                color: ${accentGold};
-              }
-
-              .church-tabs-desc {
+              .admin-church-filter-label {
                 display: block;
-                color: #64748b;
-                font-size: 12px;
-                margin-top: 5px;
+                margin-bottom: var(--space-2);
+                color: var(--color-text);
+                font-weight: 600;
               }
 
-              .church-tabs .ant-tabs-nav {
-                margin-bottom: 0 !important;
+              .admin-church-select {
+                width: min(100%, 480px);
               }
 
-              .church-tabs .ant-tabs-nav::before {
-                border-bottom: none !important;
-              }
-
-              .church-tabs .ant-tabs-tab {
-                background: #f8fafc;
-                border-radius: 10px 10px 0 0;
-                padding: 10px 14px !important;
-                border: 1px solid rgba(27,54,93,.08);
-              }
-
-              .church-tabs .ant-tabs-tab-active {
-                background: rgba(27,54,93,.05);
-                border-color: rgba(212,175,55,.5);
-              }
-
-              .church-tab-label {
+              .admin-church-option {
                 display: flex;
                 align-items: center;
-                gap: 7px;
-                font-size: 13px;
-                font-weight: 600;
-                white-space: nowrap;
+                justify-content: space-between;
+                gap: var(--space-3);
               }
 
-              .church-tab-label svg {
-                color: ${primaryNavy};
-              }
-
-              .church-tab-badge {
-                margin-left: 3px;
+              .admin-church-option > span:first-child {
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
               }
 
               /* ============================
@@ -1865,14 +1773,14 @@ export default function AdminManager() {
                 background:
                   linear-gradient(
                     135deg,
-                    rgba(27,54,93,.98),
+                    rgb(23 59 94 / .98),
                     #102744
                   );
 
                 border-radius: 14px;
 
                 box-shadow:
-                  0 8px 22px rgba(27,54,93,.12);
+                  var(--shadow-sm);
               }
 
               .active-church-icon {
@@ -1882,10 +1790,10 @@ export default function AdminManager() {
                 border-radius: 10px;
 
                 background:
-                  rgba(212,175,55,.16);
+                  rgb(217 164 65 / .16);
 
                 border:
-                  1px solid rgba(212,175,55,.5);
+                  1px solid rgb(217 164 65 / .5);
 
                 display: flex;
                 align-items: center;
@@ -1898,17 +1806,16 @@ export default function AdminManager() {
               .active-church-label {
                 display: block;
                 color: rgba(255,255,255,.55);
-                font-size: 10px;
+                font-size: 0.75rem;
                 font-weight: 700;
                 letter-spacing: 1px;
               }
 
               .active-church-name {
                 margin: 2px 0 0 !important;
-                color: #fff !important;
+                color: var(--color-surface) !important;
                 font-family:
-                  'Playfair Display',
-                  serif !important;
+                  var(--font-sans) !important;
               }
 
               /* ============================
@@ -1918,7 +1825,7 @@ export default function AdminManager() {
               .filter-card {
                 border-radius: 16px !important;
                 border:
-                  1px solid rgba(27,54,93,.08) !important;
+                  1px solid rgb(23 59 94 / .08) !important;
                 margin-bottom: 20px;
               }
 
@@ -1945,9 +1852,9 @@ export default function AdminManager() {
               .main-table-card {
                 border-radius: 20px !important;
                 border:
-                  1px solid rgba(212,175,55,.25) !important;
+                  1px solid rgb(217 164 65 / .25) !important;
                 box-shadow:
-                  0 10px 30px rgba(27,54,93,.05);
+                  var(--shadow-sm);
               }
 
               .table-card-header {
@@ -1966,7 +1873,7 @@ export default function AdminManager() {
 
               .custom-admin-table .ant-table-tbody > tr:hover > td {
                 background:
-                  rgba(27,54,93,.025) !important;
+                  rgb(23 59 94 / .025) !important;
               }
 
               /* ============================
@@ -1974,11 +1881,11 @@ export default function AdminManager() {
               ============================ */
 
               .profile-header-card {
-                background: #fff;
+                background: var(--color-surface);
                 padding: 24px;
                 border-radius: 16px;
                 border:
-                  1px solid rgba(212,175,55,.3);
+                  1px solid rgb(217 164 65 / .3);
                 text-align: center;
                 margin-bottom: 20px;
               }
@@ -1994,7 +1901,7 @@ export default function AdminManager() {
               .modal-prayer-card {
                 border-radius: 12px !important;
                 border:
-                  1px solid rgba(27,54,93,.08) !important;
+                  1px solid rgb(23 59 94 / .08) !important;
               }
 
               /* ============================
@@ -2003,22 +1910,6 @@ export default function AdminManager() {
 
               @media (max-width: 768px) {
 
-                .admin-editorial-layout {
-                  padding: 24px 12px 60px;
-                }
-
-                .church-tabs-header {
-                  flex-direction: column;
-                }
-
-                .church-tabs .ant-tabs-nav-wrap {
-                  overflow-x: auto;
-                }
-
-                .church-tabs .ant-tabs-nav-list {
-                  min-width: max-content;
-                }
-
                 .active-church-banner {
                   padding: 12px;
                 }
@@ -2026,18 +1917,6 @@ export default function AdminManager() {
               }
 
               @media (max-width: 480px) {
-
-                .admin-editorial-layout {
-                  padding: 16px 8px 50px;
-                }
-
-                .church-tab-label {
-                  font-size: 12px;
-                }
-
-                .church-tabs .ant-tabs-tab {
-                  padding: 8px 10px !important;
-                }
 
                 .table-card-header {
                   align-items: flex-start;
@@ -2050,6 +1929,6 @@ export default function AdminManager() {
           }}
         />
       </div>
-    </ConfigProvider>
+    </>
   );
 }

@@ -16,7 +16,6 @@ import {
   InputNumber,
   Tag,
   Tooltip,
-  ConfigProvider,
   Badge,
 } from "antd";
 import {
@@ -40,10 +39,10 @@ import PageHeroHeader from "../components/common/PageHeroHeader";
 const { Text } = Typography;
 
 // Bảng màu thiết kế Tôn Nghiêm (Editorial Sacred Palette)
-const primaryNavy = "#1B365D"; // Xanh Đêm Navy
-const accentGold = "#D4AF37"; // Vàng Đồng
-const textDark = "#1E293B";
-const softBg = "#FAFAFA";
+const primaryNavy = "#173B5E"; // Xanh Đêm Navy
+const accentGold = "#D9A441"; // Vàng Đồng
+const textDark = "#243447";
+const softBg = "#F7F9FC";
 
 const SlideManager = () => {
   const { user } = useUser();
@@ -258,6 +257,7 @@ const SlideManager = () => {
           {allowRoles.includes(user?.role) && (
             <Tooltip title="Chỉnh sửa">
               <Button
+                aria-label="Chỉnh sửa"
                 type="text"
                 shape="circle"
                 icon={
@@ -279,6 +279,7 @@ const SlideManager = () => {
             >
               <Tooltip title="Xóa">
                 <Button
+                  aria-label="Xóa slide này?"
                   type="text"
                   danger
                   shape="circle"
@@ -294,28 +295,17 @@ const SlideManager = () => {
   ];
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 12,
-          colorBgLayout: softBg,
-          fontFamily: "'Be Vietnam Pro', -apple-system, sans-serif",
-        },
-      }}
-    >
+    <>
       <div className="slide-editorial-layout">
         <div className="slide-editorial-container">
           {/* HEADER SECTION */}
 
           <PageHeroHeader
-            badge=" HỆ THỐNG TRUYỀN THÔNG MỤC VỤ"
-            title=" QUẢN LÝ BANNER & SLIDERS"
-            description=" Thiết lập hệ thống ảnh trình chiếu (Slideshow) banner lớn ngoài
-                trang chủ Giáo xứ."
+            title="Banner và ảnh trình chiếu"
+            description="Quản lý ảnh và thứ tự trình chiếu trên trang chủ."
             onRefresh={fetchSlides}
             refreshLoading={loading}
-            actionText="Thêm Nhân Sự Mới"
+            actionText="Thêm ảnh trình chiếu"
             onAction={() => openModal()}
             showAction={allowRoles.includes(user?.role)}
           />
@@ -512,13 +502,8 @@ const SlideManager = () => {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-            @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
-
             .slide-editorial-layout {
-              background: ${softBg};
-              min-height: 100vh;
-              padding: 40px 20px 80px 20px;
-              font-family: 'Be Vietnam Pro', sans-serif;
+              font-family: var(--font-sans);
               color: ${textDark};
             }
 
@@ -538,12 +523,12 @@ const SlideManager = () => {
             }
 
             .sacred-badge {
-              background: rgba(212, 175, 55, 0.15);
+              background: rgb(217 164 65 / 0.15);
               border: 1px solid ${accentGold};
               color: ${primaryNavy};
               padding: 4px 14px;
               border-radius: 20px;
-              font-size: 11px;
+              font-size: 0.75rem;
               font-weight: 700;
               letter-spacing: 1px;
               display: inline-flex;
@@ -553,7 +538,7 @@ const SlideManager = () => {
             }
 
             .slide-main-title {
-              font-family: 'Playfair Display', Georgia, serif !important;
+              font-family: var(--font-sans) !important;
               color: ${primaryNavy} !important;
               margin: 0 !important;
               font-weight: 700 !important;
@@ -561,14 +546,14 @@ const SlideManager = () => {
             }
 
             .slide-sub-title {
-              color: #64748b;
+              color: var(--color-muted);
               margin: 4px 0 0 0 !important;
               font-size: 14px;
             }
 
             .refresh-btn {
               border-radius: 10px !important;
-              border-color: rgba(27, 54, 93, 0.2) !important;
+              border-color: rgb(23 59 94 / 0.2) !important;
               color: ${primaryNavy} !important;
               font-weight: 600;
               height: 42px;
@@ -580,15 +565,15 @@ const SlideManager = () => {
               height: 42px !important;
               border-radius: 10px !important;
               font-weight: 700 !important;
-              box-shadow: 0 4px 14px rgba(27, 54, 93, 0.2);
+              box-shadow: var(--shadow-sm);
             }
 
             /* Main Table Card */
             .main-table-card {
               border-radius: 20px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(212, 175, 55, 0.25) !important;
-              box-shadow: 0 10px 30px rgba(27, 54, 93, 0.05) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(217 164 65 / 0.25) !important;
+              box-shadow: var(--shadow-sm) !important;
               padding: 8px;
             }
 
@@ -596,11 +581,11 @@ const SlideManager = () => {
               background: ${softBg} !important;
               color: ${primaryNavy} !important;
               font-weight: 700 !important;
-              border-bottom: 1px solid rgba(27, 54, 93, 0.1) !important;
+              border-bottom: 1px solid rgb(23 59 94 / 0.1) !important;
             }
 
             .gold-link-tag {
-              background: rgba(212, 175, 55, 0.12) !important;
+              background: rgb(217 164 65 / 0.12) !important;
               border: 1px solid ${accentGold} !important;
               color: ${primaryNavy} !important;
               border-radius: 6px;
@@ -609,7 +594,7 @@ const SlideManager = () => {
             }
 
             .sort-order-tag {
-              background: rgba(27, 54, 93, 0.06) !important;
+              background: rgb(23 59 94 / 0.06) !important;
               color: ${primaryNavy} !important;
               border-radius: 8px;
               font-weight: 600;
@@ -617,7 +602,7 @@ const SlideManager = () => {
             }
 
             .action-btn-edit:hover {
-              background: rgba(27, 54, 93, 0.1) !important;
+              background: rgb(23 59 94 / 0.1) !important;
             }
 
             .action-btn-delete:hover {
@@ -629,7 +614,7 @@ const SlideManager = () => {
               display: flex;
               align-items: center;
               gap: 8px;
-              font-family: 'Playfair Display', serif;
+              font-family: var(--font-sans);
               color: ${primaryNavy};
               font-size: 18px;
               font-weight: 700;
@@ -658,7 +643,7 @@ const SlideManager = () => {
           }}
         />
       </div>
-    </ConfigProvider>
+    </>
   );
 };
 

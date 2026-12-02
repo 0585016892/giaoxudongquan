@@ -1,3 +1,4 @@
+import PageHeroHeader from "../components/common/PageHeroHeader";
 import React, { useEffect, useState, useCallback, useMemo } from "react";
 import {
   Image,
@@ -5,7 +6,6 @@ import {
   Typography,
   Space,
   Empty,
-  ConfigProvider,
   Tag,
   Button,
   Skeleton,
@@ -20,7 +20,6 @@ import {
   TeamOutlined,
   PictureOutlined,
   UserOutlined,
-  CompassOutlined,
   EyeOutlined,
   ReloadOutlined,
   FileImageOutlined,
@@ -34,13 +33,12 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { getGalleryImages } from "../api/galleryApi";
 
-const { Title, Text, Paragraph } = Typography;
+const { Text } = Typography;
 
 // Bảng màu thiết kế Tôn Nghiêm (Editorial Sacred Palette)
-const primaryNavy = "#1B365D"; // Xanh Đêm Navy
-const accentGold = "#D4AF37"; // Vàng Đồng
-const textDark = "#1E293B";
-const softBg = "#FAFAFA";
+const primaryNavy = "#173B5E"; // Xanh Đêm Navy
+const accentGold = "#D9A441"; // Vàng Đồng
+const textDark = "#243447";
 
 const FALLBACK_IMAGE =
   "https://placehold.co/600x400/1b365d/d4af37?text=Thu+Vien+Hinh+Anh";
@@ -182,25 +180,15 @@ const Gallery = () => {
   };
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 12,
-          colorBgLayout: softBg,
-          fontFamily: "'Be Vietnam Pro', -apple-system, sans-serif",
-        },
-      }}
-    >
+    <>
       <div className="gallery-editorial-layout">
         <div className="gallery-editorial-container">
           {/* 1. HEADER CHÍNH TIÊU ĐỀ BÁO CHÍ */}
-          <div className="gallery-header-section">
-            <div className="header-top-row">
-              <span className="sacred-badge">
-                <CompassOutlined /> LƯU TRỮ KHOẢNH KHẮC MỤC VỤ
-              </span>
-              <Space size={8}>
+          <PageHeroHeader
+            title="Thư viện ảnh"
+            description="Tìm, tải và trình chiếu ảnh lễ, sự kiện và sinh hoạt hội đoàn."
+            extra={
+              <Space size={8} wrap>
                 {filteredImages.length > 0 && (
                   <Button
                     icon={<PlaySquareOutlined />}
@@ -219,21 +207,14 @@ const Gallery = () => {
                   Làm mới
                 </Button>
               </Space>
-            </div>
-            <Title level={2} className="gallery-main-title">
-              THƯ VIỆN HÌNH ẢNH GIÁO XỨ
-            </Title>
-            <Paragraph className="gallery-sub-title">
-              Không gian lưu trữ tư liệu hình ảnh sinh hoạt, sự kiện, hội đoàn
-              và các thánh lễ toàn xứ. Có thể tìm kiếm, tải xuống hoặc trình
-              chiếu ảnh dễ dàng.
-            </Paragraph>
-          </div>
+            }
+          />
 
           {/* 2. THANH TÌM KIẾM & BỘ LỌC DANH MỤC */}
           <div className="filter-search-container">
             <div className="gallery-search-input-box">
               <Input
+                aria-label="Tìm kiếm theo tiêu đề ảnh, sự kiện"
                 placeholder="Tìm kiếm theo tiêu đề ảnh, sự kiện..."
                 prefix={<SearchOutlined style={{ color: "#94a3b8" }} />}
                 value={searchKeyword}
@@ -348,28 +329,34 @@ const Gallery = () => {
                       transition={{ duration: 0.28 }}
                       className="masonry-item"
                     >
-                      <div
-                        className="gallery-card"
-                        onClick={() => openSlideshowAtIndex(idx)}
-                      >
-                        <Image
-                          src={imageUrl}
-                          alt={itemTitle}
-                          fallback={FALLBACK_IMAGE}
-                          preview={false} // Tắt preview mặc định để chuyển sang slideshow toàn màn hình hoặc click thông minh
-                          style={{
-                            width: "100%",
-                            display: "block",
-                            minHeight: 180,
-                            objectFit: "cover",
-                          }}
-                        />
+                      <div className="gallery-card">
+                        <button
+                          type="button"
+                          className="gallery-photo-button"
+                          onClick={() => openSlideshowAtIndex(idx)}
+                          aria-label={`Xem ảnh ${itemTitle}`}
+                        >
+                          <Image
+                            src={imageUrl}
+                            alt={itemTitle}
+                            fallback={FALLBACK_IMAGE}
+                            preview={false} // Tắt preview mặc định để chuyển sang slideshow toàn màn hình hoặc click thông minh
+                            style={{
+                              width: "100%",
+                              display: "block",
+                              minHeight: 180,
+                              objectFit: "cover",
+                            }}
+                          />
+                        </button>
 
                         {/* NÚT TẢI XUỐNG NHANH GÓC TRÊN */}
                         {!isFallback && (
                           <Tooltip title="Tải xuống hình ảnh gốc">
                             <button
+                              type="button"
                               className="quick-download-badge"
+                              aria-label={`Tải ảnh ${itemTitle}`}
                               onClick={(e) =>
                                 handleDownload(e, imageUrl, itemTitle)
                               }
@@ -454,6 +441,8 @@ const Gallery = () => {
                 <div className="slideshow-content-wrapper">
                   <div className="slideshow-main-stage">
                     <button
+                      type="button"
+                      aria-label="Ảnh trước"
                       className="slide-nav-btn prev"
                       onClick={() =>
                         setCurrentIndex((prev) =>
@@ -473,6 +462,8 @@ const Gallery = () => {
                     </div>
 
                     <button
+                      type="button"
+                      aria-label="Ảnh tiếp theo"
                       className="slide-nav-btn next"
                       onClick={() =>
                         setCurrentIndex(
@@ -494,7 +485,7 @@ const Gallery = () => {
                       </span>
                     </div>
 
-                    <Space size={12}>
+                    <Space size={12} wrap>
                       <Button
                         type="primary"
                         icon={
@@ -525,13 +516,8 @@ const Gallery = () => {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-            @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
-
             .gallery-editorial-layout {
-              background: ${softBg};
-              min-height: 100vh;
-              padding: 40px 20px 80px 20px;
-              font-family: 'Be Vietnam Pro', sans-serif;
+              font-family: var(--font-sans);
               color: ${textDark};
             }
 
@@ -556,12 +542,12 @@ const Gallery = () => {
             }
 
             .sacred-badge {
-              background: rgba(212, 175, 55, 0.15);
+              background: rgb(217 164 65 / 0.15);
               border: 1px solid ${accentGold};
               color: ${primaryNavy};
               padding: 4px 14px;
               border-radius: 20px;
-              font-size: 11px;
+              font-size: 0.75rem;
               font-weight: 700;
               letter-spacing: 1px;
               display: inline-flex;
@@ -574,11 +560,11 @@ const Gallery = () => {
               font-size: 12px;
               font-weight: 600;
               height: 30px;
-              border-color: rgba(212, 175, 55, 0.5);
+              border-color: rgb(217 164 65 / 0.5);
               color: ${primaryNavy};
             }
             .gallery-slideshow-btn {
-              background: rgba(27, 54, 93, 0.06);
+              background: rgb(23 59 94 / 0.06);
             }
             .gallery-refresh-btn:hover, .gallery-slideshow-btn:hover {
               color: ${accentGold} !important;
@@ -586,7 +572,7 @@ const Gallery = () => {
             }
 
             .gallery-main-title {
-              font-family: 'Playfair Display', Georgia, serif !important;
+              font-family: var(--font-sans) !important;
               color: ${primaryNavy} !important;
               margin: 0 !important;
               font-weight: 700 !important;
@@ -594,7 +580,7 @@ const Gallery = () => {
             }
 
             .gallery-sub-title {
-              color: #64748b;
+              color: var(--color-muted);
               margin: 8px auto 0 auto !important;
               font-size: 14px;
               max-width: 650px;
@@ -618,19 +604,19 @@ const Gallery = () => {
             .custom-gallery-search {
               border-radius: 24px !important;
               height: 42px;
-              border: 1px solid rgba(212, 175, 55, 0.4) !important;
-              box-shadow: 0 4px 12px rgba(27, 54, 93, 0.03);
+              border: 1px solid rgb(217 164 65 / 0.4) !important;
+              box-shadow: var(--shadow-sm);
             }
 
             /* Pill Navigation Bar */
             .pill-navigation-wrapper {
               display: flex;
               gap: 8px;
-              background: #ffffff;
+              background: var(--color-surface);
               padding: 6px;
               border-radius: 30px;
-              border: 1px solid rgba(212, 175, 55, 0.3);
-              box-shadow: 0 4px 16px rgba(27, 54, 93, 0.04);
+              border: 1px solid rgb(217 164 65 / 0.3);
+              box-shadow: var(--shadow-sm);
               max-width: 100%;
               overflow-x: auto;
             }
@@ -643,7 +629,7 @@ const Gallery = () => {
               border: none;
               border-radius: 24px;
               background: transparent;
-              color: #64748b;
+              color: var(--color-muted);
               font-weight: 600;
               font-size: 13px;
               cursor: pointer;
@@ -653,8 +639,8 @@ const Gallery = () => {
 
             .pill-tab-btn.active {
               background: ${primaryNavy};
-              color: #ffffff;
-              box-shadow: 0 4px 14px rgba(27, 54, 93, 0.2);
+              color: var(--color-surface);
+              box-shadow: var(--shadow-sm);
             }
 
             .tab-icon {
@@ -678,25 +664,25 @@ const Gallery = () => {
               border-radius: 16px;
               overflow: hidden;
               cursor: pointer;
-              background: #ffffff;
-              border: 1px solid rgba(212, 175, 55, 0.25);
-              box-shadow: 0 6px 20px rgba(27, 54, 93, 0.04);
+              background: var(--color-surface);
+              border: 1px solid rgb(217 164 65 / 0.25);
+              box-shadow: var(--shadow-sm);
               transition: transform 0.3s ease, box-shadow 0.3s ease;
             }
 
             .skeleton-card-box {
-              background: #ffffff;
-              border: 1px solid rgba(212, 175, 55, 0.15);
+              background: var(--color-surface);
+              border: 1px solid rgb(217 164 65 / 0.15);
               cursor: default;
             }
             .skeleton-card-box:hover {
               transform: none !important;
-              box-shadow: 0 6px 20px rgba(27, 54, 93, 0.04) !important;
+              box-shadow: var(--shadow-sm) !important;
             }
 
             .gallery-card:hover {
               transform: translateY(-6px);
-              box-shadow: 0 12px 30px rgba(27, 54, 93, 0.12);
+              box-shadow: var(--shadow-sm);
               border-color: ${accentGold};
             }
 
@@ -712,9 +698,9 @@ const Gallery = () => {
               position: absolute;
               top: 12px;
               right: 12px;
-              background: rgba(27, 54, 93, 0.75);
+              background: rgb(23 59 94 / 0.75);
               border: 1px solid ${accentGold};
-              color: #ffffff;
+              color: var(--color-surface);
               width: 32px;
               height: 32px;
               border-radius: 50%;
@@ -737,7 +723,7 @@ const Gallery = () => {
             .image-overlay {
               position: absolute;
               inset: 0;
-              background: linear-gradient(to top, rgba(27, 54, 93, 0.9) 0%, rgba(27, 54, 93, 0.2) 60%, transparent 100%);
+              background: linear-gradient(to top, rgb(23 59 94 / 0.9) 0%, rgb(23 59 94 / 0.2) 60%, transparent 100%);
               display: flex;
               align-items: flex-end;
               opacity: 0;
@@ -749,29 +735,29 @@ const Gallery = () => {
             }
 
             .overlay-image-title {
-              color: #ffffff !important;
+              color: var(--color-surface) !important;
               font-size: 15px;
               font-weight: 700;
-              font-family: 'Playfair Display', serif;
+              font-family: var(--font-sans);
               display: block;
               margin-bottom: 4px;
             }
 
             .gold-category-tag {
-              background: rgba(212, 175, 55, 0.25) !important;
+              background: rgb(217 164 65 / 0.25) !important;
               border: 1px solid ${accentGold} !important;
-              color: #ffffff !important;
+              color: var(--color-surface) !important;
               border-radius: 6px;
-              font-size: 10px;
+              font-size: 0.75rem;
               font-weight: 700;
               margin: 0;
             }
 
             .empty-gallery-box {
               padding: 80px 20px;
-              background: #ffffff;
+              background: var(--color-surface);
               border-radius: 20px;
-              border: 1px dashed rgba(212, 175, 55, 0.4);
+              border: 1px dashed rgb(217 164 65 / 0.4);
               text-align: center;
             }
 
@@ -779,11 +765,11 @@ const Gallery = () => {
             .slideshow-fullscreen-modal .ant-modal-content {
               background: #0f172a !important;
               border-radius: 20px;
-              border: 1px solid rgba(212, 175, 55, 0.3);
+              border: 1px solid rgb(217 164 65 / 0.3);
               padding: 24px;
             }
             .slideshow-fullscreen-modal .ant-modal-close {
-              color: #ffffff !important;
+              color: var(--color-surface) !important;
             }
 
             .slideshow-content-wrapper {
@@ -822,9 +808,9 @@ const Gallery = () => {
               position: absolute;
               top: 50%;
               transform: translateY(-50%);
-              background: rgba(27, 54, 93, 0.8);
+              background: rgb(23 59 94 / 0.8);
               border: 1px solid ${accentGold};
-              color: #ffffff;
+              color: var(--color-surface);
               width: 44px;
               height: 44px;
               border-radius: 50%;
@@ -862,10 +848,10 @@ const Gallery = () => {
             }
 
             .slideshow-title-text {
-              color: #ffffff !important;
+              color: var(--color-surface) !important;
               font-size: 16px;
               font-weight: 700;
-              font-family: 'Playfair Display', serif;
+              font-family: var(--font-sans);
             }
 
             .slideshow-counter {
@@ -884,7 +870,7 @@ const Gallery = () => {
             }
             .slideshow-download-btn {
               background: transparent;
-              color: #ffffff;
+              color: var(--color-surface);
               border-color: rgba(255, 255, 255, 0.2);
             }
             .slideshow-download-btn:hover {
@@ -896,14 +882,14 @@ const Gallery = () => {
               height: 4px;
             }
             .custom-scroll::-webkit-scrollbar-thumb {
-              background: rgba(212, 175, 55, 0.3);
+              background: rgb(217 164 65 / 0.3);
               border-radius: 4px;
             }
           `,
           }}
         />
       </div>
-    </ConfigProvider>
+    </>
   );
 };
 

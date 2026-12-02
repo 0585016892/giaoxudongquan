@@ -1,0 +1,60 @@
+const fontFamily = '"Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif';
+
+export const parishTheme = {
+  token: {
+    colorPrimary: "#173B5E",
+    colorInfo: "#173B5E",
+    colorSuccess: "#2E7D5B",
+    colorWarning: "#B7791F",
+    colorError: "#C94C4C",
+    colorText: "#243447",
+    colorTextSecondary: "#6B7280",
+    colorBgLayout: "#F7F9FC",
+    colorBgContainer: "#FFFFFF",
+    colorBorder: "#CBD5E1",
+    colorBorderSecondary: "#E2E8F0",
+    fontFamily,
+    fontSize: 14,
+    lineHeight: 1.55,
+    borderRadius: 10,
+    borderRadiusLG: 16,
+    controlHeightSM: 32,
+    controlHeight: 40,
+    controlHeightLG: 48,
+  },
+  components: {
+    Button: {
+      fontWeight: 600,
+      primaryShadow: "none",
+      defaultShadow: "none",
+      dangerShadow: "none",
+    },
+    Card: {
+      headerFontSize: 16,
+      headerHeight: 52,
+      bodyPadding: 20,
+    },
+    Table: {
+      headerBg: "#EEF3F7",
+      headerColor: "#173B5E",
+      borderColor: "#E2E8F0",
+      rowHoverBg: "#F7F9FC",
+      rowSelectedBg: "#EEF3F7",
+      cellPaddingBlock: 14,
+      cellPaddingInline: 16,
+    },
+    Form: {
+      labelColor: "#243447",
+      verticalLabelPadding: "0 0 6px",
+      itemMarginBottom: 20,
+    },
+    Modal: { titleFontSize: 18 },
+    Drawer: { footerPaddingBlock: 12, footerPaddingInline: 20 },
+    Tabs: {
+      titleFontSize: 14,
+      itemColor: "#6B7280",
+      itemSelectedColor: "#173B5E",
+    },
+    Pagination: { itemActiveBg: "#EEF3F7" },
+  },
+};

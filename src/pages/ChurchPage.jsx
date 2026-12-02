@@ -6,7 +6,6 @@ import {
   Button,
   Card,
   Col,
-  ConfigProvider,
   Divider,
   Form,
   Image,
@@ -76,10 +75,10 @@ const { Option } = Select;
 // DESIGN
 // ======================================================
 
-const primaryNavy = "#1B365D";
-const accentGold = "#D4AF37";
-const textDark = "#1E293B";
-const softBg = "#FAFAFA";
+const primaryNavy = "#173B5E";
+const accentGold = "#D9A441";
+const textDark = "#243447";
+const softBg = "#F7F9FC";
 
 const successGreen = "#2E7D32";
 const dangerRed = "#C62828";
@@ -1570,6 +1569,7 @@ const ChurchPage = () => {
           <Space size="small">
             <Tooltip title="Chỉnh sửa thông tin">
               <Button
+                aria-label="Chỉnh sửa thông tin"
                 type="text"
                 shape="circle"
                 icon={
@@ -1618,6 +1618,7 @@ const ChurchPage = () => {
             >
               <Tooltip title="Xóa cơ sở">
                 <Button
+                  aria-label="Xác nhận gỡ bỏ cơ sở này?"
                   type="text"
                   shape="circle"
                   danger
@@ -1706,32 +1707,7 @@ const ChurchPage = () => {
     <>
       {contextHolder}
 
-      <ConfigProvider
-        theme={{
-          token: {
-            colorPrimary: primaryNavy,
-
-            borderRadius: 12,
-
-            colorBgLayout: softBg,
-
-            fontFamily:
-              "'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif",
-          },
-
-          components: {
-            Table: {
-              headerBg: softBg,
-
-              headerColor: primaryNavy,
-            },
-
-            Button: {
-              controlHeight: 40,
-            },
-          },
-        }}
-      >
+      <>
         <div className="church-editorial-layout">
           <div className="church-editorial-container">
             {/* ==================================================
@@ -1739,12 +1715,11 @@ const ChurchPage = () => {
             ================================================== */}
 
             <PageHeroHeader
-              badge="HỆ THỐNG QUẢN LÝ ĐỊA GIỚI MỤC VỤ"
-              title="DANH MỤC GIÁO XỨ & GIÁO HỌ"
-              description="Thiết lập hệ thống phân cấp các cơ sở nhà thờ, thông tin mục vụ, hình ảnh, tọa độ và trạng thái sử dụng FaithEdu."
+              title="Giáo xứ và giáo họ"
+              description="Quản lý cơ sở nhà thờ, thông tin mục vụ, vị trí và gói FaithEdu."
               onRefresh={() => loadData(currentPage, pageSize)}
               refreshLoading={loading}
-              actionText="Thêm Cơ Sở Mới"
+              actionText="Thêm cơ sở"
               onAction={() => openModal()}
             />
 
@@ -1756,6 +1731,7 @@ const ChurchPage = () => {
               <Row gutter={12}>
                 <Col xs={24} md={14} lg={16}>
                   <Input
+                    aria-label="Tìm kiếm tên giáo xứ, mã, địa chỉ, linh mục"
                     allowClear
                     prefix={
                       <SearchOutlined
@@ -1773,6 +1749,7 @@ const ChurchPage = () => {
 
                 <Col xs={24} md={10} lg={8}>
                   <Select
+                    aria-label="Tất cả loại hình"
                     allowClear
                     value={type || undefined}
                     onChange={(value) => setType(value || "")}
@@ -2098,6 +2075,7 @@ const ChurchPage = () => {
                               }}
                             >
                               <Input
+                                aria-label="https://domain.com/image.jpg"
                                 prefix={
                                   <LinkOutlined
                                     style={{
@@ -2295,6 +2273,7 @@ const ChurchPage = () => {
                       size="middle"
                     >
                       <Input.Search
+                        aria-label="Nhập địa danh cần tìm"
                         placeholder="Nhập địa danh cần tìm..."
                         enterButton={
                           <Button
@@ -2948,17 +2927,12 @@ const ChurchPage = () => {
           <style
             dangerouslySetInnerHTML={{
               __html: `
-                @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
-
                 * {
                   box-sizing: border-box;
                 }
 
                 .church-editorial-layout {
-                  min-height: 100vh;
-                  background: ${softBg};
-                  padding: 40px 20px 80px;
-                  font-family: 'Be Vietnam Pro', sans-serif;
+                  font-family: var(--font-sans);
                   color: ${textDark};
                 }
 
@@ -2970,8 +2944,8 @@ const ChurchPage = () => {
                 .church-filter-card {
                   margin-bottom: 18px;
                   border-radius: 16px !important;
-                  border: 1px solid rgba(27,54,93,.08) !important;
-                  box-shadow: 0 6px 20px rgba(27,54,93,.04) !important;
+                  border: 1px solid rgb(23 59 94 / .08) !important;
+                  box-shadow: var(--shadow-sm) !important;
                 }
 
                 .license-summary-grid {
@@ -2983,8 +2957,8 @@ const ChurchPage = () => {
 
                 .license-summary-card {
                   border-radius: 16px !important;
-                  border: 1px solid rgba(27,54,93,.08) !important;
-                  box-shadow: 0 6px 20px rgba(27,54,93,.04) !important;
+                  border: 1px solid rgb(23 59 94 / .08) !important;
+                  box-shadow: var(--shadow-sm) !important;
                 }
 
                 .summary-icon {
@@ -2999,7 +2973,7 @@ const ChurchPage = () => {
 
                 .summary-icon.navy {
                   color: ${primaryNavy};
-                  background: rgba(27,54,93,.08);
+                  background: rgb(23 59 94 / .08);
                 }
 
                 .summary-icon.green {
@@ -3009,7 +2983,7 @@ const ChurchPage = () => {
 
                 .summary-icon.gold {
                   color: ${accentGold};
-                  background: rgba(212,175,55,.12);
+                  background: rgb(217 164 65 / .12);
                 }
 
                 .summary-icon.red {
@@ -3031,8 +3005,8 @@ const ChurchPage = () => {
                   padding: 13px 16px;
                   margin-bottom: 18px;
                   border-radius: 12px;
-                  background: rgba(27,54,93,.045);
-                  border: 1px solid rgba(27,54,93,.1);
+                  background: rgb(23 59 94 / .045);
+                  border: 1px solid rgb(23 59 94 / .1);
                 }
 
                 .system-admin-notice-icon {
@@ -3044,15 +3018,15 @@ const ChurchPage = () => {
                   align-items: center;
                   justify-content: center;
                   color: ${primaryNavy};
-                  background: rgba(212,175,55,.15);
+                  background: rgb(217 164 65 / .15);
                   font-size: 19px;
                 }
 
                 .main-table-card {
                   border-radius: 20px !important;
-                  background: #fff !important;
-                  border: 1px solid rgba(212,175,55,.25) !important;
-                  box-shadow: 0 10px 30px rgba(27,54,93,.05) !important;
+                  background: var(--color-surface) !important;
+                  border: 1px solid rgb(217 164 65 / .25) !important;
+                  box-shadow: var(--shadow-sm) !important;
                   padding: 8px;
                 }
 
@@ -3060,24 +3034,24 @@ const ChurchPage = () => {
                   background: ${softBg} !important;
                   color: ${primaryNavy} !important;
                   font-weight: 700 !important;
-                  border-bottom: 1px solid rgba(27,54,93,.1) !important;
+                  border-bottom: 1px solid rgb(23 59 94 / .1) !important;
                 }
 
                 .custom-admin-table .ant-table-tbody > tr:hover > td {
-                  background: rgba(212,175,55,.035) !important;
+                  background: rgb(217 164 65 / .035) !important;
                 }
 
                 .gold-code-tag {
-                  background: rgba(212,175,55,.12) !important;
-                  border: 1px solid rgba(212,175,55,.5) !important;
+                  background: rgb(217 164 65 / .12) !important;
+                  border: 1px solid rgb(217 164 65 / .5) !important;
                   color: ${primaryNavy} !important;
                   border-radius: 6px !important;
                   font-weight: 600;
-                  font-size: 11px;
+                  font-size: 0.75rem;
                 }
 
                 .action-btn-edit:hover {
-                  background: rgba(27,54,93,.1) !important;
+                  background: rgb(23 59 94 / .1) !important;
                 }
 
                 .action-btn-delete:hover {
@@ -3088,16 +3062,16 @@ const ChurchPage = () => {
                   background: ${softBg};
                   padding: 18px;
                   border-radius: 14px;
-                  border: 1px solid rgba(27,54,93,.1);
+                  border: 1px solid rgb(23 59 94 / .1);
                   max-height: 560px;
                   overflow-y: auto;
                 }
 
                 .map-right-box {
-                  background: #fff;
+                  background: var(--color-surface);
                   padding: 18px;
                   border-radius: 14px;
-                  border: 1px solid rgba(212,175,55,.3);
+                  border: 1px solid rgb(217 164 65 / .3);
                   height: 100%;
                 }
 
@@ -3128,8 +3102,8 @@ const ChurchPage = () => {
                 .map-container-wrapper {
                   overflow: hidden;
                   border-radius: 12px;
-                  border: 1px solid rgba(27,54,93,.1);
-                  box-shadow: 0 4px 12px rgba(27,54,93,.05);
+                  border: 1px solid rgb(23 59 94 / .1);
+                  box-shadow: var(--shadow-sm);
                 }
 
                 .leaflet-container {
@@ -3151,8 +3125,8 @@ const ChurchPage = () => {
                   justify-content: center;
                   font-size: 32px;
                   color: ${primaryNavy};
-                  background: rgba(212,175,55,.13);
-                  border: 1px solid rgba(212,175,55,.35);
+                  background: rgb(217 164 65 / .13);
+                  border: 1px solid rgb(217 164 65 / .35);
                 }
 
                 .activate-church-card {
@@ -3163,7 +3137,7 @@ const ChurchPage = () => {
                   text-align: left;
                   border-radius: 13px;
                   background: ${softBg};
-                  border: 1px solid rgba(27,54,93,.1);
+                  border: 1px solid rgb(23 59 94 / .1);
                 }
 
                 .activate-church-icon {
@@ -3175,7 +3149,7 @@ const ChurchPage = () => {
                   justify-content: center;
                   border-radius: 11px;
                   color: ${primaryNavy};
-                  background: rgba(27,54,93,.08);
+                  background: rgb(23 59 94 / .08);
                   font-size: 20px;
                 }
 
@@ -3187,8 +3161,8 @@ const ChurchPage = () => {
                   justify-content: center;
                   gap: 30px;
                   border-radius: 11px;
-                  background: #fff;
-                  border: 1px solid rgba(27,54,93,.08);
+                  background: var(--color-surface);
+                  border: 1px solid rgb(23 59 94 / .08);
                 }
 
                 .license-status-side {
@@ -3205,8 +3179,8 @@ const ChurchPage = () => {
                   margin-top: 14px;
                   padding: 12px 14px;
                   border-radius: 11px;
-                  background: #fff;
-                  border: 1px solid rgba(27,54,93,.09);
+                  background: var(--color-surface);
+                  border: 1px solid rgb(23 59 94 / .09);
                   display: flex;
                   flex-direction: column;
                   gap: 8px;
@@ -3221,7 +3195,7 @@ const ChurchPage = () => {
                 }
 
                 .license-detail-item span {
-                  color: #64748b;
+                  color: var(--color-muted);
                 }
 
                 .license-detail-item strong {
@@ -3252,25 +3226,25 @@ const ChurchPage = () => {
                   cursor: pointer;
                   text-align: left;
                   border-radius: 13px;
-                  background: #fff;
-                  border: 2px solid #e2e8f0;
+                  background: var(--color-surface);
+                  border: 2px solid var(--color-border);
                   transition: all .2s ease;
                 }
 
                 .license-package-card:hover {
-                  border-color: rgba(27,54,93,.35);
-                  box-shadow: 0 5px 15px rgba(27,54,93,.06);
+                  border-color: rgb(23 59 94 / .35);
+                  box-shadow: var(--shadow-sm);
                 }
 
                 .license-package-card.selected {
                   border-color: ${primaryNavy};
-                  background: rgba(27,54,93,.035);
-                  box-shadow: 0 6px 18px rgba(27,54,93,.08);
+                  background: rgb(23 59 94 / .035);
+                  box-shadow: var(--shadow-sm);
                 }
 
                 .license-package-card.lifetime.selected {
                   border-color: ${accentGold};
-                  background: rgba(212,175,55,.045);
+                  background: rgb(217 164 65 / .045);
                 }
 
                 .license-package-card.current {
@@ -3309,8 +3283,8 @@ const ChurchPage = () => {
 
                 .package-description {
                   margin-top: 4px;
-                  color: #64748b;
-                  font-size: 11px;
+                  color: var(--color-muted);
+                  font-size: 0.75rem;
                   line-height: 1.5;
                 }
 
@@ -3319,13 +3293,13 @@ const ChurchPage = () => {
                   align-items: center;
                   gap: 5px;
                   margin-top: 7px;
-                  color: #475569;
-                  font-size: 11px;
+                  color: var(--color-text);
+                  font-size: 0.75rem;
                 }
 
                 .package-feature svg {
                   color: ${successGreen};
-                  font-size: 11px;
+                  font-size: 0.75rem;
                 }
 
                 .selected-license-info {
@@ -3336,8 +3310,8 @@ const ChurchPage = () => {
                   padding: 11px 13px;
                   text-align: left;
                   border-radius: 10px;
-                  background: rgba(27,54,93,.045);
-                  border: 1px solid rgba(27,54,93,.1);
+                  background: rgb(23 59 94 / .045);
+                  border: 1px solid rgb(23 59 94 / .1);
                 }
 
                 .selected-license-info > svg {
@@ -3363,8 +3337,8 @@ const ChurchPage = () => {
 
                 .yearly-notice {
                   color: ${primaryNavy};
-                  background: rgba(27,54,93,.045);
-                  border: 1px solid rgba(27,54,93,.12);
+                  background: rgb(23 59 94 / .045);
+                  border: 1px solid rgb(23 59 94 / .12);
                 }
 
                 .reactivate-notice {
@@ -3375,8 +3349,8 @@ const ChurchPage = () => {
 
                 .upgrade-notice {
                   color: ${primaryNavy};
-                  background: rgba(212,175,55,.08);
-                  border: 1px solid rgba(212,175,55,.3);
+                  background: rgb(217 164 65 / .08);
+                  border: 1px solid rgb(217 164 65 / .3);
                 }
 
                 .lifetime-notice {
@@ -3428,7 +3402,7 @@ const ChurchPage = () => {
                   display: flex;
                   align-items: center;
                   gap: 8px;
-                  font-family: 'Playfair Display', Georgia, serif;
+                  font-family: var(--font-sans);
                   color: ${primaryNavy};
                   font-size: 18px;
                   font-weight: 700;
@@ -3441,9 +3415,6 @@ const ChurchPage = () => {
                 }
 
                 @media (max-width: 900px) {
-                  .church-editorial-layout {
-                    padding: 25px 12px 60px;
-                  }
 
                   .map-toolbar {
                     flex-direction: column;
@@ -3472,10 +3443,6 @@ const ChurchPage = () => {
                     min-width: 0;
                   }
 
-                  .church-editorial-layout {
-                    padding: 20px 8px 50px;
-                  }
-
                   .map-container-wrapper .leaflet-container {
                     height: 380px !important;
                   }
@@ -3496,7 +3463,7 @@ const ChurchPage = () => {
             }}
           />
         </div>
-      </ConfigProvider>
+      </>
     </>
   );
 };

@@ -1,0 +1,284 @@
+/* Điều hành */
+.dashboard-editorial .clock-card {
+  min-width: 0;
+  height: auto;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none;
+}
+
+.dashboard-editorial .clock-time { font-size: 1rem; color: var(--color-primary); }
+.dashboard-editorial .clock-date { font-size: 0.8125rem; color: var(--color-muted); }
+
+.dashboard-editorial .liturgical-banner {
+  margin-bottom: var(--space-6);
+  border: 1px solid var(--color-primary-dark) !important;
+  border-radius: var(--radius-lg) !important;
+  background: var(--color-primary-dark) !important;
+  box-shadow: none;
+}
+
+.dashboard-editorial .liturgical-banner .ant-card-body {
+  padding: clamp(16px, 3vw, 28px) !important;
+}
+
+.dashboard-editorial .banner-label {
+  color: var(--color-warm);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.dashboard-editorial .banner-stat .ant-typography,
+.dashboard-editorial .banner-date {
+  color: var(--color-border) !important;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.dashboard-editorial .banner-stat div { color: var(--color-warm); }
+
+.dashboard-editorial .dashboard-hero-card {
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-inline-start: 3px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-warm);
+  box-shadow: none;
+}
+
+.dashboard-editorial .hero-title,
+.dashboard-editorial .hero-number { color: var(--color-primary-dark) !important; }
+.dashboard-editorial .hero-description,
+.dashboard-editorial .hero-number-label { color: var(--color-muted) !important; }
+.dashboard-editorial .hero-number { font-variant-numeric: tabular-nums; }
+.dashboard-editorial .dashboard-stat-card,
+.dashboard-editorial .dashboard-panel { box-shadow: none; }
+
+.dashboard-editorial .dashboard-eyebrow {
+  color: var(--color-muted);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.dashboard-editorial .dashboard-overview-title { color: var(--color-primary); }
+.dashboard-editorial .event-item { border-color: var(--color-border); box-shadow: none; }
+.dashboard-editorial .event-item:hover { background: var(--color-info-bg); transform: none; }
+
+/* Danh sách, tìm kiếm và form */
+:is(.church-editorial-layout, .parishioner-editorial-layout, .group-editorial-layout, .document-page-editorial-layout, .admin-editorial-layout, .prayer-editorial-layout) .filter-card,
+:is(.program-filter-card, .noti-action-card, .al-filter-card).ant-card {
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: none !important;
+}
+
+:is(.church-editorial-layout, .parishioner-editorial-layout, .admin-editorial-layout) .filter-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.parishioner-editorial-layout .main-table-card .ant-card-head-title,
+.document-page-editorial-layout .doc-item-card .ant-card-meta-title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.diocese-management-page .management-tabs { flex-wrap: wrap; }
+.diocese-management-page .management-tab { min-height: var(--touch-target); }
+.diocese-management-page .management-tab:not(.active) { color: var(--color-text); }
+
+:is(.program-stat-card, .al-stat-card, .noti-list-card, .church-table-card).ant-card {
+  border-color: var(--color-border) !important;
+  box-shadow: none !important;
+}
+
+:is(.students-workspace, .sacrament-workspace, .contact-workspace, .media-workspace) {
+  width: 100%;
+  min-width: 0;
+}
+
+.sacrament-tabs-card { margin-bottom: var(--space-4); }
+.sacrament-tabs-card .ant-card-body { padding-block: 0; }
+.sacrament-tabs-card .ant-tabs > .ant-tabs-nav { margin: 0; }
+.students-load-error, .sacrament-search-card { margin-bottom: var(--space-4); }
+
+:is(.students-workspace, .sacrament-workspace, .admin-exam-container) .ant-statistic-content {
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-exam-container .live-status-card {
+  border: 1px solid var(--color-border) !important;
+  border-inline-start: 3px solid var(--color-success) !important;
+  background: var(--color-info-bg) !important;
+  box-shadow: none !important;
+}
+
+.admin-exam-container .active-student-chip { min-width: 0; height: 100%; }
+.admin-exam-container .live-card-header { flex-wrap: wrap; }
+.admin-exam-container .pulse-dot { animation: none; }
+
+/* Lịch và nội dung đa phương tiện */
+.schedule-calendar-scroll {
+  container-type: inline-size;
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.schedule-calendar-scroll .ant-picker-calendar { min-width: 640px; }
+
+.schedule-calendar-scroll .ant-picker-calendar-header {
+  position: sticky;
+  inset-inline-start: 0;
+  max-width: 100cqw;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.schedule-scroll-hint {
+  display: none;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+.schedule-editorial-layout .event-tag-card {
+  width: 100%;
+  border: 0;
+  text-align: start;
+}
+
+.schedule-editorial-layout .event-time-badge { color: var(--color-warning-ink); }
+
+.schedule-editorial-layout .main-calendar-card,
+.schedule-editorial-layout .legend-card {
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: none !important;
+}
+
+.schedule-editorial-layout .main-calendar-card .ant-card-body { padding: var(--space-3); }
+.schedule-controls, .schedule-controls .ant-space-item { max-width: 100%; }
+
+.gallery-editorial-layout .filter-search-container {
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  box-shadow: none;
+}
+
+.gallery-editorial-layout .gallery-card {
+  border-color: var(--color-border);
+  box-shadow: none;
+}
+
+.gallery-editorial-layout .gallery-card:focus-within,
+.gallery-editorial-layout .gallery-card:hover {
+  border-color: var(--color-border-control);
+  box-shadow: var(--shadow-sm);
+}
+
+.gallery-editorial-layout .masonry-item { break-inside: avoid; }
+
+.gallery-editorial-layout .gallery-photo-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gallery-editorial-layout .gallery-photo-button:focus-visible { outline-offset: -3px; }
+.gallery-editorial-layout .gallery-photo-button .ant-image { display: block; }
+.gallery-editorial-layout .image-overlay { pointer-events: none; }
+.gallery-editorial-layout .quick-download-badge { min-width: var(--touch-target); min-height: var(--touch-target); }
+
+.slideshow-fullscreen-modal.ant-modal > .ant-modal-container {
+  overflow: hidden;
+  padding: 0;
+  background: var(--color-primary-dark);
+  color: var(--color-surface);
+}
+
+.slideshow-fullscreen-modal.ant-modal .ant-modal-close {
+  z-index: 30;
+  background: var(--color-primary-dark);
+  color: var(--color-surface);
+}
+
+.slideshow-fullscreen-modal .slideshow-main-stage { min-height: 0; }
+.slideshow-fullscreen-modal .slideshow-footer-bar { flex-wrap: wrap; }
+
+.document-page-editorial-layout .doc-item-card {
+  border-color: var(--color-border) !important;
+}
+
+.document-page-editorial-layout .doc-item-card:hover {
+  transform: none;
+  border-color: var(--color-border-control) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* Báo cáo và thiết lập */
+.faithedu-system-dashboard {
+  min-width: 0;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+:is(.report-dashboard-root, .visitor-analytics-container, .faithedu-system-dashboard) .ant-card-head-title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+:is(.report-dashboard-root, .visitor-analytics-container, .faithedu-system-dashboard) .recharts-responsive-container {
+  min-width: 0;
+}
+
+.report-dashboard-root .section-filter-bar {
+  flex-wrap: wrap;
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+:is(.report-dashboard-root, .visitor-analytics-container, .faithedu-system-dashboard)
+  :is(.report-box-card, .analytics-chart-card).ant-card {
+  border: 1px solid var(--color-border) !important;
+  box-shadow: none !important;
+}
+
+:is(.profile-editorial-layout, .settings-editorial-layout) :is(.main-section-card, .profile-card-left).ant-card,
+.rag-editorial-layout .rag-step-card.ant-card {
+  border: 1px solid var(--color-border) !important;
+  box-shadow: none !important;
+}
+
+.rag-editorial-layout .rag-step-card .ant-card-body { height: 100%; }
+.rag-editorial-layout .step-card-desc { min-height: 0; }
+.rag-editorial-layout .progress-details-card { border-inline-start: 3px solid var(--color-accent); }
+
+@media (max-width: 767px) {
+  .dashboard-editorial .page-hero-actions { justify-content: space-between; }
+  .dashboard-editorial .clock-card { flex: 1 1 108px; }
+  .schedule-controls .ant-select { width: 100% !important; }
+  .schedule-controls .ant-space-item:has(.ant-select) { flex: 1 1 210px; }
+  .schedule-controls { display: flex; width: 100%; }
+  .schedule-scroll-hint { display: block; }
+
+  .gallery-editorial-layout .filter-search-container { padding: var(--space-3); }
+  .slideshow-fullscreen-modal .slideshow-content-wrapper { height: auto; }
+
+  :is(.report-dashboard-root, .visitor-analytics-container, .faithedu-system-dashboard)
+    :is(.report-box-card, .analytics-chart-card) > .ant-card-body {
+    padding-inline: var(--space-3);
+  }
+}

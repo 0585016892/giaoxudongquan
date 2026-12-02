@@ -25,7 +25,7 @@ import {
 
 import socket from "../socket/chatSocket";
 
-const { Text, Title } = Typography;
+const { Text } = Typography;
 
 const HelpModal = ({ open, onCancel }) => {
   const botMessageId = useRef(null);
@@ -240,65 +240,25 @@ const HelpModal = ({ open, onCancel }) => {
   ];
 
   const chatContent = (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        height: 450,
-      }}
-    >
-      <div
-        style={{
-          flex: 1,
-
-          overflowY: "auto",
-
-          padding: 15,
-
-          background: "#f5f5f5",
-
-          borderRadius: 12,
-        }}
-      >
+    <div className="help-chat">
+      <div className="help-chat-messages" aria-live="polite">
         {messages.map((m, index) => (
           <div
             key={index}
-            style={{
-              display: "flex",
-
-              justifyContent: m.role === "user" ? "flex-end" : "flex-start",
-
-              marginBottom: 15,
-
-              gap: 10,
-            }}
+            className={`help-chat-message ${m.role === "user" ? "is-user" : ""}`}
           >
             {m.role === "bot" ? (
               <Avatar
                 icon={<RobotOutlined />}
                 style={{
-                  background: "#1677ff",
+                  background: "var(--color-primary)",
                 }}
               />
             ) : (
               <Avatar icon={<UserOutlined />} />
             )}
 
-            <div
-              style={{
-                maxWidth: "75%",
-
-                padding: "10px 15px",
-
-                borderRadius: 16,
-
-                background: m.role === "user" ? "#1677ff" : "#fff",
-
-                color: m.role === "user" ? "#fff" : "#333",
-
-                boxShadow: "0 3px 10px rgba(0,0,0,.08)",
-              }}
-            >
+            <div className="help-chat-bubble">
               {m.text ? (
                 m.text
               ) : loading && m.role === "bot" ? (
@@ -318,7 +278,12 @@ const HelpModal = ({ open, onCancel }) => {
         onChange={(e) => setChatInput(e.target.value)}
         onSearch={sendMessage}
         disabled={loading}
-        enterButton={<SendOutlined />}
+        enterButton={
+          <>
+            <SendOutlined /> Gửi
+          </>
+        }
+        aria-label="Câu hỏi cho trợ lý AI"
         placeholder="Hỏi trợ lý AI giáo xứ..."
       />
     </div>
@@ -332,7 +297,7 @@ const HelpModal = ({ open, onCancel }) => {
 
       children: (
         <div>
-          <Input
+          <Input aria-label="Tìm kiếm"
             placeholder="Tìm kiếm..."
             prefix={<SearchOutlined />}
             onChange={(e) => setSearchText(e.target.value)}
@@ -393,16 +358,21 @@ const HelpModal = ({ open, onCancel }) => {
   ];
 
   return (
-    <Modal open={open} onCancel={onCancel} footer={null} width={850} centered>
-      <Title level={3}>🤖 Trợ lý AI Giáo Xứ</Title>
-
+    <Modal
+      title="Hướng dẫn và trợ lý AI"
+      open={open}
+      onCancel={onCancel}
+      footer={null}
+      width={780}
+      centered
+    >
       <Text type="secondary">
         Hỏi về giáo lý, lịch lễ, sự kiện và hoạt động giáo xứ.
       </Text>
 
       <Divider />
 
-      <Tabs tabPosition="left" items={items} />
+      <Tabs items={items} />
     </Modal>
   );
 };

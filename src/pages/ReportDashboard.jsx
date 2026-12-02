@@ -7,7 +7,6 @@ import {
   Table,
   Tag,
   Typography,
-  ConfigProvider,
   Space,
   Avatar,
   Progress,
@@ -828,40 +827,15 @@ const ReportDashboard = () => {
   ========================================================= */
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: COLORS.navy,
-          borderRadius: 12,
-          colorBgLayout: COLORS.softBg,
-          fontFamily:
-            "'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-        },
-
-        components: {
-          Tabs: {
-            itemColor: COLORS.muted,
-            itemSelectedColor: COLORS.navy,
-            itemHoverColor: COLORS.navy,
-            inkBarColor: COLORS.gold,
-          },
-
-          Table: {
-            headerBg: COLORS.softBg,
-            headerColor: COLORS.navy,
-          },
-        },
-      }}
-    >
+    <>
       <div className="report-dashboard-root">
         {/* =================================================
             PAGE HEADER
         ================================================= */}
 
         <PageHeroHeader
-          badge="HỆ THỐNG BÁO CÁO TỔNG HỢP MỤC VỤ"
-          title="Báo Cáo Quản Trị Giáo Xứ Đồng Quan"
-          description="Theo dõi tổng quan giáo dân, giáo lý, tài liệu, sự kiện, phụng vụ và hoạt động truy cập."
+          title="Báo cáo giáo xứ"
+          description="Đối chiếu số liệu giáo dân, giáo lý, tài liệu, sự kiện và phụng vụ."
           onRefresh={loadAllReports}
           refreshLoading={loading}
         />
@@ -1548,18 +1522,13 @@ const ReportDashboard = () => {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-              @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
-
               * {
                 box-sizing: border-box;
               }
 
               .report-dashboard-root {
-                min-height: 100vh;
-                padding: 24px;
-                background: ${COLORS.softBg};
                 color: ${COLORS.dark};
-                font-family: 'Be Vietnam Pro', sans-serif;
+                font-family: var(--font-sans);
               }
 
               /* =========================================
@@ -1613,7 +1582,7 @@ const ReportDashboard = () => {
               .section-eyebrow {
                 display: block;
                 color: ${COLORS.gold};
-                font-size: 10px;
+                font-size: 0.75rem;
                 font-weight: 700;
                 letter-spacing: 1.4px;
                 margin-bottom: 3px;
@@ -1622,13 +1591,13 @@ const ReportDashboard = () => {
               .section-title {
                 margin: 0 !important;
                 color: ${COLORS.navy} !important;
-                font-family: 'Playfair Display', Georgia, serif !important;
+                font-family: var(--font-sans) !important;
                 font-weight: 700 !important;
               }
 
               .section-note {
                 color: ${COLORS.muted};
-                font-size: 11px;
+                font-size: 0.75rem;
               }
 
               /* =========================================
@@ -1705,7 +1674,7 @@ const ReportDashboard = () => {
                 align-items: center;
                 justify-content: space-between;
                 color: ${COLORS.gold};
-                font-size: 10px;
+                font-size: 0.75rem;
                 font-weight: 600;
                 pointer-events: none;
               }
@@ -1780,7 +1749,7 @@ const ReportDashboard = () => {
                 display: block;
                 margin-top: 1px;
                 color: ${COLORS.muted};
-                font-size: 10px;
+                font-size: 0.75rem;
               }
 
               /* =========================================
@@ -1814,7 +1783,7 @@ const ReportDashboard = () => {
                 display: block;
                 margin-top: 3px;
                 color: ${COLORS.muted};
-                font-size: 11px;
+                font-size: 0.75rem;
               }
 
               .card-section-heading {
@@ -1851,7 +1820,7 @@ const ReportDashboard = () => {
 
               .sacrament-value {
                 color: ${COLORS.navy};
-                font-size: 11px;
+                font-size: 0.75rem;
                 font-weight: 700;
               }
 
@@ -1883,21 +1852,21 @@ const ReportDashboard = () => {
               }
 
               .mini-stat.gold {
-                border-color: rgba(212, 175, 55, 0.25);
-                background: rgba(212, 175, 55, 0.05);
+                border-color: rgb(217 164 65 / 0.25);
+                background: rgb(217 164 65 / 0.05);
               }
 
               .mini-stat-label {
                 display: block;
                 color: ${COLORS.muted};
-                font-size: 11px;
+                font-size: 0.75rem;
                 font-weight: 600;
               }
 
               .mini-stat-value {
                 margin-top: 12px;
                 color: ${COLORS.navy};
-                font-family: 'Playfair Display', Georgia, serif;
+                font-family: var(--font-sans);
                 font-size: 28px;
                 font-weight: 700;
               }
@@ -1909,8 +1878,8 @@ const ReportDashboard = () => {
               .mini-stat-value span {
                 margin-left: 3px;
                 color: ${COLORS.muted};
-                font-family: 'Be Vietnam Pro', sans-serif;
-                font-size: 11px;
+                font-family: var(--font-sans);
+                font-size: 0.75rem;
                 font-weight: 500;
               }
 
@@ -1931,19 +1900,19 @@ const ReportDashboard = () => {
               .clean-table .ant-table-thead > tr > th {
                 background: ${COLORS.softBg} !important;
                 color: ${COLORS.navy} !important;
-                font-size: 11px !important;
+                font-size: 0.75rem !important;
                 font-weight: 700 !important;
                 border-bottom: 1px solid ${COLORS.border} !important;
               }
 
               .clean-table .ant-table-tbody > tr > td {
-                font-size: 11px;
+                font-size: 0.75rem;
                 color: ${COLORS.text};
                 border-bottom: 1px solid ${COLORS.softBorder};
               }
 
               .clean-table .ant-table-tbody > tr:hover > td {
-                background: rgba(212, 175, 55, 0.035) !important;
+                background: rgb(217 164 65 / 0.035) !important;
               }
 
               /* =========================================
@@ -1966,7 +1935,7 @@ const ReportDashboard = () => {
               .visitor-stat-label {
                 display: block;
                 color: ${COLORS.muted};
-                font-size: 11px;
+                font-size: 0.75rem;
                 font-weight: 600;
               }
 
@@ -1976,7 +1945,7 @@ const ReportDashboard = () => {
                 gap: 7px;
                 margin-top: 13px;
                 color: ${COLORS.navy};
-                font-family: 'Playfair Display', Georgia, serif;
+                font-family: var(--font-sans);
                 font-size: 28px;
                 font-weight: 700;
               }
@@ -1996,7 +1965,7 @@ const ReportDashboard = () => {
               .visitor-total-value {
                 margin-top: 4px;
                 color: ${COLORS.gold};
-                font-family: 'Playfair Display', Georgia, serif;
+                font-family: var(--font-sans);
                 font-size: 30px;
                 font-weight: 700;
               }
@@ -2034,9 +2003,6 @@ const ReportDashboard = () => {
               ========================================= */
 
               @media (max-width: 768px) {
-                .report-dashboard-root {
-                  padding: 14px;
-                }
 
                 .section-heading {
                   align-items: flex-start;
@@ -2075,9 +2041,6 @@ const ReportDashboard = () => {
               }
 
               @media (max-width: 480px) {
-                .report-dashboard-root {
-                  padding: 10px;
-                }
 
                 .section-title {
                   font-size: 19px !important;
@@ -2091,7 +2054,7 @@ const ReportDashboard = () => {
                 }
 
                 .report-kpi-footer {
-                  font-size: 9px;
+                  font-size: 0.75rem;
                 }
 
                 .mini-stat-value,
@@ -2107,7 +2070,7 @@ const ReportDashboard = () => {
           }}
         />
       </div>
-    </ConfigProvider>
+    </>
   );
 };
 

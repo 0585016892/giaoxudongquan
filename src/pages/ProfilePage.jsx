@@ -1,3 +1,4 @@
+import PageHeroHeader from "../components/common/PageHeroHeader";
 import React, { useEffect, useState, useCallback } from "react";
 import {
   Card,
@@ -13,7 +14,6 @@ import {
   Tag,
   Divider,
   message,
-  ConfigProvider,
   Spin,
   Descriptions,
   DatePicker,
@@ -27,7 +27,6 @@ import {
   CameraOutlined,
   SaveOutlined,
   KeyOutlined,
-  CompassOutlined,
   SafetyCertificateOutlined,
   BookOutlined,
   IdcardOutlined,
@@ -37,13 +36,13 @@ import dayjs from "dayjs";
 import { useUser } from "../context/UserContext";
 import { getAdminById, updateAdmin, changePassword } from "../api/adminApi";
 
-const { Title, Text, Paragraph } = Typography;
+const { Title, Text } = Typography;
 
 // Bảng màu thiết kế Tôn Nghiêm (Editorial Sacred Palette)
-const primaryNavy = "#1B365D"; // Xanh Đêm Navy
-const accentGold = "#D4AF37"; // Vàng Đồng
-const textDark = "#1E293B";
-const softBg = "#FAFAFA";
+const primaryNavy = "#173B5E"; // Xanh Đêm Navy
+const accentGold = "#D9A441"; // Vàng Đồng
+const textDark = "#243447";
+const softBg = "#F7F9FC";
 
 export default function ProfilePage() {
   const { user } = useUser();
@@ -202,31 +201,14 @@ export default function ProfilePage() {
   }
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 12,
-          colorBgLayout: softBg,
-          fontFamily: "'Be Vietnam Pro', -apple-system, sans-serif",
-        },
-      }}
-    >
+    <>
       <div className="profile-editorial-layout">
         <div className="profile-editorial-container">
           {/* HEADER BAR */}
-          <div className="profile-header-section">
-            <span className="sacred-badge">
-              <CompassOutlined /> HỒ SƠ TÀI KHOẢN MỤC VỤ
-            </span>
-            <Title level={2} className="profile-main-title">
-              THÔNG TIN CÁ NHÂN
-            </Title>
-            <Paragraph className="profile-sub-title">
-              Quản lý thông tin lý lịch, chức danh và cấu hình mật khẩu truy cập
-              hệ thống.
-            </Paragraph>
-          </div>
+          <PageHeroHeader
+            title="Hồ sơ cá nhân"
+            description="Cập nhật thông tin liên hệ, ảnh đại diện và mật khẩu."
+          />
 
           <Row gutter={[24, 24]}>
             {/* CỘT TRÁI: AVATAR & THÔNG TIN TÓM TẮT */}
@@ -696,22 +678,17 @@ export default function ProfilePage() {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-            @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
-
             .profile-loading-screen {
               display: flex;
               justify-content: center;
               align-items: center;
               min-height: 70vh;
               background: ${softBg};
-              font-family: 'Be Vietnam Pro', sans-serif;
+              font-family: var(--font-sans);
             }
 
             .profile-editorial-layout {
-              background: ${softBg};
-              min-height: 100vh;
-              padding: 40px 20px 80px 20px;
-              font-family: 'Be Vietnam Pro', sans-serif;
+              font-family: var(--font-sans);
               color: ${textDark};
             }
 
@@ -726,12 +703,12 @@ export default function ProfilePage() {
             }
 
             .sacred-badge {
-              background: rgba(212, 175, 55, 0.15);
+              background: rgb(217 164 65 / 0.15);
               border: 1px solid ${accentGold};
               color: ${primaryNavy};
               padding: 4px 14px;
               border-radius: 20px;
-              font-size: 11px;
+              font-size: 0.75rem;
               font-weight: 700;
               letter-spacing: 1px;
               display: inline-flex;
@@ -741,7 +718,7 @@ export default function ProfilePage() {
             }
 
             .profile-main-title {
-              font-family: 'Playfair Display', Georgia, serif !important;
+              font-family: var(--font-sans) !important;
               color: ${primaryNavy} !important;
               margin: 0 !important;
               font-weight: 700 !important;
@@ -749,7 +726,7 @@ export default function ProfilePage() {
             }
 
             .profile-sub-title {
-              color: #64748b;
+              color: var(--color-muted);
               margin: 4px 0 0 0 !important;
               font-size: 14px;
             }
@@ -757,9 +734,9 @@ export default function ProfilePage() {
             /* Profile Left Card */
             .profile-card-left {
               border-radius: 20px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(212, 175, 55, 0.3) !important;
-              box-shadow: 0 10px 30px rgba(27, 54, 93, 0.05) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(217 164 65 / 0.3) !important;
+              box-shadow: var(--shadow-sm) !important;
               padding: 12px;
             }
 
@@ -772,7 +749,7 @@ export default function ProfilePage() {
             .main-avatar {
               background: ${primaryNavy} !important;
               border: 2px solid ${accentGold};
-              box-shadow: 0 6px 20px rgba(27, 54, 93, 0.15);
+              box-shadow: var(--shadow-sm);
             }
 
             .upload-avatar-btn {
@@ -781,7 +758,7 @@ export default function ProfilePage() {
               right: 0;
               background: ${primaryNavy} !important;
               border-color: ${accentGold} !important;
-              color: #ffffff !important;
+              color: var(--color-surface) !important;
               box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
             }
 
@@ -791,7 +768,7 @@ export default function ProfilePage() {
 
             .user-full-name {
               color: ${primaryNavy} !important;
-              font-family: 'Playfair Display', serif !important;
+              font-family: var(--font-sans) !important;
               margin: 0 !important;
               font-weight: 700 !important;
             }
@@ -816,15 +793,15 @@ export default function ProfilePage() {
             }
 
             .profile-quick-desc .ant-descriptions-item-label {
-              color: #64748b !important;
+              color: var(--color-muted) !important;
             }
 
             /* Right Section Cards */
             .profile-section-card {
               border-radius: 20px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(212, 175, 55, 0.25) !important;
-              box-shadow: 0 10px 30px rgba(27, 54, 93, 0.05) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(217 164 65 / 0.25) !important;
+              box-shadow: var(--shadow-sm) !important;
               padding: 8px;
             }
 
@@ -833,7 +810,7 @@ export default function ProfilePage() {
               align-items: center;
               gap: 8px;
               color: ${primaryNavy};
-              font-family: 'Playfair Display', serif;
+              font-family: var(--font-sans);
               font-size: 16px;
               font-weight: 700;
             }
@@ -862,12 +839,12 @@ export default function ProfilePage() {
               border-radius: 10px !important;
               font-weight: 700 !important;
               padding: 0 28px !important;
-              box-shadow: 0 4px 14px rgba(27, 54, 93, 0.2);
+              box-shadow: var(--shadow-sm);
             }
           `,
           }}
         />
       </div>
-    </ConfigProvider>
+    </>
   );
 }

@@ -21,7 +21,6 @@ import {
   Image,
   Statistic,
   Select,
-  ConfigProvider,
 } from "antd";
 import {
   DeleteOutlined,
@@ -61,10 +60,10 @@ const { Dragger } = Upload;
 const { Option } = Select;
 
 // Bảng màu thiết kế Tôn Nghiêm (Editorial Sacred Palette)
-const primaryNavy = "#1B365D"; // Xanh Đêm Navy
-const accentGold = "#D4AF37"; // Vàng Đồng
-const textDark = "#1E293B";
-const softBg = "#FAFAFA";
+const primaryNavy = "#173B5E"; // Xanh Đêm Navy
+const accentGold = "#D9A441"; // Vàng Đồng
+const textDark = "#243447";
+const softBg = "#F7F9FC";
 
 const EventAdmin = () => {
   const { user } = useUser();
@@ -328,6 +327,7 @@ const EventAdmin = () => {
             {allowRoles.includes(user?.role) && (
               <Tooltip title="Xem giao diện hiển thị">
                 <Button
+                  aria-label="Xem giao diện hiển thị"
                   type="text"
                   shape="circle"
                   icon={
@@ -344,6 +344,7 @@ const EventAdmin = () => {
             {allowRoles.includes(user?.role) && (
               <Tooltip title="Chỉnh sửa bài viết">
                 <Button
+                  aria-label="Chỉnh sửa bài viết"
                   type="text"
                   shape="circle"
                   icon={
@@ -368,28 +369,17 @@ const EventAdmin = () => {
   ];
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 12,
-          colorBgLayout: softBg,
-          fontFamily: "'Be Vietnam Pro', -apple-system, sans-serif",
-        },
-      }}
-    >
+    <>
       <div className="event-editorial-layout">
         <div className="event-editorial-container">
           {/* HEADER BAR */}
           <div className="event-header-section">
             <PageHeroHeader
-              badge=" HỆ THỐNG TRUYỀN THÔNG MỤC VỤ"
-              title=" BẢN TIN & SỰ KIỆN MỤC VỤ"
-              description=" Soạn thảo, phân loại tin tức thông báo và thiết lập tối ưu hóa
-                cấu trúc tìm kiếm SEO."
+              title="Tin tức và sự kiện"
+              description="Soạn thảo, xem trước và quản lý các bài viết mục vụ."
               onRefresh={fetchEvents}
               refreshLoading={loading}
-              actionText=" Viết Bài Mới"
+              actionText="Viết bài"
               onAction={() => openCreate()}
               showAction={allowRoles.includes(user?.role)}
             />
@@ -452,6 +442,7 @@ const EventAdmin = () => {
             <Row gutter={[12, 12]}>
               <Col xs={24} sm={14}>
                 <Input
+                  aria-label="Tìm kiếm nhanh theo tiêu đề bài viết"
                   placeholder="Tìm kiếm nhanh theo tiêu đề bài viết..."
                   prefix={<SearchOutlined style={{ color: "#94a3b8" }} />}
                   allowClear
@@ -462,6 +453,7 @@ const EventAdmin = () => {
 
               <Col xs={24} sm={10}>
                 <Select
+                  aria-label="Lọc theo phân mục bài viết"
                   placeholder="Lọc theo phân mục bài viết"
                   style={{ width: "100%" }}
                   value={filterCategory}
@@ -963,13 +955,8 @@ const EventAdmin = () => {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-            @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
-
             .event-editorial-layout {
-              background: ${softBg};
-              min-height: 100vh;
-              padding: 40px 20px 80px 20px;
-              font-family: 'Be Vietnam Pro', sans-serif;
+              font-family: var(--font-sans);
               color: ${textDark};
             }
 
@@ -989,12 +976,12 @@ const EventAdmin = () => {
             }
 
             .sacred-badge {
-              background: rgba(212, 175, 55, 0.15);
+              background: rgb(217 164 65 / 0.15);
               border: 1px solid ${accentGold};
               color: ${primaryNavy};
               padding: 4px 14px;
               border-radius: 20px;
-              font-size: 11px;
+              font-size: 0.75rem;
               font-weight: 700;
               letter-spacing: 1px;
               display: inline-flex;
@@ -1004,7 +991,7 @@ const EventAdmin = () => {
             }
 
             .event-main-title {
-              font-family: 'Playfair Display', Georgia, serif !important;
+              font-family: var(--font-sans) !important;
               color: ${primaryNavy} !important;
               margin: 0 !important;
               font-weight: 700 !important;
@@ -1012,14 +999,14 @@ const EventAdmin = () => {
             }
 
             .event-sub-title {
-              color: #64748b;
+              color: var(--color-muted);
               margin: 4px 0 0 0 !important;
               font-size: 14px;
             }
 
             .refresh-btn {
               border-radius: 10px !important;
-              border-color: rgba(27, 54, 93, 0.2) !important;
+              border-color: rgb(23 59 94 / 0.2) !important;
               color: ${primaryNavy} !important;
               font-weight: 600;
               height: 42px;
@@ -1031,15 +1018,15 @@ const EventAdmin = () => {
               height: 42px !important;
               border-radius: 10px !important;
               font-weight: 700 !important;
-              box-shadow: 0 4px 14px rgba(27, 54, 93, 0.2);
+              box-shadow: var(--shadow-sm);
             }
 
             /* Stats Bento Cards */
             .stat-card {
               border-radius: 16px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(27, 54, 93, 0.08) !important;
-              box-shadow: 0 4px 16px rgba(27, 54, 93, 0.03) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(23 59 94 / 0.08) !important;
+              box-shadow: var(--shadow-sm) !important;
             }
 
             .stat-icon {
@@ -1052,8 +1039,8 @@ const EventAdmin = () => {
             /* Filter Card */
             .filter-card {
               border-radius: 16px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(27, 54, 93, 0.08) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(23 59 94 / 0.08) !important;
               margin-bottom: 20px;
               padding: 4px;
             }
@@ -1073,9 +1060,9 @@ const EventAdmin = () => {
             /* Main Table Card */
             .main-table-card {
               border-radius: 20px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(212, 175, 55, 0.25) !important;
-              box-shadow: 0 10px 30px rgba(27, 54, 93, 0.05) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(217 164 65 / 0.25) !important;
+              box-shadow: var(--shadow-sm) !important;
               padding: 8px;
             }
 
@@ -1083,16 +1070,16 @@ const EventAdmin = () => {
               background: ${softBg} !important;
               color: ${primaryNavy} !important;
               font-weight: 700 !important;
-              border-bottom: 1px solid rgba(27, 54, 93, 0.1) !important;
+              border-bottom: 1px solid rgb(23 59 94 / 0.1) !important;
             }
 
             .gold-category-tag {
-              background: rgba(212, 175, 55, 0.12) !important;
+              background: rgb(217 164 65 / 0.12) !important;
               border: 1px solid ${accentGold} !important;
               color: ${primaryNavy} !important;
               border-radius: 6px;
               font-weight: 600;
-              font-size: 11px;
+              font-size: 0.75rem;
             }
 
             .event-title-link:hover {
@@ -1100,7 +1087,7 @@ const EventAdmin = () => {
             }
 
             .action-btn-view:hover, .action-btn-edit:hover {
-              background: rgba(27, 54, 93, 0.1) !important;
+              background: rgb(23 59 94 / 0.1) !important;
             }
 
             /* Modal Style */
@@ -1108,7 +1095,7 @@ const EventAdmin = () => {
               display: flex;
               align-items: center;
               gap: 8px;
-              font-family: 'Playfair Display', serif;
+              font-family: var(--font-sans);
               color: ${primaryNavy};
               font-size: 18px;
               font-weight: 700;
@@ -1131,11 +1118,11 @@ const EventAdmin = () => {
             .seo-config-card {
               border-radius: 12px !important;
               background: ${softBg} !important;
-              border: 1px solid rgba(27, 54, 93, 0.1) !important;
+              border: 1px solid rgb(23 59 94 / 0.1) !important;
             }
 
             .custom-dragger-uploader {
-              background: #ffffff !important;
+              background: var(--color-surface) !important;
               border: 1px dashed ${accentGold} !important;
               border-radius: 12px !important;
             }
@@ -1154,7 +1141,7 @@ const EventAdmin = () => {
               height: 320px;
               overflow: hidden;
               background: ${softBg};
-              border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+              border-bottom: 1px solid rgb(217 164 65 / 0.3);
             }
 
             .preview-hero-img {
@@ -1170,12 +1157,12 @@ const EventAdmin = () => {
               display: flex;
               align-items: center;
               justify-content: center;
-              border-bottom: 1px solid rgba(27, 54, 93, 0.1);
+              border-bottom: 1px solid rgb(23 59 94 / 0.1);
             }
 
             .preview-event-title {
               color: ${primaryNavy} !important;
-              font-family: 'Playfair Display', serif !important;
+              font-family: var(--font-sans) !important;
               font-weight: 700 !important;
               margin-top: 0 !important;
               line-height: 1.4 !important;
@@ -1198,13 +1185,13 @@ const EventAdmin = () => {
               padding: 20px;
               background: ${softBg};
               border-radius: 14px;
-              border: 1px solid rgba(212, 175, 55, 0.3);
+              border: 1px solid rgb(217 164 65 / 0.3);
             }
           `,
           }}
         />
       </div>
-    </ConfigProvider>
+    </>
   );
 };
 

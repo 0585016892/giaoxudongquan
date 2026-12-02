@@ -1,3 +1,4 @@
+import PageHeroHeader from "../components/common/PageHeroHeader";
 import React, { useEffect, useMemo, useState } from "react";
 
 import {
@@ -17,7 +18,6 @@ import {
   Descriptions,
   Tooltip,
   Typography,
-  ConfigProvider,
   Statistic,
   Empty,
   Divider,
@@ -32,7 +32,6 @@ import {
   EyeOutlined,
   BookOutlined,
   QuestionCircleOutlined,
-  CompassOutlined,
   CheckCircleOutlined,
   FileTextOutlined,
   CheckOutlined,
@@ -59,10 +58,10 @@ import { useUser } from "../context/UserContext";
 const { Option } = Select;
 const { Title, Text, Paragraph } = Typography;
 
-const primaryNavy = "#1B365D";
-const accentGold = "#D4AF37";
-const textDark = "#1E293B";
-const softBg = "#FAFAFA";
+const primaryNavy = "#173B5E";
+const accentGold = "#D9A441";
+const textDark = "#243447";
+const softBg = "#F7F9FC";
 
 // =====================================================
 // CATECHISM TYPES
@@ -621,6 +620,7 @@ export default function LessonQuestionManager() {
               <Space size="small">
                 <Tooltip title="Chỉnh sửa">
                   <Button
+                    aria-label="Chỉnh sửa"
                     type="text"
                     shape="circle"
                     icon={
@@ -651,6 +651,7 @@ export default function LessonQuestionManager() {
                 >
                   <Tooltip title="Xóa bài học">
                     <Button
+                      aria-label="Xóa bài học này?"
                       type="text"
                       danger
                       shape="circle"
@@ -768,6 +769,7 @@ export default function LessonQuestionManager() {
         <Space size="small">
           <Tooltip title="Xem chi tiết">
             <Button
+              aria-label="Xem chi tiết"
               type="text"
               shape="circle"
               icon={
@@ -789,6 +791,7 @@ export default function LessonQuestionManager() {
           {canManage && (
             <Tooltip title="Chỉnh sửa">
               <Button
+                aria-label="Chỉnh sửa"
                 type="text"
                 shape="circle"
                 icon={
@@ -819,6 +822,7 @@ export default function LessonQuestionManager() {
             >
               <Tooltip title="Xóa câu hỏi">
                 <Button
+                  aria-label="Xóa câu hỏi này?"
                   type="text"
                   danger
                   shape="circle"
@@ -847,66 +851,42 @@ export default function LessonQuestionManager() {
   // =====================================================
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 12,
-          colorBgLayout: softBg,
-          fontFamily:
-            "'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif",
-        },
-      }}
-    >
+    <>
       <div className="lesson-editorial-layout">
         <div className="lesson-editorial-container">
           {/* =================================================
               HEADER
           ================================================= */}
 
-          <div className="lesson-header-section">
-            <div className="header-text-group">
-              <span className="sacred-badge">
-                <CompassOutlined />
-                HỆ THỐNG QUẢN LÝ GIÁO LÝ
-              </span>
+          <PageHeroHeader
+            title="Bài học và câu hỏi"
+            description="Quản lý bài học, loại giáo lý và ngân hàng câu hỏi trắc nghiệm."
+          />
 
-              <Title level={2} className="lesson-main-title">
-                NGÂN HÀNG BÀI HỌC & CÂU HỎI
-              </Title>
+          <div className="pill-navigation-box">
+            <button
+              type="button"
+              aria-pressed={activeTab === "lessons"}
+              onClick={() => setActiveTab("lessons")}
+              className={`pill-tab-btn ${
+                activeTab === "lessons" ? "active" : ""
+              }`}
+            >
+              <BookOutlined />
+              Bài học ({lessons.length})
+            </button>
 
-              <Paragraph className="lesson-sub-title">
-                Quản lý bài học, loại giáo lý và ngân hàng câu hỏi trắc nghiệm.
-              </Paragraph>
-            </div>
-
-            {/* =================================================
-                TABS
-            ================================================= */}
-
-            <div className="pill-navigation-box">
-              <button
-                type="button"
-                onClick={() => setActiveTab("lessons")}
-                className={`pill-tab-btn ${
-                  activeTab === "lessons" ? "active" : ""
-                }`}
-              >
-                <BookOutlined />
-                Bài học ({lessons.length})
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setActiveTab("questions")}
-                className={`pill-tab-btn ${
-                  activeTab === "questions" ? "active" : ""
-                }`}
-              >
-                <QuestionCircleOutlined />
-                Câu hỏi ({questions.length})
-              </button>
-            </div>
+            <button
+              type="button"
+              aria-pressed={activeTab === "questions"}
+              onClick={() => setActiveTab("questions")}
+              className={`pill-tab-btn ${
+                activeTab === "questions" ? "active" : ""
+              }`}
+            >
+              <QuestionCircleOutlined />
+              Câu hỏi ({questions.length})
+            </button>
           </div>
 
           {/* =================================================
@@ -992,6 +972,7 @@ export default function LessonQuestionManager() {
                     }}
                   >
                     <Input
+                      aria-label="Tìm theo tên bài học"
                       placeholder="Tìm theo tên bài học..."
                       prefix={
                         <SearchOutlined
@@ -1007,6 +988,7 @@ export default function LessonQuestionManager() {
                     />
 
                     <Select
+                      aria-label="Tất cả loại giáo lý"
                       placeholder="Tất cả loại giáo lý"
                       allowClear
                       showSearch
@@ -1094,6 +1076,7 @@ export default function LessonQuestionManager() {
                     }}
                   >
                     <Input
+                      aria-label="Tìm nội dung câu hỏi"
                       placeholder="Tìm nội dung câu hỏi..."
                       prefix={
                         <SearchOutlined
@@ -1109,6 +1092,7 @@ export default function LessonQuestionManager() {
                     />
 
                     <Select
+                      aria-label="Tất cả bài học"
                       placeholder="Tất cả bài học"
                       allowClear
                       showSearch
@@ -1563,7 +1547,7 @@ export default function LessonQuestionManager() {
                 style={{
                   marginTop: 24,
                   color: primaryNavy,
-                  fontFamily: "'Playfair Display', serif",
+                  fontFamily: "var(--font-sans)",
                 }}
               >
                 Các phương án trả lời
@@ -1653,17 +1637,12 @@ export default function LessonQuestionManager() {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-              @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
-
               * {
                 box-sizing: border-box;
               }
 
               .lesson-editorial-layout {
-                min-height: 100vh;
-                background: ${softBg};
-                padding: 40px 20px 80px;
-                font-family: 'Be Vietnam Pro', sans-serif;
+                font-family: var(--font-sans);
                 color: ${textDark};
               }
 
@@ -1697,9 +1676,9 @@ export default function LessonQuestionManager() {
                 margin-bottom: 12px;
                 border: 1px solid ${accentGold};
                 border-radius: 30px;
-                background: rgba(212,175,55,.12);
+                background: rgb(217 164 65 / .12);
                 color: ${primaryNavy};
-                font-size: 11px;
+                font-size: 0.75rem;
                 font-weight: 700;
                 letter-spacing: .7px;
               }
@@ -1707,7 +1686,7 @@ export default function LessonQuestionManager() {
               .lesson-main-title {
                 margin: 0 !important;
                 color: ${primaryNavy} !important;
-                font-family: 'Playfair Display', Georgia, serif !important;
+                font-family: var(--font-sans) !important;
                 font-size: clamp(25px, 4vw, 34px) !important;
                 font-weight: 700 !important;
                 line-height: 1.2 !important;
@@ -1715,7 +1694,7 @@ export default function LessonQuestionManager() {
 
               .lesson-sub-title {
                 margin: 7px 0 0 !important;
-                color: #64748b;
+                color: var(--color-muted);
                 font-size: 14px;
               }
 
@@ -1725,10 +1704,10 @@ export default function LessonQuestionManager() {
                 display: flex;
                 gap: 5px;
                 padding: 6px;
-                border: 1px solid rgba(212,175,55,.28);
+                border: 1px solid rgb(217 164 65 / .28);
                 border-radius: 30px;
                 background: white;
-                box-shadow: 0 5px 18px rgba(27,54,93,.05);
+                box-shadow: var(--shadow-sm);
               }
 
               .pill-tab-btn {
@@ -1739,7 +1718,7 @@ export default function LessonQuestionManager() {
                 border: none;
                 border-radius: 25px;
                 background: transparent;
-                color: #64748b;
+                color: var(--color-muted);
                 font-family: inherit;
                 font-size: 13px;
                 font-weight: 700;
@@ -1749,22 +1728,22 @@ export default function LessonQuestionManager() {
 
               .pill-tab-btn:hover {
                 color: ${primaryNavy};
-                background: rgba(27,54,93,.05);
+                background: rgb(23 59 94 / .05);
               }
 
               .pill-tab-btn.active {
                 color: white;
                 background: ${primaryNavy};
-                box-shadow: 0 5px 14px rgba(27,54,93,.2);
+                box-shadow: var(--shadow-sm);
               }
 
               /* ================= STAT ================= */
 
               .stat-card {
-                border: 1px solid rgba(27,54,93,.08) !important;
+                border: 1px solid rgb(23 59 94 / .08) !important;
                 border-radius: 16px !important;
                 background: white !important;
-                box-shadow: 0 5px 18px rgba(27,54,93,.04) !important;
+                box-shadow: var(--shadow-sm) !important;
               }
 
               .stat-icon {
@@ -1787,10 +1766,10 @@ export default function LessonQuestionManager() {
 
               .main-table-card {
                 overflow: hidden;
-                border: 1px solid rgba(212,175,55,.2) !important;
+                border: 1px solid rgb(217 164 65 / .2) !important;
                 border-radius: 20px !important;
                 background: white !important;
-                box-shadow: 0 10px 30px rgba(27,54,93,.05) !important;
+                box-shadow: var(--shadow-sm) !important;
               }
 
               .custom-filter-input {
@@ -1816,7 +1795,7 @@ export default function LessonQuestionManager() {
                 border-color: ${primaryNavy} !important;
                 background: ${primaryNavy} !important;
                 font-weight: 700 !important;
-                box-shadow: 0 5px 15px rgba(27,54,93,.2);
+                box-shadow: var(--shadow-sm);
               }
 
               .custom-admin-table .ant-table-thead > tr > th {
@@ -1825,7 +1804,7 @@ export default function LessonQuestionManager() {
                 background: ${softBg} !important;
                 color: ${primaryNavy} !important;
                 font-weight: 700 !important;
-                border-bottom: 1px solid rgba(27,54,93,.1) !important;
+                border-bottom: 1px solid rgb(23 59 94 / .1) !important;
               }
 
               .custom-admin-table .ant-table-tbody > tr {
@@ -1833,7 +1812,7 @@ export default function LessonQuestionManager() {
               }
 
               .custom-admin-table .ant-table-tbody > tr:hover > td {
-                background: rgba(212,175,55,.035) !important;
+                background: rgb(217 164 65 / .035) !important;
               }
 
               /* ================= TAGS ================= */
@@ -1843,18 +1822,18 @@ export default function LessonQuestionManager() {
                 padding: 2px 9px;
                 border: 1px solid ${accentGold} !important;
                 border-radius: 8px !important;
-                background: rgba(212,175,55,.1) !important;
+                background: rgb(217 164 65 / .1) !important;
                 color: ${primaryNavy} !important;
-                font-size: 11px;
+                font-size: 0.75rem;
                 font-weight: 700;
               }
 
               .type-tag {
-                border: 1px solid rgba(27,54,93,.12) !important;
+                border: 1px solid rgb(23 59 94 / .12) !important;
                 border-radius: 8px !important;
-                background: rgba(27,54,93,.05) !important;
+                background: rgb(23 59 94 / .05) !important;
                 color: ${primaryNavy} !important;
-                font-size: 11px;
+                font-size: 0.75rem;
                 font-weight: 600;
               }
 
@@ -1871,7 +1850,7 @@ export default function LessonQuestionManager() {
 
               .action-btn-view:hover,
               .action-btn-edit:hover {
-                background: rgba(27,54,93,.08) !important;
+                background: rgb(23 59 94 / .08) !important;
               }
 
               .action-btn-delete:hover {
@@ -1885,7 +1864,7 @@ export default function LessonQuestionManager() {
                 align-items: center;
                 gap: 9px;
                 color: ${primaryNavy};
-                font-family: 'Playfair Display', Georgia, serif;
+                font-family: var(--font-sans);
                 font-size: 18px;
                 font-weight: 700;
               }
@@ -1903,14 +1882,14 @@ export default function LessonQuestionManager() {
                 gap: 10px;
                 min-height: 52px;
                 padding: 11px 14px;
-                border: 1px solid rgba(27,54,93,.1);
+                border: 1px solid rgb(23 59 94 / .1);
                 border-radius: 11px;
                 background: ${softBg};
                 transition: all .2s ease;
               }
 
               .answer-choice-card:hover {
-                border-color: rgba(27,54,93,.25);
+                border-color: rgb(23 59 94 / .25);
               }
 
               .answer-choice-card.correct {
@@ -1921,9 +1900,6 @@ export default function LessonQuestionManager() {
               /* ================= RESPONSIVE ================= */
 
               @media (max-width: 768px) {
-                .lesson-editorial-layout {
-                  padding: 24px 12px 50px;
-                }
 
                 .lesson-header-section {
                   align-items: stretch;
@@ -1962,7 +1938,7 @@ export default function LessonQuestionManager() {
                 }
 
                 .sacred-badge {
-                  font-size: 9px;
+                  font-size: 0.75rem;
                 }
 
                 .lesson-sub-title {
@@ -1977,6 +1953,6 @@ export default function LessonQuestionManager() {
           }}
         />
       </div>
-    </ConfigProvider>
+    </>
   );
 }

@@ -1,9 +1,9 @@
+import PageHeroHeader from "./common/PageHeroHeader";
 import React, { useRef, useState } from "react";
 import {
   Button,
   Space,
   message,
-  ConfigProvider,
   Drawer,
   Form,
   Input,
@@ -19,7 +19,6 @@ import {
 import {
   PrinterOutlined,
   DownloadOutlined,
-  CompassOutlined,
   EditOutlined,
   FileExcelOutlined,
   TeamOutlined,
@@ -253,210 +252,204 @@ const CertificatePage = () => {
   )}`;
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: "#1B365D",
-          borderRadius: 8,
-          fontFamily: "'Be Vietnam Pro', sans-serif",
-        },
-      }}
-    >
+    <>
       <div className="page-wrapper">
         {/* ACTION BAR */}
         <div className="no-print action-bar-container">
-          <div className="action-bar">
-            <span className="action-title">
-              <CompassOutlined /> HỆ THỐNG CẤP BẰNG & MỤC VỤ GIÁO XỨ
-            </span>
+          <PageHeroHeader
+            title="Chứng nhận cấp bằng"
+            description="Cấu hình thông tin, xem bản in và xuất chứng chỉ A4."
+            extra={
+              <Space size="small" wrap>
+                <Upload
+                  beforeUpload={handleExcelUpload}
+                  showUploadList={false}
+                  accept=".xlsx, .xls"
+                >
+                  <Button
+                    icon={<FileExcelOutlined style={{ color: "#10b981" }} />}
+                    className="btn-custom-action"
+                  >
+                    Nhập Excel Lớp
+                  </Button>
+                </Upload>
 
-            <Space size="small">
-              <Upload
-                beforeUpload={handleExcelUpload}
-                showUploadList={false}
-                accept=".xlsx, .xls"
-              >
+                {studentsList.length > 0 && (
+                  <Button
+                    icon={<TeamOutlined />}
+                    onClick={() => setBatchModalOpen(true)}
+                    className="btn-custom-action"
+                  >
+                    Danh Sách Lớp ({studentsList.length})
+                  </Button>
+                )}
+
                 <Button
-                  icon={<FileExcelOutlined style={{ color: "#10b981" }} />}
+                  icon={<EditOutlined />}
+                  onClick={() => setDrawerOpen(true)}
                   className="btn-custom-action"
                 >
-                  Nhập Excel Lớp
+                  Cấu Hình Dữ Liệu
                 </Button>
-              </Upload>
 
-              {studentsList.length > 0 && (
                 <Button
-                  icon={<TeamOutlined />}
-                  onClick={() => setBatchModalOpen(true)}
-                  className="btn-custom-action"
+                  type="primary"
+                  icon={<PrinterOutlined />}
+                  onClick={handlePrint}
+                  disabled={exporting || batchExporting}
+                  className="btn-print"
                 >
-                  Danh Sách Lớp ({studentsList.length})
+                  In Chứng Chỉ
                 </Button>
-              )}
 
-              <Button
-                icon={<EditOutlined />}
-                onClick={() => setDrawerOpen(true)}
-                className="btn-custom-action"
-              >
-                Cấu Hình Dữ Liệu
-              </Button>
-
-              <Button
-                type="primary"
-                icon={<PrinterOutlined />}
-                onClick={handlePrint}
-                disabled={exporting || batchExporting}
-                className="btn-print"
-              >
-                In Chứng Chỉ
-              </Button>
-
-              <Button
-                icon={<DownloadOutlined />}
-                onClick={handleDownloadPDF}
-                loading={exporting}
-                disabled={batchExporting}
-                className="btn-download"
-              >
-                Xuất PDF A4
-              </Button>
-            </Space>
-          </div>
+                <Button
+                  icon={<DownloadOutlined />}
+                  onClick={handleDownloadPDF}
+                  loading={exporting}
+                  disabled={batchExporting}
+                  className="btn-download"
+                >
+                  Xuất PDF A4
+                </Button>
+              </Space>
+            }
+          />
         </div>
 
         {/* KHU VỰC VĂN BẰNG (A4 LANDSCAPE) */}
-        <div className="certificate-container" ref={certificateRef}>
-          <div
-            className="watermark-cross"
-            style={{ color: currentCertConfig.themeColor }}
-          >
-            🕇
-          </div>
+        <div className="certificate-preview" role="region" aria-label="Bản xem trước chứng chỉ A4" tabIndex={0}>
+          <div className="certificate-container" ref={certificateRef}>
+            <div
+              className="watermark-cross"
+              style={{ color: currentCertConfig.themeColor }}
+            >
+              🕇
+            </div>
 
-          <div className="outer-border" style={{ borderColor: "#D4AF37" }}>
-            <div className="inner-border" style={{ borderColor: "#1B365D" }}>
-              {/* TRANG TRÍ GÓC */}
-              <div className="corner-decoration top-left"></div>
-              <div className="corner-decoration top-right"></div>
-              <div className="corner-decoration bottom-left"></div>
-              <div className="corner-decoration bottom-right"></div>
+            <div className="outer-border" style={{ borderColor: "#D4AF37" }}>
+              <div className="inner-border" style={{ borderColor: "#1B365D" }}>
+                {/* TRANG TRÍ GÓC */}
+                <div className="corner-decoration top-left"></div>
+                <div className="corner-decoration top-right"></div>
+                <div className="corner-decoration bottom-left"></div>
+                <div className="corner-decoration bottom-right"></div>
 
-              {/* HEADER */}
-              <header className="cert-header">
-                <div className="diocese-info">
-                  <p className="diocese-title">GIÁO PHẬN {certData.diocese}</p>
-                  <p
-                    className="parish-title"
-                    style={{ color: currentCertConfig.themeColor }}
-                  >
-                    GIÁO XỨ {certData.parish}
-                  </p>
-                </div>
-
-                <div className="cert-logo-badge">
-                  <span>🕇</span>
-                </div>
-
-                <div className="cert-no-badge">
-                  <p className="cert-no-text">Mã Số: {certData.certNo}</p>
-                </div>
-              </header>
-
-              {/* NỘI DUNG CHÍNH */}
-              <main className="cert-body">
-                <h1
-                  className="main-title"
-                  style={{ color: currentCertConfig.themeColor }}
-                >
-                  {currentCertConfig.title}
-                </h1>
-                <h2 className="sub-title">LINH MỤC QUẢN XỨ CHỨNG NHẬN</h2>
-
-                <div className="recipient-info">
-                  <p className="intro-text">
-                    Tên Thánh & Họ Tên:{" "}
-                    <span className="student-name">
-                      {certData.godName ? `${certData.godName} ` : ""}
-                      {certData.fullName}
-                    </span>
-                  </p>
-
-                  <p className="details-line">
-                    Sinh ngày:{" "}
-                    <span className="val">
-                      {certData.dobDay}/{certData.dobMonth}/{certData.dobYear}
-                    </span>
-                    <span className="spacer"></span>
-                    Trực thuộc: <span className="val">{certData.address}</span>
-                  </p>
-
-                  <div className="achievement-box">
-                    <p className="achievement-title">
-                      {currentCertConfig.actionText}
-                    </p>
-                    <h3
-                      className="course-name"
+                {/* HEADER */}
+                <header className="cert-header">
+                  <div className="diocese-info">
+                    <p className="diocese-title">GIÁO PHẬN {certData.diocese}</p>
+                    <p
+                      className="parish-title"
                       style={{ color: currentCertConfig.themeColor }}
                     >
-                      {currentCertConfig.subTitle}
-                    </h3>
+                      GIÁO XỨ {certData.parish}
+                    </p>
                   </div>
 
-                  {certType === "marriage" && (
-                    <p className="details-line">
-                      Niên khóa: <span className="val">{certData.course}</span>
-                      <span className="spacer"></span>
-                      Xếp loại: <span className="val">{certData.rank}</span>
-                    </p>
-                  )}
+                  <div className="cert-logo-badge">
+                    <span>🕇</span>
+                  </div>
 
-                  {(certType === "baptism" || certType === "confirmation") && (
+                  <div className="cert-no-badge">
+                    <p className="cert-no-text">Mã Số: {certData.certNo}</p>
+                  </div>
+                </header>
+
+                {/* NỘI DUNG CHÍNH */}
+                <main className="cert-body">
+                  <h1
+                    className="main-title"
+                    style={{ color: currentCertConfig.themeColor }}
+                  >
+                    {currentCertConfig.title}
+                  </h1>
+                  <h2 className="sub-title">LINH MỤC QUẢN XỨ CHỨNG NHẬN</h2>
+
+                  <div className="recipient-info">
+                    <p className="intro-text">
+                      Tên Thánh & Họ Tên:{" "}
+                      <span className="student-name">
+                        {certData.godName ? `${certData.godName} ` : ""}
+                        {certData.fullName}
+                      </span>
+                    </p>
+
                     <p className="details-line">
-                      Người đỡ đầu:{" "}
+                      Sinh ngày:{" "}
                       <span className="val">
-                        {certData.godFather || certData.godMother || "—"}
+                        {certData.dobDay}/{certData.dobMonth}/{certData.dobYear}
                       </span>
+                      <span className="spacer"></span>
+                      Trực thuộc: <span className="val">{certData.address}</span>
                     </p>
-                  )}
-                </div>
-              </main>
 
-              {/* FOOTER CHỮ KÝ VÀ MÃ QR */}
-              <footer className="cert-footer">
-                <div className="seal-qr-group">
-                  {showQRCode && (
-                    <div className="qr-code-box">
-                      <QRCode
-                        value={qrVerificationUrl}
-                        size={60}
-                        bgColor="transparent"
-                        fgColor="#1B365D"
-                      />
-                      <span className="qr-label">QUÉT TRA CỨU</span>
+                    <div className="achievement-box">
+                      <p className="achievement-title">
+                        {currentCertConfig.actionText}
+                      </p>
+                      <h3
+                        className="course-name"
+                        style={{ color: currentCertConfig.themeColor }}
+                      >
+                        {currentCertConfig.subTitle}
+                      </h3>
                     </div>
-                  )}
 
-                  <div className="seal-placeholder">
-                    <span>ẤN DẤU GIÁO XỨ</span>
-                  </div>
-                </div>
+                    {certType === "marriage" && (
+                      <p className="details-line">
+                        Niên khóa: <span className="val">{certData.course}</span>
+                        <span className="spacer"></span>
+                        Xếp loại: <span className="val">{certData.rank}</span>
+                      </p>
+                    )}
 
-                <div className="signature-area">
-                  <p className="date-line">Đồng Quan, {certData.issuedDate}</p>
-                  <p className="signer-title">Linh mục Quản xứ</p>
-
-                  <div className="signature-space">
-                    {showSignature && (
-                      <span className="sign-handwritten">
-                        Jos. Vũ Văn Chiều
-                      </span>
+                    {(certType === "baptism" || certType === "confirmation") && (
+                      <p className="details-line">
+                        Người đỡ đầu:{" "}
+                        <span className="val">
+                          {certData.godFather || certData.godMother || "—"}
+                        </span>
+                      </p>
                     )}
                   </div>
+                </main>
 
-                  <p className="signer-namechurch">{certData.priestName}</p>
-                </div>
-              </footer>
+                {/* FOOTER CHỮ KÝ VÀ MÃ QR */}
+                <footer className="cert-footer">
+                  <div className="seal-qr-group">
+                    {showQRCode && (
+                      <div className="qr-code-box">
+                        <QRCode
+                          value={qrVerificationUrl}
+                          size={60}
+                          bgColor="transparent"
+                          fgColor="#1B365D"
+                        />
+                        <span className="qr-label">QUÉT TRA CỨU</span>
+                      </div>
+                    )}
+
+                    <div className="seal-placeholder">
+                      <span>ẤN DẤU GIÁO XỨ</span>
+                    </div>
+                  </div>
+
+                  <div className="signature-area">
+                    <p className="date-line">Đồng Quan, {certData.issuedDate}</p>
+                    <p className="signer-title">Linh mục Quản xứ</p>
+
+                    <div className="signature-space">
+                      {showSignature && (
+                        <span className="sign-handwritten">
+                          Jos. Vũ Văn Chiều
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="signer-namechurch">{certData.priestName}</p>
+                  </div>
+                </footer>
+              </div>
             </div>
           </div>
         </div>
@@ -708,15 +701,11 @@ const CertificatePage = () => {
         <style>{`
           @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Alex+Brush&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
 
-          * { box-sizing: border-box; margin: 0; padding: 0; }
-          .page-wrapper { padding: 30px 0 60px 0; background: #ffffff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
-          .action-bar-container { margin-bottom: 24px; z-index: 10; }
-          .action-bar { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 10px 24px; border-radius: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); display: flex; align-items: center; gap: 20px; border: 1px solid rgba(212, 175, 55, 0.4); }
-          .action-title { font-size: 11px; font-weight: 700; color: #1B365D; display: flex; align-items: center; gap: 6px; }
-          .btn-print { background: #1B365D !important; color: #fff !important; font-weight: 700 !important; height: 38px !important; border-radius: 20px !important; }
-          .btn-download, .btn-custom-action { border-color: #D4AF37 !important; color: #1B365D !important; font-weight: 700 !important; height: 38px !important; border-radius: 20px !important; }
+          .certificate-container * { box-sizing: border-box; margin: 0; padding: 0; }
+          .page-wrapper { min-width: 0; }
+          .certificate-preview { max-width: 100%; padding: 12px; overflow: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-info-bg); overscroll-behavior-inline: contain; }
 
-          .certificate-container { width: 297mm; height: 210mm; padding: 12mm; position: relative; overflow: hidden; background: #FFFDF7; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4); border-radius: 4px; }
+          .certificate-container { width: 297mm; height: 210mm; padding: 12mm; position: relative; overflow: hidden; background: #FFFDF7; box-shadow: var(--shadow-md); border-radius: 4px; margin-inline: auto; }
           .watermark-cross { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 260px; opacity: 0.04; pointer-events: none; }
           .outer-border { height: 100%; width: 100%; padding: 4px; position: relative; border: 3px solid #D4AF37; }
           .inner-border { height: 100%; width: 100%; position: relative; border: 1px solid #1B365D; }
@@ -761,13 +750,14 @@ const CertificatePage = () => {
           @media print {
             @page { size: A4 landscape; margin: 0; }
             body { background: #FFFDF7 !important; }
-            .page-wrapper { padding: 0; background: transparent; }
+            body:has(.certificate-preview) :is(.admin-header, .admin-sidebar, .admin-skip-link) { display: none !important; }
+            .certificate-preview { overflow: visible; border: 0; padding: 0; }
             .no-print { display: none !important; }
             .certificate-container { box-shadow: none !important; margin: 0 !important; width: 297mm !important; height: 210mm !important; position: absolute !important; top: 0 !important; left: 0 !important; }
           }
         `}</style>
       </div>
-    </ConfigProvider>
+    </>
   );
 };
 

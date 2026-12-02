@@ -16,7 +16,6 @@ import {
   Tag,
   Divider,
   Tooltip,
-  ConfigProvider,
   Drawer,
   Descriptions,
   Radio,
@@ -60,10 +59,10 @@ const { Text } = Typography;
    DESIGN SYSTEM
 ========================================================= */
 
-const primaryNavy = "#1B365D";
-const accentGold = "#D4AF37";
-const textDark = "#1E293B";
-const softBg = "#FAFAFA";
+const primaryNavy = "#173B5E";
+const accentGold = "#D9A441";
+const textDark = "#243447";
+const softBg = "#F7F9FC";
 
 const ALLOW_ROLES = ["admin", "priest"];
 
@@ -253,6 +252,7 @@ function FamilyMembersTable({ record, onViewDetail, onEdit, onDelete }) {
         <Space size="small">
           <Tooltip title="Xem chi tiết">
             <Button
+              aria-label="Xem chi tiết"
               type="text"
               shape="circle"
               icon={
@@ -270,6 +270,7 @@ function FamilyMembersTable({ record, onViewDetail, onEdit, onDelete }) {
 
           <Tooltip title="Chỉnh sửa">
             <Button
+              aria-label="Chỉnh sửa"
               type="text"
               shape="circle"
               icon={
@@ -297,6 +298,7 @@ function FamilyMembersTable({ record, onViewDetail, onEdit, onDelete }) {
           >
             <Tooltip title="Xóa">
               <Button
+                aria-label="Xóa thành viên khỏi hộ?"
                 type="text"
                 danger
                 shape="circle"
@@ -890,6 +892,7 @@ export default function ParishionerManagement() {
       <Space size="small">
         <Tooltip title="Xem chi tiết">
           <Button
+            aria-label="Xem chi tiết"
             type="text"
             shape="circle"
             icon={
@@ -909,6 +912,7 @@ export default function ParishionerManagement() {
           <>
             <Tooltip title="Chỉnh sửa">
               <Button
+                aria-label="Chỉnh sửa"
                 type="text"
                 shape="circle"
                 icon={
@@ -936,6 +940,7 @@ export default function ParishionerManagement() {
             >
               <Tooltip title="Xóa">
                 <Button
+                  aria-label="Xác nhận xóa hồ sơ?"
                   type="text"
                   danger
                   shape="circle"
@@ -1102,26 +1107,15 @@ export default function ParishionerManagement() {
   ======================================================= */
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 12,
-          colorBgLayout: softBg,
-          fontFamily:
-            "'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif",
-        },
-      }}
-    >
+    <>
       <div className="parishioner-editorial-layout">
         <div className="parishioner-editorial-container">
           {/* =================================================
               HEADER
           ================================================= */}
           <PageHeroHeader
-            badge="HỆ THỐNG SỔ SÁCH MỤC VỤ GIÁO DÂN"
-            title="HỘ GIA ĐÌNH"
-            description="Quản lý thông tin hồ sơ giáo dân, phân cấp hộ gia đình và đời sống bí tích toàn xứ."
+            title="Hộ gia đình"
+            description="Tra cứu giáo dân, thành viên hộ gia đình và hồ sơ bí tích."
             onRefresh={() =>
               loadData({
                 page: pagination.current,
@@ -1132,7 +1126,7 @@ export default function ParishionerManagement() {
               })
             }
             refreshLoading={loading}
-            actionText="Thêm Giáo Dân Mới"
+            actionText="Thêm giáo dân"
             onAction={handleOpenCreate}
             showAction={canManage}
           />
@@ -1148,6 +1142,7 @@ export default function ParishionerManagement() {
                 </Text>
 
                 <Input
+                  aria-label="Nhập họ tên, mã hộ, SĐT"
                   placeholder="Nhập họ tên, mã hộ, SĐT..."
                   prefix={
                     <SearchOutlined
@@ -1195,6 +1190,7 @@ export default function ParishionerManagement() {
                 </Text>
 
                 <Select
+                  aria-label="Chọn Giáo xứ"
                   showSearch
                   allowClear
                   placeholder="Chọn Giáo xứ"
@@ -2114,17 +2110,12 @@ export default function ParishionerManagement() {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-              @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
-
               * {
                 box-sizing: border-box;
               }
 
               .parishioner-editorial-layout {
-                background: ${softBg};
-                min-height: 100vh;
-                padding: 40px 20px 80px;
-                font-family: 'Be Vietnam Pro', sans-serif;
+                font-family: var(--font-sans);
                 color: ${textDark};
               }
 
@@ -2135,8 +2126,8 @@ export default function ParishionerManagement() {
 
               .filter-card {
                 border-radius: 16px !important;
-                background: #fff !important;
-                border: 1px solid rgba(27, 54, 93, 0.08) !important;
+                background: var(--color-surface) !important;
+                border: 1px solid rgb(23 59 94 / 0.08) !important;
                 margin-bottom: 20px;
                 padding: 4px;
               }
@@ -2184,9 +2175,9 @@ export default function ParishionerManagement() {
 
               .main-table-card {
                 border-radius: 20px !important;
-                background: #fff !important;
-                border: 1px solid rgba(212, 175, 55, 0.25) !important;
-                box-shadow: 0 10px 30px rgba(27, 54, 93, 0.05) !important;
+                background: var(--color-surface) !important;
+                border: 1px solid rgb(217 164 65 / 0.25) !important;
+                box-shadow: var(--shadow-sm) !important;
                 padding: 8px;
               }
 
@@ -2195,7 +2186,7 @@ export default function ParishionerManagement() {
                 align-items: center;
                 gap: 8px;
                 color: ${primaryNavy};
-                font-family: 'Playfair Display', serif;
+                font-family: var(--font-sans);
                 font-size: 16px;
                 font-weight: 700;
               }
@@ -2204,26 +2195,26 @@ export default function ParishionerManagement() {
                 background: ${softBg} !important;
                 color: ${primaryNavy} !important;
                 font-weight: 700 !important;
-                border-bottom: 1px solid rgba(27, 54, 93, 0.1) !important;
+                border-bottom: 1px solid rgb(23 59 94 / 0.1) !important;
                 white-space: nowrap;
               }
 
               .custom-admin-table .ant-table-tbody > tr:hover > td {
-                background: rgba(212, 175, 55, 0.035) !important;
+                background: rgb(217 164 65 / 0.035) !important;
               }
 
               .gold-category-tag {
-                background: rgba(212, 175, 55, 0.12) !important;
+                background: rgb(217 164 65 / 0.12) !important;
                 border: 1px solid ${accentGold} !important;
                 color: ${primaryNavy} !important;
                 border-radius: 6px;
                 font-weight: 600;
-                font-size: 11px;
+                font-size: 0.75rem;
               }
 
               .action-btn-view:hover,
               .action-btn-edit:hover {
-                background: rgba(27, 54, 93, 0.1) !important;
+                background: rgb(23 59 94 / 0.1) !important;
               }
 
               .action-btn-delete:hover {
@@ -2234,7 +2225,7 @@ export default function ParishionerManagement() {
                 padding: 14px 16px;
                 background: ${softBg};
                 border-radius: 12px;
-                border: 1px solid rgba(212, 175, 55, 0.3);
+                border: 1px solid rgb(217 164 65 / 0.3);
                 margin: 8px 0;
               }
 
@@ -2247,7 +2238,7 @@ export default function ParishionerManagement() {
               }
 
               .custom-sub-table .ant-table-thead > tr > th {
-                background: #fff !important;
+                background: var(--color-surface) !important;
                 color: ${primaryNavy} !important;
                 font-size: 12px;
               }
@@ -2268,7 +2259,7 @@ export default function ParishionerManagement() {
                 display: flex;
                 align-items: center;
                 gap: 8px;
-                font-family: 'Playfair Display', serif;
+                font-family: var(--font-sans);
                 color: ${primaryNavy};
                 font-size: 18px;
                 font-weight: 700;
@@ -2279,7 +2270,7 @@ export default function ParishionerManagement() {
                 padding: 14px 20px;
                 border-radius: 12px;
                 margin-bottom: 20px;
-                border: 1px solid rgba(27, 54, 93, 0.1);
+                border: 1px solid rgb(23 59 94 / 0.1);
               }
 
               .form-section-title {
@@ -2299,7 +2290,7 @@ export default function ParishionerManagement() {
               }
 
               .form-left-column {
-                border-right: 1px solid rgba(27, 54, 93, 0.08);
+                border-right: 1px solid rgb(23 59 94 / 0.08);
                 padding-right: 28px !important;
               }
 
@@ -2310,7 +2301,7 @@ export default function ParishionerManagement() {
               @media (max-width: 991px) {
                 .form-left-column {
                   border-right: none;
-                  border-bottom: 1px solid rgba(27, 54, 93, 0.08);
+                  border-bottom: 1px solid rgb(23 59 94 / 0.08);
                   padding-right: 12px !important;
                   padding-bottom: 25px;
                   margin-bottom: 25px;
@@ -2322,9 +2313,6 @@ export default function ParishionerManagement() {
               }
 
               @media (max-width: 768px) {
-                .parishioner-editorial-layout {
-                  padding: 20px 10px 50px;
-                }
 
                 .parishioner-header-section {
                   align-items: flex-start;
@@ -2349,7 +2337,7 @@ export default function ParishionerManagement() {
                 }
 
                 .sacred-badge {
-                  font-size: 9px;
+                  font-size: 0.75rem;
                   letter-spacing: 0.5px;
                 }
 
@@ -2395,13 +2383,13 @@ export default function ParishionerManagement() {
                 }
 
                 .drawer-title-box small {
-                  font-size: 10px;
+                  font-size: 0.75rem;
                 }
               }
             `,
           }}
         />
       </div>
-    </ConfigProvider>
+    </>
   );
 }

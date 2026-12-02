@@ -5,7 +5,6 @@ import {
   Col,
   Typography,
   Space,
-  ConfigProvider,
   Table,
   Tag,
   Spin,
@@ -209,13 +208,13 @@ const VisitorAnalytics = () => {
      THEME
   ========================================================= */
 
-  const primaryNavy = "#1B365D";
+  const primaryNavy = "#173B5E";
 
-  const accentGold = "#D4AF37";
+  const accentGold = "#D9A441";
 
-  const textDark = "#1E293B";
+  const textDark = "#243447";
 
-  const softBg = "#FAFAFA";
+  const softBg = "#F7F9FC";
 
   /* =========================================================
      STATES
@@ -852,28 +851,15 @@ const VisitorAnalytics = () => {
   ];
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-
-          borderRadius: 14,
-
-          colorBgLayout: softBg,
-
-          fontFamily: "'Be Vietnam Pro', -apple-system, sans-serif",
-        },
-      }}
-    >
+    <>
       <div className="visitor-analytics-container">
         {/* =====================================================
             HEADER
         ===================================================== */}
 
         <PageHeroHeader
-          badge="THỐNG KÊ WEBSITE"
-          title="Báo Cáo Lưu Lượng Truy Cập"
-          description="Theo dõi hoạt động và hành vi truy cập website"
+          title="Lưu lượng truy cập"
+          description="Theo dõi lượt truy cập và các trang được xem."
           onRefresh={fetchData}
           refreshLoading={loading}
         />
@@ -1417,13 +1403,8 @@ const VisitorAnalytics = () => {
           dangerouslySetInnerHTML={{
             __html: `
 
-            @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
-
             .visitor-analytics-container {
-              padding: 32px 24px;
-              background: ${softBg};
-              min-height: 100vh;
-              font-family: 'Be Vietnam Pro', sans-serif;
+              font-family: var(--font-sans);
               color: ${textDark};
             }
 
@@ -1436,12 +1417,12 @@ const VisitorAnalytics = () => {
             }
 
             .analytics-badge-tag {
-              background: rgba(212,175,55,0.15);
+              background: rgb(217 164 65 / 0.15);
               border: 1px solid ${accentGold};
               color: ${primaryNavy};
               padding: 5px 14px;
               border-radius: 20px;
-              font-size: 11px;
+              font-size: 0.75rem;
               font-weight: 700;
               letter-spacing: 1.3px;
               display: inline-flex;
@@ -1451,7 +1432,7 @@ const VisitorAnalytics = () => {
             }
 
             .analytics-main-title {
-              font-family: 'Playfair Display', Georgia, serif !important;
+              font-family: var(--font-sans) !important;
               color: ${primaryNavy} !important;
               margin: 0 !important;
               font-weight: 700 !important;
@@ -1472,16 +1453,16 @@ const VisitorAnalytics = () => {
 
             .stat-card {
               border-radius: 16px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(212,175,55,0.25) !important;
-              box-shadow: 0 4px 20px rgba(27,54,93,0.04) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(217 164 65 / 0.25) !important;
+              box-shadow: var(--shadow-sm) !important;
               transition: all 0.3s ease !important;
               height: 100%;
             }
 
             .stat-card:hover {
               transform: translateY(-4px);
-              box-shadow: 0 12px 28px rgba(27,54,93,0.1) !important;
+              box-shadow: var(--shadow-sm) !important;
               border-color: ${accentGold} !important;
             }
 
@@ -1490,10 +1471,10 @@ const VisitorAnalytics = () => {
             }
 
             .stat-title-label {
-              font-size: 11px;
+              font-size: 0.75rem;
               font-weight: 700;
               letter-spacing: 1px;
-              color: #64748b;
+              color: var(--color-muted);
               display: block;
             }
 
@@ -1506,14 +1487,14 @@ const VisitorAnalytics = () => {
 
             .analytics-chart-card {
               border-radius: 20px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(212,175,55,0.25) !important;
-              box-shadow: 0 8px 24px rgba(27,54,93,0.05) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(217 164 65 / 0.25) !important;
+              box-shadow: var(--shadow-sm) !important;
               height: 100%;
             }
 
             .chart-card-title {
-              font-family: 'Playfair Display', Georgia, serif;
+              font-family: var(--font-sans);
               color: ${primaryNavy};
               font-size: 17px;
               font-weight: 700;
@@ -1533,7 +1514,7 @@ const VisitorAnalytics = () => {
             .custom-analytics-table .ant-table-thead > tr > th {
               background: ${softBg} !important;
               color: ${primaryNavy} !important;
-              font-size: 11px;
+              font-size: 0.75rem;
               text-transform: uppercase;
               font-weight: 700;
               white-space: nowrap;
@@ -1544,13 +1525,13 @@ const VisitorAnalytics = () => {
             }
 
             .custom-analytics-table .ant-table-tbody > tr:hover > td {
-              background: rgba(212,175,55,0.07) !important;
+              background: rgb(217 164 65 / 0.07) !important;
             }
 
             .visitor-profile-card {
               border-radius: 14px !important;
-              background: #FAFAFA !important;
-              border: 1px solid rgba(212,175,55,0.25) !important;
+              background: var(--color-background) !important;
+              border: 1px solid rgb(217 164 65 / 0.25) !important;
               height: 100%;
             }
 
@@ -1570,10 +1551,6 @@ const VisitorAnalytics = () => {
 
             @media (max-width: 768px) {
 
-              .visitor-analytics-container {
-                padding: 20px 12px;
-              }
-
               .analytics-header {
                 flex-direction: column;
               }
@@ -1584,7 +1561,7 @@ const VisitorAnalytics = () => {
           }}
         />
       </div>
-    </ConfigProvider>
+    </>
   );
 };
 

@@ -11,7 +11,6 @@ import {
   Select,
   Typography,
   message,
-  ConfigProvider,
   Divider,
 } from "antd";
 
@@ -33,10 +32,10 @@ const { Title, Text } = Typography;
 const { TextArea } = Input;
 
 // Bảng màu thiết kế Tôn Nghiêm (Editorial Sacred Palette)
-const primaryNavy = "#1B365D"; // Xanh Đêm Navy
-const accentGold = "#D4AF37"; // Vàng Đồng
-const textDark = "#1E293B";
-const softBg = "#FAFAFA";
+const primaryNavy = "#173B5E"; // Xanh Đêm Navy
+const accentGold = "#D9A441"; // Vàng Đồng
+const textDark = "#243447";
+const softBg = "#F7F9FC";
 
 export default function Settings() {
   const [form] = Form.useForm();
@@ -94,25 +93,14 @@ export default function Settings() {
   };
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 12,
-          colorBgLayout: softBg,
-          fontFamily: "'Be Vietnam Pro', -apple-system, sans-serif",
-        },
-      }}
-    >
+    <>
       <div className="settings-editorial-layout">
         <div className="settings-editorial-container">
           {/* HEADER SECTION */}
           <div className="settings-header-section">
             <PageHeroHeader
-              badge="HỆ THỐNG CẤU HÌNH QUẢN TRỊ"
-              title="CÀI ĐẶT HỆ THỐNG GIÁO XỨ"
-              description=" Quản lý thông tin hành chính, quy định bí tích, thông báo trực
-                tuyến và sao lưu dữ liệu."
+              title="Cài đặt hệ thống"
+              description="Quản lý thông tin hành chính, quy định bí tích và thông báo."
               onRefresh={loadSettings}
               refreshLoading={loading}
             />
@@ -496,13 +484,8 @@ export default function Settings() {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-            @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
-
             .settings-editorial-layout {
-              background: ${softBg};
-              min-height: 100vh;
-              padding: 40px 20px 80px 20px;
-              font-family: 'Be Vietnam Pro', sans-serif;
+              font-family: var(--font-sans);
               color: ${textDark};
             }
 
@@ -522,12 +505,12 @@ export default function Settings() {
             }
 
             .sacred-badge {
-              background: rgba(212, 175, 55, 0.15);
+              background: rgb(217 164 65 / 0.15);
               border: 1px solid ${accentGold};
               color: ${primaryNavy};
               padding: 4px 14px;
               border-radius: 20px;
-              font-size: 11px;
+              font-size: 0.75rem;
               font-weight: 700;
               letter-spacing: 1px;
               display: inline-flex;
@@ -537,7 +520,7 @@ export default function Settings() {
             }
 
             .settings-main-title {
-              font-family: 'Playfair Display', Georgia, serif !important;
+              font-family: var(--font-sans) !important;
               color: ${primaryNavy} !important;
               margin: 0 !important;
               font-weight: 700 !important;
@@ -545,14 +528,14 @@ export default function Settings() {
             }
 
             .settings-sub-title {
-              color: #64748b;
+              color: var(--color-muted);
               margin: 4px 0 0 0 !important;
               font-size: 14px;
             }
 
             .refresh-btn {
               border-radius: 10px !important;
-              border-color: rgba(27, 54, 93, 0.2) !important;
+              border-color: rgb(23 59 94 / 0.2) !important;
               color: ${primaryNavy} !important;
               font-weight: 600;
               height: 42px;
@@ -564,7 +547,7 @@ export default function Settings() {
               height: 42px !important;
               border-radius: 10px !important;
               font-weight: 700 !important;
-              box-shadow: 0 4px 14px rgba(27, 54, 93, 0.2);
+              box-shadow: var(--shadow-sm);
             }
 
             .save-settings-btn.large {
@@ -577,9 +560,9 @@ export default function Settings() {
             /* Section Cards */
             .main-section-card {
               border-radius: 20px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(212, 175, 55, 0.25) !important;
-              box-shadow: 0 10px 30px rgba(27, 54, 93, 0.05) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(217 164 65 / 0.25) !important;
+              box-shadow: var(--shadow-sm) !important;
               padding: 8px;
             }
 
@@ -588,7 +571,7 @@ export default function Settings() {
               align-items: center;
               gap: 8px;
               color: ${primaryNavy};
-              font-family: 'Playfair Display', serif;
+              font-family: var(--font-sans);
               font-size: 16px;
               font-weight: 700;
             }
@@ -610,7 +593,7 @@ export default function Settings() {
               padding: 16px 18px;
               background: ${softBg};
               border-radius: 12px;
-              border: 1px solid rgba(27, 54, 93, 0.08);
+              border: 1px solid rgb(23 59 94 / 0.08);
             }
 
             .system-config-block {
@@ -620,7 +603,7 @@ export default function Settings() {
               padding: 20px;
               background: ${softBg};
               border-radius: 14px;
-              border: 1px solid rgba(27, 54, 93, 0.08);
+              border: 1px solid rgb(23 59 94 / 0.08);
               height: 100%;
             }
 
@@ -636,6 +619,6 @@ export default function Settings() {
           }}
         />
       </div>
-    </ConfigProvider>
+    </>
   );
 }

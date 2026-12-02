@@ -1,3 +1,4 @@
+import PageHeroHeader from "../components/common/PageHeroHeader";
 import React, { useCallback, useEffect, useState } from "react";
 import {
   Alert,
@@ -126,8 +127,7 @@ function StatCard({ title, value, icon, color, loading }) {
 const pageStyles = `
   .catechism-programs-page {
     min-width: 0;
-    padding: 24px;
-    color: #243447;
+    color: var(--color-text);
   }
 
   .catechism-programs-page * {
@@ -170,7 +170,7 @@ const pageStyles = `
     height: 54px;
     border-radius: 16px;
     color: #173b5e;
-    background: #eef3f7;
+    background: var(--color-info-bg);
   }
 
   .program-heading-icon.small {
@@ -185,7 +185,7 @@ const pageStyles = `
 
   .program-stat-card {
     height: 100%;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--color-border);
     border-radius: 16px;
     box-shadow: 0 4px 16px rgba(16, 42, 67, 0.035);
   }
@@ -218,7 +218,7 @@ const pageStyles = `
   .program-filter-card,
   .program-table-card {
     margin-bottom: 20px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--color-border);
     border-radius: 16px;
     box-shadow: 0 4px 18px rgba(16, 42, 67, 0.035);
   }
@@ -249,7 +249,7 @@ const pageStyles = `
 
   .program-table-card .ant-table-thead > tr > th {
     color: #526477;
-    background: #f7f9fc;
+    background: var(--color-background);
     font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
@@ -276,7 +276,7 @@ const pageStyles = `
     height: 42px;
     border-radius: 12px;
     color: #173b5e;
-    background: #eef3f7;
+    background: var(--color-info-bg);
   }
 
   .program-name-cell .ant-typography {
@@ -305,13 +305,10 @@ const pageStyles = `
     gap: 10px;
     margin-top: 12px;
     padding-top: 20px;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid var(--color-border);
   }
 
   @media (max-width: 768px) {
-    .catechism-programs-page {
-      padding: 14px;
-    }
 
     .program-page-header {
       align-items: flex-start;
@@ -809,6 +806,7 @@ export default function CatechismProgramsPage() {
       render: (_, record) => (
         <Space size={4}>
           <Button
+            aria-label="Chỉnh sửa"
             type="text"
             icon={<Pencil size={16} />}
             title="Chỉnh sửa"
@@ -833,6 +831,7 @@ export default function CatechismProgramsPage() {
             onConfirm={() => handleDelete(record)}
           >
             <Button
+              aria-label="Xóa chương trình"
               danger
               type="text"
               icon={<Trash2 size={16} />}
@@ -850,30 +849,13 @@ export default function CatechismProgramsPage() {
       <style>{pageStyles}</style>
       {contextHolder}
 
-      <div className="program-page-header">
-        <div className="program-page-heading">
-          <div className="program-heading-icon">
-            <BookOpen size={25} />
-          </div>
-
-          <div>
-            <Title level={3}>Danh mục chương trình Giáo lý</Title>
-            <Text type="secondary">
-              Quản lý danh mục chương trình dùng chung trên toàn hệ thống
-              FaithEdu.
-            </Text>
-          </div>
-        </div>
-
-        <Button
-          type="primary"
-          size="large"
-          icon={<FilePlus2 size={17} />}
-          onClick={openCreateModal}
-        >
-          Thêm chương trình
-        </Button>
-      </div>
+      <PageHeroHeader
+        title="Chương trình giáo lý"
+        description="Quản lý danh mục chương trình dùng chung trên FaithEdu."
+        actionText="Thêm chương trình"
+        actionIcon={<FilePlus2 size={17} />}
+        onAction={openCreateModal}
+      />
 
       <Row gutter={[16, 16]} className="program-stat-grid">
         <Col xs={24} sm={12} xl={8}>
@@ -911,6 +893,7 @@ export default function CatechismProgramsPage() {
         <Row gutter={[12, 12]} align="middle">
           <Col xs={24} lg={9}>
             <Input
+              aria-label="Tìm theo mã, tên hoặc mô tả chương trình"
               allowClear
               size="large"
               prefix={<Search size={17} />}
@@ -923,6 +906,7 @@ export default function CatechismProgramsPage() {
 
           <Col xs={24} sm={12} lg={5}>
             <Select
+              aria-label="Tất cả trạng thái"
               allowClear
               size="large"
               className="program-filter-select"
@@ -935,6 +919,7 @@ export default function CatechismProgramsPage() {
 
           <Col xs={24} sm={12} lg={5}>
             <Select
+              aria-label="Tất cả đối tượng"
               allowClear
               size="large"
               className="program-filter-select"
@@ -957,6 +942,7 @@ export default function CatechismProgramsPage() {
               </Button>
 
               <Button
+                aria-label="Đặt lại bộ lọc"
                 size="large"
                 icon={<RefreshCw size={16} />}
                 onClick={handleReset}

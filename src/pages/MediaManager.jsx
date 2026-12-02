@@ -17,7 +17,6 @@ import {
   Typography,
   Spin,
   Image,
-  ConfigProvider,
   Tabs,
   Descriptions,
   Divider,
@@ -60,9 +59,8 @@ const { Title, Text } = Typography;
    STYLE SYSTEM
 ===================================================== */
 
-const NAVY_DARK = "#1B2A4A";
+const NAVY_DARK = "#173B5E";
 const GOLD_ACCENT = "#D4AF37";
-const PAGE_BG = "#F9FAFB";
 const TEXT_MUTED = "#6B7280";
 
 const CATEGORY_OPTIONS = ["Bài giảng", "Thánh ca", "Giáo lý", "Phụng vụ"];
@@ -904,6 +902,7 @@ export default function MediaManager() {
           <Space size={2}>
             <Tooltip title="Xem trước">
               <Button
+                aria-label="Xem trước"
                 type="text"
                 shape="circle"
                 style={{
@@ -916,6 +915,7 @@ export default function MediaManager() {
 
             <Tooltip title="Sao chép link">
               <Button
+                aria-label="Sao chép link"
                 type="text"
                 shape="circle"
                 style={{
@@ -930,6 +930,7 @@ export default function MediaManager() {
               <>
                 <Tooltip title="Chỉnh sửa">
                   <Button
+                    aria-label="Chỉnh sửa"
                     type="text"
                     shape="circle"
                     style={{
@@ -952,6 +953,7 @@ export default function MediaManager() {
                 >
                   <Tooltip title="Xóa">
                     <Button
+                      aria-label="Xóa tệp media này?"
                       type="text"
                       shape="circle"
                       danger
@@ -983,41 +985,19 @@ export default function MediaManager() {
   ===================================================== */
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: NAVY_DARK,
-          borderRadius: 8,
-          fontFamily:
-            "'Inter', -apple-system, BlinkMacSystemFont, Roboto, sans-serif",
-        },
-      }}
-    >
-      <div
-        style={{
-          background: PAGE_BG,
-          minHeight: "100vh",
-          padding: "28px 36px",
-        }}
-      >
-        <div
-          style={{
-            maxWidth: 1320,
-            margin: "0 auto",
-          }}
-        >
+    <>
+      <div className="media-workspace">
+        <div>
           {/* =====================================================
              HEADER
           ===================================================== */}
 
           <PageHeroHeader
-            badge=" HỆ THỐNG LƯU TRỮ VÀ QUẢN LÝ TÀI NGUYÊN TRUYỀN THÔNG"
-            title="KHO MEDIA"
-            description="  Quản lý nội dung các bài giảng, audio thánh ca và tệp truyền
-                  thông"
+            title="Thư viện âm thanh và video"
+            description="Quản lý bài giảng, thánh ca và tệp truyền thông."
             onRefresh={handleReset}
             refreshLoading={loading}
-            actionText="Thêm Nhân Sự Mới"
+            actionText="Thêm tệp"
             onAction={() => handleCreate()}
             showAction={canManage}
           />
@@ -1041,6 +1021,7 @@ export default function MediaManager() {
             <Row gutter={[12, 12]} align="middle">
               <Col xs={24} md={10}>
                 <Input
+                  aria-label="Tìm tiêu đề / trích dẫn Lời Chúa"
                   size="large"
                   placeholder="Tìm tiêu đề / trích dẫn Lời Chúa..."
                   prefix={
@@ -1511,6 +1492,6 @@ export default function MediaManager() {
           </Spin>
         </Modal>
       </div>
-    </ConfigProvider>
+    </>
   );
 }

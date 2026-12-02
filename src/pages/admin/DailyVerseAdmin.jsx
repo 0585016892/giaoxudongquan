@@ -1,3 +1,4 @@
+import PageHeroHeader from "../../components/common/PageHeroHeader";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Table,
@@ -17,17 +18,14 @@ import {
   Drawer,
   Badge,
   Statistic,
-  ConfigProvider,
   Empty,
 } from "antd";
 
 import {
-  PlusOutlined,
   DeleteOutlined,
   EditOutlined,
   EyeOutlined,
   SearchOutlined,
-  ReloadOutlined,
   BookOutlined,
   CheckCircleOutlined,
   FileTextOutlined,
@@ -43,16 +41,16 @@ import dailyVerseApi from "../../api/dailyVerseApi";
 
 dayjs.locale("vi");
 
-const { Title, Text, Paragraph } = Typography;
+const { Text, Paragraph } = Typography;
 
 // =====================================================
 // DESIGN SYSTEM
 // =====================================================
 
-const primaryNavy = "#1B365D";
-const accentGold = "#D4AF37";
-const textDark = "#1E293B";
-const softBg = "#FAFAFA";
+const primaryNavy = "#173B5E";
+const accentGold = "#D9A441";
+const textDark = "#243447";
+const softBg = "#F7F9FC";
 
 const DailyVerseAdmin = () => {
   // =====================================================
@@ -429,6 +427,7 @@ const DailyVerseAdmin = () => {
           <Space size={2}>
             <Tooltip title="Xem Lời Chúa">
               <Button
+                aria-label="Xem Lời Chúa"
                 type="text"
                 shape="circle"
                 icon={
@@ -444,6 +443,7 @@ const DailyVerseAdmin = () => {
 
             <Tooltip title="Sao chép">
               <Button
+                aria-label="Sao chép"
                 type="text"
                 shape="circle"
                 icon={
@@ -459,6 +459,7 @@ const DailyVerseAdmin = () => {
 
             <Tooltip title="Chỉnh sửa">
               <Button
+                aria-label="Chỉnh sửa"
                 type="text"
                 shape="circle"
                 icon={
@@ -474,6 +475,7 @@ const DailyVerseAdmin = () => {
 
             <Tooltip title="Xóa">
               <Button
+                aria-label="Xóa"
                 type="text"
                 danger
                 shape="circle"
@@ -492,60 +494,21 @@ const DailyVerseAdmin = () => {
   // =====================================================
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 12,
-          colorBgLayout: softBg,
-          fontFamily:
-            "'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif",
-        },
-      }}
-    >
+    <>
       <div className="daily-verse-admin">
         <div className="daily-verse-container">
           {/* ================================================= */}
           {/* HEADER */}
           {/* ================================================= */}
 
-          <div className="daily-header">
-            <div>
-              <span className="sacred-badge">
-                <BookOutlined />
-                KHO LỜI CHÚA
-              </span>
-
-              <Title level={2} className="daily-main-title">
-                LỜI CHÚA HẰNG NGÀY
-              </Title>
-
-              <Paragraph className="daily-subtitle">
-                Quản lý các câu Kinh Thánh được sử dụng để hiển thị “Lời Chúa
-                hôm nay” trên hệ thống.
-              </Paragraph>
-            </div>
-
-            <div className="daily-header-actions">
-              <Button
-                icon={<ReloadOutlined />}
-                onClick={fetchVerses}
-                loading={loading}
-                className="refresh-btn"
-              >
-                Làm mới
-              </Button>
-
-              <Button
-                type="primary"
-                icon={<PlusOutlined />}
-                onClick={openCreate}
-                className="add-verse-btn"
-              >
-                Thêm Lời Chúa
-              </Button>
-            </div>
-          </div>
+          <PageHeroHeader
+            title="Lời Chúa hằng ngày"
+            description="Quản lý các câu Kinh Thánh hiển thị trong mục Lời Chúa hôm nay."
+            onRefresh={fetchVerses}
+            refreshLoading={loading}
+            actionText="Thêm Lời Chúa"
+            onAction={openCreate}
+          />
 
           {/* ================================================= */}
           {/* STATS */}
@@ -675,6 +638,7 @@ const DailyVerseAdmin = () => {
             <Row gutter={[12, 12]}>
               <Col xs={24} md={18}>
                 <Input
+                  aria-label="Tìm kiếm theo nội dung Lời Chúa hoặc sách, chương"
                   prefix={
                     <SearchOutlined
                       style={{
@@ -964,13 +928,8 @@ const DailyVerseAdmin = () => {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-              @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
-
               .daily-verse-admin {
-                background: ${softBg};
-                min-height: 100vh;
-                padding: 40px 20px 80px;
-                font-family: 'Be Vietnam Pro', sans-serif;
+                font-family: var(--font-sans);
                 color: ${textDark};
               }
 
@@ -996,10 +955,10 @@ const DailyVerseAdmin = () => {
                 gap: 7px;
                 padding: 5px 14px;
                 border-radius: 20px;
-                background: rgba(212,175,55,.13);
+                background: rgb(217 164 65 / .13);
                 border: 1px solid ${accentGold};
                 color: ${primaryNavy};
-                font-size: 11px;
+                font-size: 0.75rem;
                 font-weight: 700;
                 letter-spacing: 1px;
                 margin-bottom: 10px;
@@ -1008,14 +967,14 @@ const DailyVerseAdmin = () => {
               .daily-main-title {
                 margin: 0 !important;
                 color: ${primaryNavy} !important;
-                font-family: 'Playfair Display', Georgia, serif !important;
+                font-family: var(--font-sans) !important;
                 font-size: clamp(25px, 3.5vw, 34px) !important;
                 font-weight: 700 !important;
               }
 
               .daily-subtitle {
                 margin: 5px 0 0 !important;
-                color: #64748b;
+                color: var(--color-muted);
                 font-size: 14px;
                 max-width: 650px;
               }
@@ -1028,7 +987,7 @@ const DailyVerseAdmin = () => {
               .refresh-btn {
                 height: 42px !important;
                 border-radius: 10px !important;
-                border-color: rgba(27,54,93,.2) !important;
+                border-color: rgb(23 59 94 / .2) !important;
                 color: ${primaryNavy} !important;
                 font-weight: 600;
               }
@@ -1039,24 +998,24 @@ const DailyVerseAdmin = () => {
                 background: ${primaryNavy} !important;
                 border-color: ${primaryNavy} !important;
                 font-weight: 700 !important;
-                box-shadow: 0 4px 14px rgba(27,54,93,.2);
+                box-shadow: var(--shadow-sm);
               }
 
               /* STATS */
 
               .stat-card {
                 border-radius: 16px !important;
-                background: #fff !important;
-                border: 1px solid rgba(27,54,93,.08) !important;
-                box-shadow: 0 4px 16px rgba(27,54,93,.03) !important;
+                background: var(--color-surface) !important;
+                border: 1px solid rgb(23 59 94 / .08) !important;
+                box-shadow: var(--shadow-sm) !important;
               }
 
               /* FILTER */
 
               .filter-card {
                 border-radius: 16px !important;
-                background: #fff !important;
-                border: 1px solid rgba(27,54,93,.08) !important;
+                background: var(--color-surface) !important;
+                border: 1px solid rgb(23 59 94 / .08) !important;
                 margin-bottom: 20px;
                 padding: 4px;
               }
@@ -1070,12 +1029,12 @@ const DailyVerseAdmin = () => {
                 height: 42px;
                 border-radius: 10px;
                 background: ${softBg};
-                border: 1px solid #e2e8f0;
+                border: 1px solid var(--color-border);
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 gap: 7px;
-                color: #64748b;
+                color: var(--color-muted);
                 font-size: 12px;
               }
 
@@ -1087,9 +1046,9 @@ const DailyVerseAdmin = () => {
 
               .main-table-card {
                 border-radius: 20px !important;
-                background: #fff !important;
-                border: 1px solid rgba(212,175,55,.25) !important;
-                box-shadow: 0 10px 30px rgba(27,54,93,.05) !important;
+                background: var(--color-surface) !important;
+                border: 1px solid rgb(217 164 65 / .25) !important;
+                box-shadow: var(--shadow-sm) !important;
                 padding: 8px;
               }
 
@@ -1097,7 +1056,7 @@ const DailyVerseAdmin = () => {
                 background: ${softBg} !important;
                 color: ${primaryNavy} !important;
                 font-weight: 700 !important;
-                border-bottom: 1px solid rgba(27,54,93,.1) !important;
+                border-bottom: 1px solid rgb(23 59 94 / .1) !important;
               }
 
               .custom-admin-table .ant-table-tbody > tr:hover > td {
@@ -1115,7 +1074,7 @@ const DailyVerseAdmin = () => {
                 align-items: center;
                 gap: 9px;
                 color: ${primaryNavy};
-                font-family: 'Playfair Display', serif;
+                font-family: var(--font-sans);
                 font-size: 18px;
                 font-weight: 700;
               }
@@ -1132,14 +1091,14 @@ const DailyVerseAdmin = () => {
                 padding: 18px;
                 border-radius: 14px;
                 background: #fffdf5;
-                border: 1px solid rgba(212,175,55,.25);
+                border: 1px solid rgb(217 164 65 / .25);
               }
 
               .preview-icon {
                 width: 42px;
                 height: 42px;
                 border-radius: 12px;
-                background: rgba(212,175,55,.15);
+                background: rgb(217 164 65 / .15);
                 color: ${accentGold};
                 display: flex;
                 align-items: center;
@@ -1154,7 +1113,7 @@ const DailyVerseAdmin = () => {
                 align-items: center;
                 gap: 9px;
                 color: ${primaryNavy};
-                font-family: 'Playfair Display', serif;
+                font-family: var(--font-sans);
                 font-weight: 700;
                 font-size: 17px;
               }
@@ -1170,10 +1129,10 @@ const DailyVerseAdmin = () => {
                   radial-gradient(
                     circle at center,
                     #fffdf5 0%,
-                    #ffffff 65%
+                    var(--color-surface) 65%
                   );
                 border-radius: 20px;
-                border: 1px solid rgba(212,175,55,.25);
+                border: 1px solid rgb(217 164 65 / .25);
               }
 
               .cross-symbol {
@@ -1205,14 +1164,14 @@ const DailyVerseAdmin = () => {
               .decorative-line span:last-child {
                 flex: 1;
                 height: 1px;
-                background: rgba(212,175,55,.45);
+                background: rgb(217 164 65 / .45);
               }
 
               .big-verse {
                 max-width: 500px;
                 text-align: center;
                 color: ${textDark};
-                font-family: 'Playfair Display', Georgia, serif;
+                font-family: var(--font-sans);
                 font-size: 22px;
                 line-height: 1.8;
                 font-style: italic;
@@ -1232,7 +1191,7 @@ const DailyVerseAdmin = () => {
                 align-items: center;
                 justify-content: space-between;
                 gap: 10px;
-                color: #64748b;
+                color: var(--color-muted);
                 font-size: 12px;
               }
 
@@ -1249,9 +1208,6 @@ const DailyVerseAdmin = () => {
               /* RESPONSIVE */
 
               @media (max-width: 768px) {
-                .daily-verse-admin {
-                  padding: 24px 12px 50px;
-                }
 
                 .daily-header {
                   align-items: flex-start;
@@ -1277,7 +1233,7 @@ const DailyVerseAdmin = () => {
           }}
         />
       </div>
-    </ConfigProvider>
+    </>
   );
 };
 

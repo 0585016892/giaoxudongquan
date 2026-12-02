@@ -1,3 +1,4 @@
+import PageHeroHeader from "../components/common/PageHeroHeader";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
@@ -33,7 +34,6 @@ import {
   CopyOutlined,
   EyeOutlined,
   FileImageOutlined,
-  ReloadOutlined,
   SearchOutlined,
   ShopOutlined,
   UserOutlined,
@@ -626,6 +626,7 @@ const AdminLicensePage = () => {
             <Space size={6}>
               <Tooltip title="Xem chi tiết">
                 <Button
+                  aria-label="Xem chi tiết"
                   icon={<EyeOutlined />}
                   onClick={() => handleViewDetail(record)}
                 />
@@ -635,6 +636,7 @@ const AdminLicensePage = () => {
                 <>
                   <Tooltip title="Duyệt đăng ký">
                     <Button
+                      aria-label="Duyệt đăng ký"
                       type="primary"
                       icon={<CheckCircleOutlined />}
                       onClick={() => handleApprove(record)}
@@ -643,6 +645,7 @@ const AdminLicensePage = () => {
 
                   <Tooltip title="Từ chối">
                     <Button
+                      aria-label="Từ chối"
                       danger
                       icon={<CloseCircleOutlined />}
                       onClick={() => openRejectModal(record)}
@@ -670,10 +673,7 @@ const AdminLicensePage = () => {
         ===================================================== */
 
         .admin-license-page {
-          min-height: 100%;
-          background: #f7f9fc;
-          padding: 28px;
-          color: #1e293b;
+          color: var(--color-text);
         }
 
         .admin-license-container {
@@ -698,7 +698,7 @@ const AdminLicensePage = () => {
           display: inline-flex;
           align-items: center;
           color: #d9a441;
-          font-size: 11px;
+          font-size: 0.75rem;
           line-height: 1;
           font-weight: 800;
           letter-spacing: .14em;
@@ -735,7 +735,7 @@ const AdminLicensePage = () => {
 
         .al-stat-card {
           height: 100%;
-          border: 1px solid #e2e8f0 !important;
+          border: 1px solid var(--color-border) !important;
           border-radius: 16px !important;
           overflow: hidden;
 
@@ -759,7 +759,7 @@ const AdminLicensePage = () => {
         }
 
         .al-stat-card .ant-statistic-title {
-          color: #64748b;
+          color: var(--color-muted);
           font-size: 13px;
           font-weight: 600;
           margin-bottom: 8px;
@@ -797,7 +797,7 @@ const AdminLicensePage = () => {
 
         .al-filter-card {
           margin-bottom: 16px;
-          border: 1px solid #e2e8f0 !important;
+          border: 1px solid var(--color-border) !important;
           border-radius: 16px !important;
 
           box-shadow:
@@ -857,7 +857,7 @@ const AdminLicensePage = () => {
         ===================================================== */
 
         .al-table-card {
-          border: 1px solid #e2e8f0 !important;
+          border: 1px solid var(--color-border) !important;
           border-radius: 16px !important;
           overflow: hidden;
 
@@ -880,7 +880,7 @@ const AdminLicensePage = () => {
 
           gap: 16px;
 
-          border-bottom: 1px solid #e2e8f0;
+          border-bottom: 1px solid var(--color-border);
         }
 
         .al-table-title {
@@ -920,11 +920,11 @@ const AdminLicensePage = () => {
           > th {
           background: #fafbfd !important;
 
-          color: #64748b;
+          color: var(--color-muted);
 
-          border-bottom: 1px solid #e2e8f0;
+          border-bottom: 1px solid var(--color-border);
 
-          font-size: 11px;
+          font-size: 0.75rem;
           font-weight: 800;
 
           letter-spacing: .055em;
@@ -948,7 +948,7 @@ const AdminLicensePage = () => {
           .ant-table-tbody
           > tr:hover
           > td {
-          background: #f8fafc !important;
+          background: var(--color-background) !important;
         }
 
         /* =====================================================
@@ -1030,7 +1030,7 @@ const AdminLicensePage = () => {
         .al-modal-eyebrow {
           color: #d9a441;
 
-          font-size: 10px;
+          font-size: 0.75rem;
           font-weight: 800;
 
           letter-spacing: .12em;
@@ -1069,7 +1069,7 @@ const AdminLicensePage = () => {
 
         .al-detail
           .ant-descriptions-item-label {
-          color: #64748b;
+          color: var(--color-muted);
           font-weight: 600;
 
           background: #fafbfd;
@@ -1149,13 +1149,13 @@ const AdminLicensePage = () => {
           display: flex;
           flex-direction: column;
 
-          border: 1px solid #e2e8f0;
+          border: 1px solid var(--color-border);
 
           border-radius: 14px;
 
           overflow: hidden;
 
-          background: #fff;
+          background: var(--color-surface);
         }
 
         .al-log-item {
@@ -1184,7 +1184,7 @@ const AdminLicensePage = () => {
 
           border-radius: 50%;
 
-          background: #f8fafc;
+          background: var(--color-background);
 
           color: #173b5e;
         }
@@ -1239,9 +1239,9 @@ const AdminLicensePage = () => {
           display: flex;
           justify-content: center;
 
-          background: #f8fafc;
+          background: var(--color-background);
 
-          border: 1px solid #e2e8f0;
+          border: 1px solid var(--color-border);
 
           border-radius: 14px;
         }
@@ -1271,7 +1271,7 @@ const AdminLicensePage = () => {
 
           padding: 10px 12px;
 
-          border: 1px solid #e2e8f0;
+          border: 1px solid var(--color-border);
 
           border-radius: 10px;
 
@@ -1302,7 +1302,7 @@ const AdminLicensePage = () => {
           align-items: center;
           justify-content: center;
 
-          border: 1px dashed #cbd5e1;
+          border: 1px dashed var(--color-border-control);
 
           border-radius: 14px;
 
@@ -1329,9 +1329,6 @@ const AdminLicensePage = () => {
         ===================================================== */
 
         @media (max-width: 991px) {
-          .admin-license-page {
-            padding: 20px;
-          }
 
           .al-header {
             align-items: flex-start;
@@ -1353,9 +1350,6 @@ const AdminLicensePage = () => {
         }
 
         @media (max-width: 767px) {
-          .admin-license-page {
-            padding: 14px;
-          }
 
           .al-header {
             flex-direction: column;
@@ -1437,9 +1431,6 @@ const AdminLicensePage = () => {
         }
 
         @media (max-width: 480px) {
-          .admin-license-page {
-            padding: 10px;
-          }
 
           .al-title {
             font-size: 21px !important;
@@ -1469,31 +1460,12 @@ const AdminLicensePage = () => {
               HEADER
           ================================================== */}
 
-          <div className="al-header">
-            <div>
-              <div className="al-eyebrow">FAITHEDU ADMIN</div>
-
-              <Title level={2} className="al-title">
-                Quản lý gói FaithEdu
-              </Title>
-
-              <Text type="secondary" className="al-description">
-                Theo dõi, kiểm tra và xử lý các yêu cầu đăng ký gói FaithEdu của
-                giáo xứ.
-              </Text>
-            </div>
-
-            <div className="al-header-actions">
-              <Button
-                className="al-refresh-btn"
-                icon={<ReloadOutlined />}
-                onClick={loadRegistrations}
-                loading={loading}
-              >
-                Làm mới
-              </Button>
-            </div>
-          </div>
+          <PageHeroHeader
+            title="Gói FaithEdu"
+            description="Theo dõi và xử lý yêu cầu đăng ký gói của giáo xứ."
+            onRefresh={loadRegistrations}
+            refreshLoading={loading}
+          />
 
           {/* ==================================================
               STATISTICS
@@ -1551,6 +1523,7 @@ const AdminLicensePage = () => {
           <Card className="al-filter-card">
             <div className="al-filter">
               <Input
+                aria-label="Tìm giáo xứ, người đăng ký, SĐT, email, mã gói"
                 allowClear
                 className="al-search"
                 prefix={<SearchOutlined />}

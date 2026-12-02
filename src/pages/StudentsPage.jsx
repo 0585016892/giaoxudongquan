@@ -1,6 +1,8 @@
+import PageHeroHeader from "../components/common/PageHeroHeader";
 import React, { useCallback, useEffect, useState } from "react";
 
 import {
+  Alert,
   Avatar,
   Button,
   Card,
@@ -34,7 +36,6 @@ import {
   EyeOutlined,
   PhoneOutlined,
   MailOutlined,
-  CompassOutlined,
   TeamOutlined,
   BookOutlined,
   FileTextOutlined,
@@ -42,25 +43,23 @@ import {
   CloseCircleOutlined,
   ClockCircleOutlined,
   CalendarOutlined,
-  ReloadOutlined,
   SafetyCertificateOutlined,
 } from "@ant-design/icons";
 
 import dayjs from "dayjs";
 import studentApi from "../api/studentApi";
 
-const { Title, Text, Paragraph } = Typography;
+const { Text } = Typography;
 
 // =====================================================
 // DESIGN TOKENS
 // =====================================================
 
-const primaryNavy = "#1B365D";
-const accentGold = "#D4AF37";
-const bgGradient = "linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%)";
+const primaryNavy = "#173B5E";
+const accentGold = "#D9A441";
 const cardShadow = "0 10px 30px rgba(27, 54, 93, 0.05)";
-const textDark = "#1E293B";
-const softBg = "#FAFAFA";
+const textDark = "#243447";
+const softBg = "#F7F9FC";
 
 // =====================================================
 // HELPERS
@@ -143,6 +142,7 @@ const StudentsPage = () => {
 
   const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
   // ===================================================
   // SEARCH & FILTER
@@ -240,6 +240,7 @@ const StudentsPage = () => {
         }
 
         setStudents(result.data || []);
+        setLoadError(false);
 
         setPagination({
           current: result.pagination?.page || page,
@@ -248,6 +249,7 @@ const StudentsPage = () => {
         });
       } catch (error) {
         console.error("fetchStudents error:", error);
+        setLoadError(true);
 
         messageApi.error(
           error.response?.data?.message ||
@@ -836,6 +838,7 @@ const StudentsPage = () => {
             onConfirm={() => deleteStudent(record.id)}
           >
             <Button
+              aria-label="Xóa học viên?"
               danger
               type="text"
               shape="circle"
@@ -863,65 +866,14 @@ const StudentsPage = () => {
     <>
       {contextHolder}
 
-      <div
-        style={{
-          padding: "28px 32px",
-          background: bgGradient,
-          minHeight: "100vh",
-        }}
-      >
-        {/* =============================================
-            HEADER
-        ============================================= */}
-
-        <Row
-          align="middle"
-          justify="space-between"
-          style={{
-            marginBottom: 24,
-          }}
-        >
-          <Col>
-            <div className="schedule-header-section">
-              <div className="header-text-group">
-                <span className="sacred-badge">
-                  <CompassOutlined />
-                  HỆ THỐNG QUẢN LÝ GIÁO LÝ
-                </span>
-
-                <Title level={2} className="schedule-main-title">
-                  QUẢN LÝ HỌC VIÊN
-                </Title>
-
-                <Paragraph className="schedule-sub-title">
-                  Sổ theo dõi thông tin, quá trình học tập và kết quả khảo sát
-                  giáo lý
-                </Paragraph>
-              </div>
-            </div>
-          </Col>
-
-          <Col>
-            <Space size={12}>
-              <Button
-                icon={<ReloadOutlined />}
-                onClick={handleRefresh}
-                className="refresh-btn"
-              >
-                Làm mới
-              </Button>
-
-              <Button
-                type="primary"
-                icon={<PlusOutlined />}
-                onClick={openCreateStudent}
-                className="add-schedule-btn"
-              >
-                Thêm học viên
-              </Button>
-            </Space>
-          </Col>
-        </Row>
+      <div className="students-workspace">
+        <PageHeroHeader
+          title="Học viên"
+          description="Theo dõi hồ sơ, quá trình học và kết quả khảo sát giáo lý."
+          onRefresh={handleRefresh}
+          actionText="Thêm học viên"
+          onAction={openCreateStudent}
+        />
 
         {/* =============================================
             STATISTICS
@@ -1098,6 +1050,7 @@ const StudentsPage = () => {
 
             <Col xs={24} sm={24} md={9} lg={10}>
               <Input
+                aria-label="Tìm mã, tên, tên thánh, SĐT"
                 allowClear
                 size="large"
                 prefix={
@@ -1121,6 +1074,7 @@ const StudentsPage = () => {
 
             <Col xs={12} sm={8} md={5} lg={4}>
               <Select
+                aria-label="Năm học"
                 size="large"
                 allowClear
                 placeholder="Năm học"
@@ -1146,6 +1100,7 @@ const StudentsPage = () => {
 
             <Col xs={12} sm={8} md={5} lg={5}>
               <Select
+                aria-label="Trạng thái lên lớp"
                 size="large"
                 allowClear
                 placeholder="Trạng thái lên lớp"
@@ -1206,11 +1161,22 @@ const StudentsPage = () => {
             </Col>
           </Row>
 
+          {loadError && (
+            <Alert
+              type="error"
+              showIcon
+              title="Không thể tải danh sách học viên"
+              description="Bạn có thể thử lại bằng nút Lọc dữ liệu."
+              className="students-load-error"
+            />
+          )}
+
           <Table
             rowKey="id"
             loading={loading}
             columns={columns}
             dataSource={students}
+            locale={loadError ? { emptyText: "Dữ liệu chưa tải được" } : undefined}
             scroll={{
               x: 1200,
             }}
@@ -1718,6 +1684,7 @@ const StudentsPage = () => {
                           onConfirm={() => deleteClass(item.id)}
                         >
                           <Button
+                            aria-label="Xóa thông tin lớp này?"
                             danger
                             type="text"
                             icon={<DeleteOutlined />}
@@ -1864,6 +1831,7 @@ const StudentsPage = () => {
                             onConfirm={() => deleteExam(item.id)}
                           >
                             <Button
+                              aria-label="Xóa kết quả?"
                               danger
                               type="text"
                               icon={<DeleteOutlined />}
@@ -2250,13 +2218,11 @@ const StudentsPage = () => {
       <style
         dangerouslySetInnerHTML={{
           __html: `
-            @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
-
             .schedule-editorial-layout {
               background: ${softBg};
               min-height: 100vh;
               padding: 40px 20px 80px;
-              font-family: 'Be Vietnam Pro', sans-serif;
+              font-family: var(--font-sans);
               color: ${textDark};
             }
 
@@ -2275,12 +2241,12 @@ const StudentsPage = () => {
             }
 
             .sacred-badge {
-              background: rgba(212, 175, 55, 0.15);
+              background: rgb(217 164 65 / 0.15);
               border: 1px solid ${accentGold};
               color: ${primaryNavy};
               padding: 4px 14px;
               border-radius: 20px;
-              font-size: 11px;
+              font-size: 0.75rem;
               font-weight: 700;
               letter-spacing: 1px;
               display: inline-flex;
@@ -2290,7 +2256,7 @@ const StudentsPage = () => {
             }
 
             .schedule-main-title {
-              font-family: 'Playfair Display', Georgia, serif !important;
+              font-family: var(--font-sans) !important;
               color: ${primaryNavy} !important;
               margin: 0 !important;
               font-weight: 700 !important;
@@ -2298,7 +2264,7 @@ const StudentsPage = () => {
             }
 
             .schedule-sub-title {
-              color: #64748B;
+              color: var(--color-muted);
               margin: 4px 0 0 !important;
               font-size: 14px;
             }
@@ -2309,12 +2275,12 @@ const StudentsPage = () => {
               height: 42px !important;
               border-radius: 10px !important;
               font-weight: 700 !important;
-              box-shadow: 0 4px 14px rgba(27, 54, 93, 0.2);
+              box-shadow: var(--shadow-sm);
             }
 
             .refresh-btn {
               border-radius: 10px !important;
-              border-color: rgba(27, 54, 93, 0.2) !important;
+              border-color: rgb(23 59 94 / 0.2) !important;
               color: ${primaryNavy} !important;
               font-weight: 600;
               height: 42px;

@@ -5,8 +5,8 @@ import { useRag } from "../context/RagContext";
 
 const { Text } = Typography;
 
-const primaryNavy = "#1B365D";
-const accentGold = "#D4AF37";
+const primaryNavy = "var(--color-primary)";
+const accentGold = "var(--color-warning-ink)";
 
 export default function GlobalRagOverlay() {
   const { loading, statusText, percent, currentStep } = useRag();
@@ -14,8 +14,8 @@ export default function GlobalRagOverlay() {
   if (!loading) return null;
 
   return (
-    <div className="global-rag-floating-overlay">
-      <Card bordered={false} className="rag-overlay-card">
+    <div className="global-rag-floating-overlay" role="status">
+      <Card className="rag-overlay-card">
         <Space
           align="center"
           style={{
@@ -27,7 +27,7 @@ export default function GlobalRagOverlay() {
           <Space>
             <RobotOutlined style={{ color: accentGold, fontSize: 18 }} />
             <Text strong style={{ color: primaryNavy, fontSize: 13 }}>
-              Huấn Luyện AI Giáo Xứ Ngầm
+              Tiến trình huấn luyện trợ lý AI
             </Text>
           </Space>
 
@@ -73,25 +73,20 @@ export default function GlobalRagOverlay() {
           __html: `
         .global-rag-floating-overlay {
           position: fixed;
-          bottom: 24px;
-          right: 24px;
+          bottom: max(12px, env(safe-area-inset-bottom));
+          right: max(12px, env(safe-area-inset-right));
           z-index: 9999;
-          width: 380px;
-          animation: slideUp 0.3s ease;
+          width: min(380px, calc(100vw - 24px));
         }
 
         .rag-overlay-card {
           border-radius: 16px !important;
           background: #ffffff !important;
-          border: 1px solid rgba(212, 175, 55, 0.4) !important;
-          box-shadow: 0 10px 30px rgba(27, 54, 93, 0.2) !important;
+          border: 1px solid var(--color-border) !important;
+          box-shadow: var(--shadow-md) !important;
           padding: 12px 16px !important;
         }
 
-        @keyframes slideUp {
-          from { transform: translateY(100px); opacity: 0; }
-          to { transform: translateY(0); opacity: 1; }
-        }
       `,
         }}
       />

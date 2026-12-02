@@ -1,3 +1,4 @@
+import PageHeroHeader from "../../components/common/PageHeroHeader";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 import {
@@ -26,9 +27,7 @@ import {
   DeleteOutlined,
   EditOutlined,
   PlusOutlined,
-  ReloadOutlined,
   SearchOutlined,
-  SettingOutlined,
   ApartmentOutlined,
   TeamOutlined,
 } from "@ant-design/icons";
@@ -739,7 +738,7 @@ const DioceseManagement = () => {
             }}
             onConfirm={() => handleDeleteDiocese(record)}
           >
-            <Button danger type="text" icon={<DeleteOutlined />} />
+            <Button aria-label="Xóa Giáo phận?" danger type="text" icon={<DeleteOutlined />} />
           </Popconfirm>
         </Space>
       ),
@@ -845,7 +844,7 @@ const DioceseManagement = () => {
             }}
             onConfirm={() => handleDeleteDeanery(record)}
           >
-            <Button danger type="text" icon={<DeleteOutlined />} />
+            <Button aria-label="Xóa Giáo hạt?" danger type="text" icon={<DeleteOutlined />} />
           </Popconfirm>
         </Space>
       ),
@@ -864,36 +863,15 @@ const DioceseManagement = () => {
           HEADER
       ================================================= */}
 
-      <div className="page-hero">
-        <div>
-          <div className="page-eyebrow">
-            <SettingOutlined />
-            QUẢN TRỊ GIÁO HỘI
-          </div>
-
-          <Title level={2} className="page-title">
-            Giáo phận & Giáo hạt
-          </Title>
-
-          <Text className="page-description">
-            Quản lý hệ thống Tổng Giáo phận, Giáo phận và Giáo hạt trong
-            FaithEdu.
-          </Text>
-        </div>
-
-        <div className="hero-actions">
-          <Button
-            icon={<ReloadOutlined />}
-            onClick={() => {
-              loadArchdioceses();
-              loadDioceses();
-              loadDeaneries();
-            }}
-          >
-            Làm mới
-          </Button>
-        </div>
-      </div>
+      <PageHeroHeader
+        title="Giáo phận và giáo hạt"
+        description="Quản lý các cấp giáo hội trong FaithEdu."
+        onRefresh={() => {
+          loadArchdioceses();
+          loadDioceses();
+          loadDeaneries();
+        }}
+      />
 
       {/* =================================================
           ALERT
@@ -1002,6 +980,7 @@ const DioceseManagement = () => {
 
               <Space wrap>
                 <Select
+                  aria-label="Lọc Tổng Giáo phận"
                   allowClear
                   showSearch
                   placeholder="Lọc Tổng Giáo phận"
@@ -1020,6 +999,7 @@ const DioceseManagement = () => {
                 </Select>
 
                 <Input
+                  aria-label="Tìm mã, tên, Giám mục"
                   allowClear
                   prefix={<SearchOutlined />}
                   placeholder="Tìm mã, tên, Giám mục..."
@@ -1112,6 +1092,7 @@ const DioceseManagement = () => {
 
               <Space wrap>
                 <Select
+                  aria-label="Lọc theo Giáo phận"
                   allowClear
                   showSearch
                   placeholder="Lọc theo Giáo phận"
@@ -1130,6 +1111,7 @@ const DioceseManagement = () => {
                 </Select>
 
                 <Input
+                  aria-label="Tìm mã, tên Giáo hạt"
                   allowClear
                   prefix={<SearchOutlined />}
                   placeholder="Tìm mã, tên Giáo hạt..."

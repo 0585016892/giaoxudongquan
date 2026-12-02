@@ -1,3 +1,4 @@
+import PageHeroHeader from "../components/common/PageHeroHeader";
 import React, { useEffect, useState, useMemo, useRef } from "react";
 import { io } from "socket.io-client";
 import {
@@ -17,7 +18,6 @@ import {
   Popconfirm,
   message,
   Tooltip,
-  ConfigProvider,
   Typography,
 } from "antd";
 
@@ -25,7 +25,6 @@ import {
   SearchOutlined,
   EyeOutlined,
   DeleteOutlined,
-  ReloadOutlined,
   CheckCircleOutlined,
   CloseCircleOutlined,
   FileTextOutlined,
@@ -33,7 +32,6 @@ import {
   UserOutlined,
   CheckOutlined,
   CloseOutlined,
-  CompassOutlined,
   ClockCircleOutlined,
   PercentageOutlined,
 } from "@ant-design/icons";
@@ -45,13 +43,13 @@ import { getExamResults, deleteExamResult } from "../api/examResultApi";
 
 const { Content } = Layout;
 const { Search } = Input;
-const { Title, Text, Paragraph } = Typography;
+const { Title, Text } = Typography;
 
 // Màu sắc chủ đạo (Đồng bộ với ExamPrayerPage)
-const primaryNavy = "#1B365D";
-const accentGold = "#D4AF37";
-const textDark = "#1E293B";
-const softBg = "#FAFAFA";
+const primaryNavy = "#173B5E";
+const accentGold = "#D9A441";
+const textDark = "#243447";
+const softBg = "#F7F9FC";
 
 // Helper parse thông tin chi tiết bài làm
 const getParsedDetails = (record) => {
@@ -312,6 +310,7 @@ const ExamManagementPage = () => {
         <Space size="small">
           <Tooltip title="Xem chi tiết bài làm">
             <Button
+              aria-label="Xem chi tiết bài làm"
               type="text"
               shape="circle"
               icon={
@@ -335,6 +334,7 @@ const ExamManagementPage = () => {
           >
             <Tooltip title="Xóa">
               <Button
+                aria-label="Xóa kết quả này?"
                 type="text"
                 danger
                 shape="circle"
@@ -349,45 +349,17 @@ const ExamManagementPage = () => {
   ];
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 14,
-          colorBgLayout: softBg,
-          fontFamily: "'Be Vietnam Pro', -apple-system, sans-serif",
-        },
-      }}
-    >
+    <>
       <Layout className="admin-exam-layout">
         <Content className="admin-exam-wrapper">
           <div className="admin-exam-container">
             {/* HEADER */}
-            <div className="admin-header-section">
-              <div className="header-text-group">
-                <span className="sacred-badge">
-                  <CompassOutlined /> HỆ THỐNG PHÂN TÍCH & BÁO CÁO
-                </span>
-                <Title level={2} className="admin-main-title">
-                  QUẢN LÝ KẾT QUẢ KHẢO KINH
-                </Title>
-                <Paragraph className="admin-sub-title">
-                  Theo dõi kết quả thi trực tuyến, danh sách bài làm và số liệu
-                  thống kê tổng quan.
-                </Paragraph>
-              </div>
-
-              <div className="header-action-group">
-                <Button
-                  icon={<ReloadOutlined />}
-                  onClick={fetchResults}
-                  loading={loading}
-                  className="refresh-btn"
-                >
-                  Làm mới dữ liệu
-                </Button>
-              </div>
-            </div>
+            <PageHeroHeader
+              title="Kết quả khảo kinh"
+              description="Theo dõi bài thi trực tuyến, bài đã nộp và thống kê kết quả."
+              onRefresh={fetchResults}
+              refreshLoading={loading}
+            />
 
             {/* HỘP BÁO CÁO LIVE THÍ SÍNH ĐANG LÀM BÀI */}
             <Card className="live-status-card" bordered={false}>
@@ -517,6 +489,7 @@ const ExamManagementPage = () => {
               >
                 <Col xs={24} sm={12} md={10}>
                   <Search
+                    aria-label="Tìm theo tên thí sinh, lớp, giáo xứ"
                     placeholder="Tìm theo tên thí sinh, lớp, giáo xứ..."
                     allowClear
                     enterButton={<SearchOutlined />}
@@ -643,7 +616,7 @@ const ExamManagementPage = () => {
                           marginTop: 24,
                           marginBottom: 12,
                           color: primaryNavy,
-                          fontFamily: "'Playfair Display', serif",
+                          fontFamily: "var(--font-sans)",
                         }}
                       >
                         Nội Dung Các Bài Kinh ({parsedDetails.length} bài)
@@ -711,17 +684,9 @@ const ExamManagementPage = () => {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-            @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
-
             .admin-exam-layout {
-              background: ${softBg};
-              min-height: 100vh;
-              font-family: 'Be Vietnam Pro', sans-serif;
+              font-family: var(--font-sans);
               color: ${textDark};
-            }
-
-            .admin-exam-wrapper {
-              padding: 40px 20px 80px 20px;
             }
 
             .admin-exam-container {
@@ -740,12 +705,12 @@ const ExamManagementPage = () => {
             }
 
             .sacred-badge {
-              background: rgba(212, 175, 55, 0.15);
+              background: rgb(217 164 65 / 0.15);
               border: 1px solid ${accentGold};
               color: ${primaryNavy};
               padding: 4px 14px;
               border-radius: 20px;
-              font-size: 11px;
+              font-size: 0.75rem;
               font-weight: 700;
               letter-spacing: 1px;
               display: inline-flex;
@@ -755,7 +720,7 @@ const ExamManagementPage = () => {
             }
 
             .admin-main-title {
-              font-family: 'Playfair Display', Georgia, serif !important;
+              font-family: var(--font-sans) !important;
               color: ${primaryNavy} !important;
               margin: 0 !important;
               font-weight: 700 !important;
@@ -763,14 +728,14 @@ const ExamManagementPage = () => {
             }
 
             .admin-sub-title {
-              color: #64748b;
+              color: var(--color-muted);
               margin: 4px 0 0 0 !important;
               font-size: 14px;
             }
 
             .refresh-btn {
               border-radius: 10px !important;
-              border-color: rgba(27, 54, 93, 0.2) !important;
+              border-color: rgb(23 59 94 / 0.2) !important;
               color: ${primaryNavy} !important;
               font-weight: 600;
               height: 40px;
@@ -779,9 +744,9 @@ const ExamManagementPage = () => {
             /* Live Active Card */
             .live-status-card {
               border-radius: 18px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(212, 175, 55, 0.25) !important;
-              box-shadow: 0 10px 25px rgba(27, 54, 93, 0.04) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(217 164 65 / 0.25) !important;
+              box-shadow: var(--shadow-sm) !important;
               margin-bottom: 24px;
               padding: 6px;
             }
@@ -829,14 +794,14 @@ const ExamManagementPage = () => {
               background: ${softBg};
               padding: 10px 14px;
               border-radius: 12px;
-              border: 1px solid rgba(27, 54, 93, 0.08);
+              border: 1px solid rgb(23 59 94 / 0.08);
             }
 
             .chip-avatar {
               width: 36px;
               height: 36px;
               border-radius: 50%;
-              background: rgba(27, 54, 93, 0.1);
+              background: rgb(23 59 94 / 0.1);
               color: ${primaryNavy};
               display: flex;
               align-items: center;
@@ -863,14 +828,14 @@ const ExamManagementPage = () => {
             }
 
             .session-mini-tag {
-              font-size: 10px !important;
+              font-size: 0.75rem !important;
               border-radius: 6px;
               margin: 0;
             }
 
             .code-mini-tag {
-              font-size: 10px;
-              color: #64748b;
+              font-size: 0.75rem;
+              color: var(--color-muted);
               font-weight: 600;
             }
 
@@ -883,9 +848,9 @@ const ExamManagementPage = () => {
             /* Statistics Cards */
             .stat-card {
               border-radius: 16px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(27, 54, 93, 0.08) !important;
-              box-shadow: 0 4px 16px rgba(27, 54, 93, 0.03) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(23 59 94 / 0.08) !important;
+              box-shadow: var(--shadow-sm) !important;
             }
 
             .stat-icon {
@@ -899,9 +864,9 @@ const ExamManagementPage = () => {
             /* Table Card */
             .main-table-card {
               border-radius: 20px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(212, 175, 55, 0.25) !important;
-              box-shadow: 0 10px 30px rgba(27, 54, 93, 0.05) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(217 164 65 / 0.25) !important;
+              box-shadow: var(--shadow-sm) !important;
               padding: 8px;
             }
 
@@ -923,11 +888,11 @@ const ExamManagementPage = () => {
               background: ${softBg} !important;
               color: ${primaryNavy} !important;
               font-weight: 700 !important;
-              border-bottom: 1px solid rgba(27, 54, 93, 0.1) !important;
+              border-bottom: 1px solid rgb(23 59 94 / 0.1) !important;
             }
 
             .gold-session-tag {
-              background: rgba(212, 175, 55, 0.12) !important;
+              background: rgb(217 164 65 / 0.12) !important;
               border: 1px solid ${accentGold} !important;
               color: ${primaryNavy} !important;
               border-radius: 10px;
@@ -936,7 +901,7 @@ const ExamManagementPage = () => {
 
             .count-pill-tag {
               border-radius: 12px;
-              background: rgba(27, 54, 93, 0.06);
+              background: rgb(23 59 94 / 0.06);
               color: ${primaryNavy};
               border: none;
               font-weight: 600;
@@ -968,7 +933,7 @@ const ExamManagementPage = () => {
             }
 
             .action-btn-view:hover {
-              background: rgba(27, 54, 93, 0.1) !important;
+              background: rgb(23 59 94 / 0.1) !important;
             }
 
             .action-btn-delete:hover {
@@ -980,7 +945,7 @@ const ExamManagementPage = () => {
               display: flex;
               align-items: center;
               gap: 8px;
-              font-family: 'Playfair Display', serif;
+              font-family: var(--font-sans);
               color: ${primaryNavy};
               font-size: 18px;
               font-weight: 700;
@@ -993,8 +958,8 @@ const ExamManagementPage = () => {
 
             .modal-prayer-card {
               border-radius: 12px !important;
-              border: 1px solid rgba(27, 54, 93, 0.1) !important;
-              background: #ffffff !important;
+              border: 1px solid rgb(23 59 94 / 0.1) !important;
+              background: var(--color-surface) !important;
             }
 
             .prayer-text-box {
@@ -1011,7 +976,7 @@ const ExamManagementPage = () => {
           }}
         />
       </Layout>
-    </ConfigProvider>
+    </>
   );
 };
 

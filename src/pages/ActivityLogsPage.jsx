@@ -11,7 +11,6 @@ import {
   Col,
   Select,
   Tooltip,
-  ConfigProvider,
   message,
   DatePicker,
   Button,
@@ -48,10 +47,10 @@ const { Option } = Select;
 const { RangePicker } = DatePicker;
 
 // Bảng màu thiết kế Tôn Nghiêm (Editorial Sacred Palette)
-const primaryNavy = "#1B365D"; // Xanh Đêm Navy
-const accentGold = "#D4AF37"; // Vàng Đồng
-const textDark = "#1E293B";
-const softBg = "#FAFAFA";
+const primaryNavy = "#173B5E"; // Xanh Đêm Navy
+const accentGold = "#D9A441"; // Vàng Đồng
+const textDark = "#243447";
+const softBg = "#F7F9FC";
 
 export default function ActivityLogsPage() {
   const [logs, setLogs] = useState([]);
@@ -342,6 +341,7 @@ export default function ActivityLogsPage() {
       render: (_, record) => (
         <Tooltip title="Xem cấu trúc gói tin dữ liệu">
           <Button
+            aria-label="Xem cấu trúc gói tin dữ liệu"
             type="text"
             shape="circle"
             icon={<EyeOutlined style={{ color: primaryNavy, fontSize: 16 }} />}
@@ -369,24 +369,13 @@ export default function ActivityLogsPage() {
     ],
   };
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: primaryNavy,
-          borderRadius: 12,
-          colorBgLayout: softBg,
-          fontFamily: "'Be Vietnam Pro', -apple-system, sans-serif",
-        },
-      }}
-    >
+    <>
       <div className="audit-editorial-layout">
         <div className="audit-editorial-container">
           {/* HEADER BAR */}
           <PageHeroHeader
-            badge="HỆ THỐNG AN NINH & GIÁM SÁT TỐI CAO"
-            title="NHẬT KÝ HOẠT ĐỘNG (AUDIT LOGS)"
-            description="Lưu vết thời gian thực tất cả biến động dữ liệu và thao tác vận
-                hành Giáo xứ."
+            title="Nhật ký hoạt động"
+            description="Xem thời điểm, tài khoản và nội dung thao tác trên hệ thống."
             onRefresh={fetchLogs}
             refreshLoading={loading}
           />
@@ -445,6 +434,7 @@ export default function ActivityLogsPage() {
             <Row gutter={[12, 12]} align="middle">
               <Col xs={24} lg={9}>
                 <Input
+                  aria-label="Tìm người dùng, nội dung hoặc địa chỉ IP"
                   allowClear
                   placeholder="Tìm người dùng, nội dung hoặc địa chỉ IP..."
                   prefix={<SearchOutlined style={{ color: "#94a3b8" }} />}
@@ -701,12 +691,8 @@ export default function ActivityLogsPage() {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-            @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
-
             .audit-editorial-layout {
-              background: ${softBg};
-              min-height: 100vh;
-              font-family: 'Be Vietnam Pro', sans-serif;
+              font-family: var(--font-sans);
               color: ${textDark};
             }
 
@@ -726,12 +712,12 @@ export default function ActivityLogsPage() {
             }
 
             .sacred-badge {
-              background: rgba(212, 175, 55, 0.15);
+              background: rgb(217 164 65 / 0.15);
               border: 1px solid ${accentGold};
               color: ${primaryNavy};
               padding: 4px 14px;
               border-radius: 20px;
-              font-size: 11px;
+              font-size: 0.75rem;
               font-weight: 700;
               letter-spacing: 1px;
               display: inline-flex;
@@ -741,7 +727,7 @@ export default function ActivityLogsPage() {
             }
 
             .audit-main-title {
-              font-family: 'Playfair Display', Georgia, serif !important;
+              font-family: var(--font-sans) !important;
               color: ${primaryNavy} !important;
               margin: 0 !important;
               font-weight: 700 !important;
@@ -749,14 +735,14 @@ export default function ActivityLogsPage() {
             }
 
             .audit-sub-title {
-              color: #64748b;
+              color: var(--color-muted);
               margin: 4px 0 0 0 !important;
               font-size: 14px;
             }
 
             .refresh-btn {
               border-radius: 10px !important;
-              border-color: rgba(27, 54, 93, 0.2) !important;
+              border-color: rgb(23 59 94 / 0.2) !important;
               color: ${primaryNavy} !important;
               font-weight: 600;
               height: 42px;
@@ -765,9 +751,9 @@ export default function ActivityLogsPage() {
             /* Stats Bento Cards */
             .stat-card {
               border-radius: 16px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(27, 54, 93, 0.08) !important;
-              box-shadow: 0 4px 16px rgba(27, 54, 93, 0.03) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(23 59 94 / 0.08) !important;
+              box-shadow: var(--shadow-sm) !important;
             }
 
             .stat-icon {
@@ -780,8 +766,8 @@ export default function ActivityLogsPage() {
             /* Filter Card */
             .filter-card {
               border-radius: 16px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(27, 54, 93, 0.08) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(23 59 94 / 0.08) !important;
               margin-bottom: 20px;
               padding: 4px;
             }
@@ -801,15 +787,15 @@ export default function ActivityLogsPage() {
             .clear-filter-btn {
               border-radius: 10px !important;
               height: 40px !important;
-              color: #64748b !important;
+              color: var(--color-muted) !important;
             }
 
             /* Main Table Card */
             .main-table-card {
               border-radius: 20px !important;
-              background: #ffffff !important;
-              border: 1px solid rgba(212, 175, 55, 0.25) !important;
-              box-shadow: 0 10px 30px rgba(27, 54, 93, 0.05) !important;
+              background: var(--color-surface) !important;
+              border: 1px solid rgb(217 164 65 / 0.25) !important;
+              box-shadow: var(--shadow-sm) !important;
               padding: 8px;
             }
 
@@ -817,20 +803,20 @@ export default function ActivityLogsPage() {
               background: ${softBg} !important;
               color: ${primaryNavy} !important;
               font-weight: 700 !important;
-              border-bottom: 1px solid rgba(27, 54, 93, 0.1) !important;
+              border-bottom: 1px solid rgb(23 59 94 / 0.1) !important;
             }
 
             .gold-category-tag {
-              background: rgba(212, 175, 55, 0.12) !important;
+              background: rgb(217 164 65 / 0.12) !important;
               border: 1px solid ${accentGold} !important;
               color: ${primaryNavy} !important;
               border-radius: 6px;
               font-weight: 600;
-              font-size: 10px;
+              font-size: 0.75rem;
             }
 
             .action-btn-view:hover {
-              background: rgba(27, 54, 93, 0.1) !important;
+              background: rgb(23 59 94 / 0.1) !important;
             }
 
             /* Drawer Style */
@@ -838,7 +824,7 @@ export default function ActivityLogsPage() {
               display: flex;
               align-items: center;
               gap: 8px;
-              font-family: 'Playfair Display', serif;
+              font-family: var(--font-sans);
               color: ${primaryNavy};
               font-size: 18px;
               font-weight: 700;
@@ -846,7 +832,7 @@ export default function ActivityLogsPage() {
 
             .modal-prayer-card {
               border-radius: 12px !important;
-              border: 1px solid rgba(27, 54, 93, 0.08) !important;
+              border: 1px solid rgb(23 59 94 / 0.08) !important;
               background: ${softBg} !important;
             }
 
@@ -859,7 +845,7 @@ export default function ActivityLogsPage() {
               background: ${softBg};
               padding: 14px;
               border-radius: 10px;
-              border: 1px solid rgba(27, 54, 93, 0.1);
+              border: 1px solid rgb(23 59 94 / 0.1);
               font-size: 13px;
               color: ${textDark};
               line-height: 1.6;
@@ -881,6 +867,6 @@ export default function ActivityLogsPage() {
           }}
         />
       </div>
-    </ConfigProvider>
+    </>
   );
 }

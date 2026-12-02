@@ -4,7 +4,6 @@ import {
   Avatar,
   Card,
   Col,
-  ConfigProvider,
   Empty,
   Progress,
   Row,
@@ -532,40 +531,15 @@ const FaithEduSystemDashboard = () => {
   ========================================================= */
 
   return (
-    <ConfigProvider
-      theme={{
-        token: {
-          colorPrimary: COLORS.navy,
-
-          borderRadius: 12,
-
-          colorBgLayout: COLORS.softBg,
-
-          fontFamily:
-            "'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-        },
-
-        components: {
-          Table: {
-            headerBg: COLORS.softBg,
-            headerColor: COLORS.navy,
-          },
-
-          Card: {
-            borderRadiusLG: 16,
-          },
-        },
-      }}
-    >
+    <>
       <div className="faithedu-system-dashboard">
         {/* =================================================
             HEADER
         ================================================= */}
 
         <PageHeroHeader
-          badge="FAITHEDU · TRUNG TÂM QUẢN TRỊ HỆ THỐNG"
-          title="Tổng Quan Hệ Thống FaithEdu"
-          description="Theo dõi hoạt động của các giáo xứ, giáo họ, học viên, giáo lý viên và chương trình giáo lý trên toàn hệ thống."
+          title="Tổng quan FaithEdu"
+          description="Theo dõi hoạt động của các giáo xứ, giáo họ và chương trình giáo lý."
           onRefresh={loadStats}
           refreshLoading={loading}
         />
@@ -1293,8 +1267,6 @@ const FaithEduSystemDashboard = () => {
           dangerouslySetInnerHTML={{
             __html: `
 
-              @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
-
               * {
                 box-sizing: border-box;
               }
@@ -1305,16 +1277,12 @@ const FaithEduSystemDashboard = () => {
                 background:
                   linear-gradient(
                     180deg,
-                    #F8FAFC 0%,
-                    #F8FAFC 55%,
+                    var(--color-background) 0%,
+                    var(--color-background) 55%,
                     #F1F5F9 100%
                   );
                 font-family:
-                  'Be Vietnam Pro',
-                  -apple-system,
-                  BlinkMacSystemFont,
-                  'Segoe UI',
-                  sans-serif;
+                  var(--font-sans);
               }
 
 
@@ -1371,7 +1339,7 @@ const FaithEduSystemDashboard = () => {
 
                 color: ${COLORS.gold};
 
-                font-size: 10px;
+                font-size: 0.75rem;
                 font-weight: 700;
 
                 letter-spacing: 1.6px;
@@ -1383,9 +1351,7 @@ const FaithEduSystemDashboard = () => {
                 color: ${COLORS.navy} !important;
 
                 font-family:
-                  'Playfair Display',
-                  Georgia,
-                  serif !important;
+                  var(--font-sans) !important;
 
                 font-weight: 700 !important;
               }
@@ -1410,7 +1376,7 @@ const FaithEduSystemDashboard = () => {
               .live-status .ant-typography {
                 color: ${COLORS.green};
 
-                font-size: 11px;
+                font-size: 0.75rem;
                 font-weight: 600;
               }
 
@@ -1489,7 +1455,7 @@ const FaithEduSystemDashboard = () => {
 
                 color: ${COLORS.muted};
 
-                font-size: 10px;
+                font-size: 0.75rem;
 
                 pointer-events: none;
               }
@@ -1507,7 +1473,7 @@ const FaithEduSystemDashboard = () => {
                 border-top:
                   1px dashed ${COLORS.border};
 
-                font-size: 10px;
+                font-size: 0.75rem;
                 font-weight: 600;
 
                 pointer-events: none;
@@ -1576,7 +1542,7 @@ const FaithEduSystemDashboard = () => {
 
                 color: ${COLORS.muted};
 
-                font-size: 10px;
+                font-size: 0.75rem;
                 font-weight: 500;
               }
 
@@ -1586,9 +1552,7 @@ const FaithEduSystemDashboard = () => {
                 color: ${COLORS.navy};
 
                 font-family:
-                  'Playfair Display',
-                  Georgia,
-                  serif;
+                  var(--font-sans);
 
                 font-size: 25px;
                 font-weight: 700;
@@ -1636,9 +1600,7 @@ const FaithEduSystemDashboard = () => {
                 color: ${COLORS.navy} !important;
 
                 font-family:
-                  'Playfair Display',
-                  Georgia,
-                  serif;
+                  var(--font-sans);
 
                 font-weight: 700 !important;
               }
@@ -1650,7 +1612,7 @@ const FaithEduSystemDashboard = () => {
 
                 color: ${COLORS.muted};
 
-                font-size: 11px;
+                font-size: 0.75rem;
               }
 
               .heading-icon {
@@ -1758,7 +1720,7 @@ const FaithEduSystemDashboard = () => {
 
                 color: ${COLORS.muted};
 
-                font-size: 10px;
+                font-size: 0.75rem;
               }
 
               .gender-item strong {
@@ -1810,7 +1772,7 @@ const FaithEduSystemDashboard = () => {
 
                 color: ${COLORS.text};
 
-                font-size: 11px;
+                font-size: 0.75rem;
               }
 
               .license-item-header strong {
@@ -1865,7 +1827,7 @@ const FaithEduSystemDashboard = () => {
 
                 color: rgba(255,255,255,.7);
 
-                font-size: 10px;
+                font-size: 0.75rem;
               }
 
               .license-summary-box strong {
@@ -1874,9 +1836,7 @@ const FaithEduSystemDashboard = () => {
                 margin-top: 2px;
 
                 font-family:
-                  'Playfair Display',
-                  Georgia,
-                  serif;
+                  var(--font-sans);
 
                 font-size: 24px;
               }
@@ -1961,7 +1921,7 @@ const FaithEduSystemDashboard = () => {
 
                 color: ${COLORS.muted};
 
-                font-size: 10px;
+                font-size: 0.75rem;
               }
 
               .health-item strong {
@@ -1996,9 +1956,7 @@ const FaithEduSystemDashboard = () => {
                 color: ${COLORS.navy} !important;
 
                 font-family:
-                  'Playfair Display',
-                  Georgia,
-                  serif !important;
+                  var(--font-sans) !important;
               }
 
               .table-card-header > div:first-child > .ant-typography:last-child {
@@ -2008,7 +1966,7 @@ const FaithEduSystemDashboard = () => {
 
                 color: ${COLORS.muted};
 
-                font-size: 11px;
+                font-size: 0.75rem;
               }
 
               .table-summary {
@@ -2039,7 +1997,7 @@ const FaithEduSystemDashboard = () => {
 
                 color: ${COLORS.muted};
 
-                font-size: 9px;
+                font-size: 0.75rem;
               }
 
               .table-summary strong {
@@ -2068,7 +2026,7 @@ const FaithEduSystemDashboard = () => {
 
                 color: ${COLORS.navy} !important;
 
-                font-size: 10px !important;
+                font-size: 0.75rem !important;
                 font-weight: 700 !important;
 
                 border-bottom:
@@ -2080,7 +2038,7 @@ const FaithEduSystemDashboard = () => {
 
                 color: ${COLORS.text};
 
-                font-size: 11px;
+                font-size: 0.75rem;
 
                 border-bottom:
                   1px solid ${COLORS.softBorder} !important;
@@ -2088,7 +2046,7 @@ const FaithEduSystemDashboard = () => {
 
               .faith-system-table .ant-table-tbody > tr:hover > td {
                 background:
-                  rgba(212, 175, 55, 0.035) !important;
+                  rgb(217 164 65 / 0.035) !important;
               }
 
               .church-name-cell {
@@ -2111,7 +2069,7 @@ const FaithEduSystemDashboard = () => {
 
                 color: ${COLORS.navy};
 
-                font-size: 11px;
+                font-size: 0.75rem;
                 font-weight: 700;
               }
 
@@ -2122,7 +2080,7 @@ const FaithEduSystemDashboard = () => {
 
                 color: ${COLORS.muted};
 
-                font-size: 9px;
+                font-size: 0.75rem;
               }
 
               .license-tag,
@@ -2130,7 +2088,7 @@ const FaithEduSystemDashboard = () => {
               .status-tag {
                 border-radius: 8px !important;
 
-                font-size: 10px !important;
+                font-size: 0.75rem !important;
 
                 padding:
                   3px 8px !important;
@@ -2227,7 +2185,7 @@ const FaithEduSystemDashboard = () => {
           }}
         />
       </div>
-    </ConfigProvider>
+    </>
   );
 };
 
